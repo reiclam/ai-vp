@@ -338,6 +338,10 @@
       .cta-panel .btn-ghost { border-color: rgba(255,255,255,0.4); color: #fff; }
       .cta-panel .btn-ghost:hover { border-color: var(--gold); }
       .cta-note { font-size: 13px; color: #93a5bf; margin-top: 14px; }
+      .consult-sim { font-weight: 700; color: #fff; border-left: 4px solid var(--gold); padding-left: 14px; }
+      .consult-sim-note { font-size: 13px; color: #93a5bf; margin-top: -6px; }
+      .consult-sub-link { color: var(--gold-bright); font-weight: 700; font-size: 14.5px; align-self: center; }
+      #btn-consult[hidden], #consult-sub-link[hidden], #consult-sim[hidden], #consult-sim-note[hidden] { display: none; }
 
       /* ---------- LENS SELECTOR & REPORT ---------- */
       .lens-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px; }
@@ -2636,17 +2640,20 @@
         </div>
 
         <div class="cta-panel" id="consult">
-          <h3>この診断結果を持って、壁打ちしませんか</h3>
-          <p>
+          <h3 id="consult-title">この診断結果を持って、壁打ちしませんか</h3>
+          <p id="consult-lead">
             AIで分かる範囲は、ここまで全部出しました。<br />
             <strong>その先 ── 数字の裏側にある事情と、「結局どれを実行するか」の判断は、人間の顧問と一緒に考える領域です。</strong>
             上の「分からない問い」を議題に、レイクラム合同会社の経営顧問が無料で壁打ちをお受けします。
           </p>
+          <p class="consult-sim" id="consult-sim" hidden></p>
+          <p class="consult-sim-note" id="consult-sim-note" hidden>※ これは条件付きの試算で、損失が確定しているわけではありません。利益率の改善がそのまま実現するという前提で計算した目安です。</p>
           <div class="cta-actions">
-            <a class="btn btn-gold" id="btn-mailto" href="mailto:info@reiclam.com">無料相談を申し込む（メール）</a>
+            <a class="btn btn-gold" id="btn-consult" href="reserve/">無料相談を予約する</a>
             <button type="button" class="btn btn-ghost" id="btn-download">診断レポートを保存する</button>
+            <a class="consult-sub-link" id="consult-sub-link" href="reserve/" hidden>それでも相談したい方はこちら</a>
           </div>
-          <p class="cta-note">「無料相談を申し込む」を押すと、格付け結果の要約と「分からない問い」が入った下書きでメールが開きます。内容を確認して、そのまま送信してください。レポートの保存は、印刷用ページ（HTMLファイル）としてダウンロードされます。</p>
+          <p class="cta-note">相談しなくても、診断結果は全部見られます。相談は任意で、無理にお勧めすることはありません。レポートの保存は、印刷用ページ（HTMLファイル）としてダウンロードされます。</p>
         </div>
       </div>
     </section>
@@ -3429,7 +3436,7 @@ function applyLensKeys(keys) {
   if (state) {
     state.lensKeys = keys;
     renderLenses(state);
-    if (lastReport) { lastReport.lenses = lastLenses; updateMailto(lastReport); }
+    if (lastReport) { lastReport.lenses = lastLenses; }
   } else {
     syncLensUI(keys);
   }
@@ -4069,69 +4076,12 @@ return '<li><div class="q-main">' + esc(q.q) + '</div><div class="q-why">' + esc
 
 /* 保存・メール用に保持 */
 lastReport = { d: d, strengths: strengths, weaknesses: weaknesses, bank: bank, actions: actions, questions: questions, bench: lastBench, lenses: lastLenses };
-updateMailto(lastReport);
 
 var res = $("result");
 res.classList.add("show");
 document.body.classList.add("in-park");
 showView("map");
 res.scrollIntoView({ behavior: "smooth", block: "start"});
-}
-
-/* ---------- 無料相談メール（下書き入り mailto） ---------- */
-function updateMailto(rep) {
-var d = rep.d, ind = d.ind;
-var lines = [];
-lines.push("レイクラム合同会社 御中");
-lines.push("");
-lines.push("AI副社長 ─ 経営タイプ診断で、自社の診断結果を受け取りました。");
-lines.push("「AIでは分からなかった問い」を議題に、無料相談（壁打ち）を申し込みます。");
-lines.push("");
-lines.push("");
-lines.push("業種：" + d.industry);
-lines.push("格付け：ランク" + d.rank + "（総合スコア" + d.total + "点）");
-if (d.type) lines.push("経営タイプ：" + d.type.name + " ─ " + d.type.catch + "（出現割合 約" + d.type.rarity + "% ※編集部の目安）");
-if (d.valuation && d.valuation.low !== null) lines.push("会社の値段（簡易試算）：約" + fmtMoney(d.valuation.low) + " 〜 " + fmtMoney(d.valuation.high) + "（純資産ベース／収益ベースの併記。実際の評価額とは異なります）");
-if (d.durability) lines.push("倒産耐久テスト：耐久ランク " + d.durability.rank + "（売上−30%ケースの耐久月数で判定した簡易試算）");
-if (d.standing && d.standing.overall !== null) lines.push("同業での立ち位置：総合偏差値 " + fmtNum(d.standing.overall, 1) + "（同業100社中 上位" + d.standing.upper + "社相当 ※目安レンジからの換算）");
-lines.push("安全性 " + d.axis.safety + "点／収益性 " + d.axis.profit + "点／効率性 " + d.axis.eff + "点");
-lines.push("自己資本比率 " + fmtPct(ind.equityRatio.value) + "／流動比率 " + (ind.currentRatio.value === null? "―": fmtPct(ind.currentRatio.value)) +
-"／営業利益率 " + fmtPct(ind.opMargin.value) + "／経常利益率 " + fmtPct(ind.ordMargin.value) +
-"／ROA " + fmtPct(ind.roa.value) + "／総資本回転率 " + fmtNum(ind.turnover.value, 2) + "回");
-if (rep.lenses && rep.lenses.length) {
-lines.push("");
-lines.push("【視座レポート ─ 読み比べ】選択した視座：" + rep.lenses.map(function (L) { return L.name; }).join("、"));
-lines.push("※各視座は、ご本人による発言ではなく、経営哲学に学んだ「視座」としての再構成です。");
-rep.lenses.forEach(function (L) {
-lines.push("");
-lines.push("■ " + L.name + "（" + L.tag + "）");
-lines.push("総評：" + L.overall);
-lines.push("最初の一手：" + L.move);
-lines.push("視座からの問い：" + L.question);
-});
-}
-if (rep.bench) {
-lines.push("");
-lines.push("【上場企業との比較】比較先：" + rep.bench.comp.name + "（" + rep.bench.comp.style + "／" + rep.bench.comp.period + "・公表資料に基づく概算）");
-rep.bench.rows.forEach(function (r) { lines.push("・" + r.label + "：御社 " + r.user + "／" + rep.bench.comp.name + " 約" + r.comp); });
-lines.push("強み：" + rep.bench.strengths.join(" "));
-lines.push("ギャップ：" + rep.bench.gaps.join(" "));
-lines.push("勝ち筋：" + rep.bench.comp.strategyTitle);
-}
-lines.push("");
-lines.push("【打ち手】");
-rep.actions.forEach(function (a, i) { lines.push((i + 1) + ". " + a.title);});
-lines.push("");
-lines.push("");
-rep.questions.forEach(function (q) { lines.push("・" + q.q);});
-lines.push("");
-lines.push("");
-lines.push("お名前：");
-lines.push("電話番号：");
-lines.push("相談希望日時：");
-lines.push("その他：");
-var subject = "【AI副社長】無料相談（壁打ち）の申込み";
-$("btn-mailto").href = "mailto:info@reiclam.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
 }
 
 /* ---------- レポート保存（印刷用HTMLのダウンロード） ---------- */
@@ -4247,7 +4197,7 @@ if (!state) return;
 state.benchmarkKey = this.value;
 if ($("in-benchmark")) $("in-benchmark").value = this.value;
 renderBenchmark(state);
-if (lastReport) { lastReport.bench = lastBench; updateMailto(lastReport); }
+if (lastReport) { lastReport.bench = lastBench; }
 });
 $("btn-sample").addEventListener("click", function () {
 var sample = {
@@ -4586,8 +4536,8 @@ if (gateBtn) gateBtn.addEventListener("click", function () {
 });
 buildPark();
 updateStampUI();
-var mailBtn = $("btn-mailto");
-if (mailBtn) mailBtn.addEventListener("click", function () { trackEvent("cta_mail_click"); });
+var consultBtn = $("btn-consult");
+if (consultBtn) consultBtn.addEventListener("click", function () { trackEvent("cta_reserve_click"); });
 
 /* ---------- ビジュアル注入 ─ ヒーローのショーケース／タイプエンブレム／視座アイコン ---------- */
 Array.prototype.forEach.call(document.querySelectorAll("[data-hs-art]"), function (el) {
@@ -4876,6 +4826,49 @@ Array.prototype.forEach.call(document.querySelectorAll("#lens-switch button"), f
         $("r-abc-badge").textContent = "相談の目安 " + grade.toUpperCase();
         $("r-abc-title").textContent = title;
         $("r-abc-text").textContent = text;
+        updateConsult(grade);
+      }
+      /* ---------- 結果画面の相談ブロック：A/B/C判定別の出し分け（表示層のみ・判定条件は変更しない） ---------- */
+      function updateConsult(grade) {
+        var titleEl = $("consult-title"), leadEl = $("consult-lead");
+        var simEl = $("consult-sim"), simNoteEl = $("consult-sim-note");
+        var btn = $("btn-consult"), dl = $("btn-download"), sub = $("consult-sub-link");
+        if (!titleEl || !leadEl || !btn || !dl) return;
+        if (grade === "a") {
+          titleEl.textContent = "現時点では、顧問相談の必要性は低めです";
+          leadEl.textContent = "耐久・自己資本・利益の3点が、公開している基準を満たしています。今は相談よりも、この体質を崩さない運用が大切です。まずは結果を保存して、数字が変わったらまた測りに来てください。";
+          if (simEl) simEl.hidden = true;
+          if (simNoteEl) simNoteEl.hidden = true;
+          btn.hidden = true;
+          dl.className = "btn btn-gold";
+          if (sub) sub.hidden = false;
+        } else if (grade === "c") {
+          titleEl.textContent = "早めに手を打つことをおすすめします";
+          leadEl.textContent = "資金の耐久か自己資本に、早めの手当てが要るサインが出ています。相談先は私たちでなくても構いません ─ 顧問税理士、取引金融機関、公的な経営相談窓口も選択肢です。ただ、放置する期間が長いほど、打てる手は減っていきます。";
+          var sales = null;
+          try { if (typeof lastReport !== "undefined" && lastReport && lastReport.d) sales = lastReport.d.sales; } catch (e) {}
+          if (simEl && simNoteEl && sales !== null && sales > 0) {
+            simEl.textContent = "条件付きの試算です ─ 営業利益率が1ポイント改善すれば、年間で約" + fmtMoney(sales * 0.01) + "の利益増になります。裏を返せば、現状はその分を取りこぼしている計算です。";
+            simEl.hidden = false;
+            simNoteEl.hidden = false;
+          } else {
+            if (simEl) simEl.hidden = true;
+            if (simNoteEl) simNoteEl.hidden = true;
+          }
+          btn.hidden = false;
+          btn.textContent = "無料相談を予約する";
+          dl.className = "btn btn-ghost";
+          if (sub) sub.hidden = true;
+        } else {
+          titleEl.textContent = "まず自社で改善できることがあります";
+          leadEl.textContent = "くわしい結果の「強みと弱み」「打ち手」に、優先順位つきの改善項目が出ています。先にそちらをご覧ください。そのうえで判断に迷う点があれば、無料相談で改善の優先順位を一緒に整理できます。";
+          if (simEl) simEl.hidden = true;
+          if (simNoteEl) simNoteEl.hidden = true;
+          btn.hidden = false;
+          btn.textContent = "無料相談で改善の優先順位を整理する";
+          dl.className = "btn btn-ghost";
+          if (sub) sub.hidden = true;
+        }
       }
       var meta = $("result-meta");
       if (meta && "MutationObserver" in window) {
