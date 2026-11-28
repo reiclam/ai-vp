@@ -93,11 +93,18 @@
       .page-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
       @media (max-width: 640px) { .page-photo { height: 108px; } }
     </style>
-  </head>
+    <style>
+      .hanko { position: relative; flex: none; width: 58px; height: 58px; border-radius: 50%; border: 2.5px solid rgba(198,40,32,.92); background: rgba(255,253,248,.94); color: #c62820; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-8deg); font-family: "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif; font-weight: 900; line-height: 1.2; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.20); }
+      .hanko::before { content: ""; position: absolute; inset: 3.5px; border: 1.2px solid rgba(198,40,32,.6); border-radius: 50%; }
+      .hanko > span { display: block; font-size: 11.5px; letter-spacing: .03em; }
+      @media (max-width: 640px) { .hanko { width: 50px; height: 50px; } .hanko > span { font-size: 10px; } }
+    </style>
+</head>
   <body>
     <header class="park-head">
       <div class="wrap">
         <div class="park-name">AI副社長パーク<small>AI VP PARK</small></div>
+        <span class="hanko" role="img" aria-label="個人情報一切不要"><span>個人情報</span><span>一切不要</span></span>
         <a class="back" href="../">← パークトップへ</a>
       </div>
     </header>
@@ -122,7 +129,7 @@
             <li><strong>紹介料は受け取りません。</strong>銀行・保険・M&amp;A仲介など、特定の事業者へ誘導する見返りの紹介料は受け取りません。</li>
             <li><strong>不要な契約は勧めません。</strong>結果画面では「現時点では、顧問相談の必要性は低めです」という判定も、公開した基準で正直に出します。</li>
             <li><strong>他の専門家への相談も勧めます。</strong>顧問税理士、取引金融機関、公的な経営相談窓口など、私たち以外の相談先も選択肢として示します。</li>
-            <li><strong>決算情報は外部に出しません。</strong>入力した数字はブラウザの中だけで処理し、送信・保存はしません。</li>
+            <li><strong>個人情報は聞きません、集めません。</strong>会社名も、お名前も、メールアドレスも要りません。入力するのは業種と決算の数字だけです。その数字もブラウザの中だけで処理し、外部への送信・保存はしません。</li>
           </ol>
         </section>
 
@@ -158,6 +165,7 @@
             <li>不安をあおって契約を取ること。判定の基準は公開し、相談が不要な場合はそのように表示します。</li>
             <li>紹介料を目的に、特定の事業者を紹介すること。</li>
             <li>入力した決算数値を、外部に保存・送信すること。</li>
+            <li>診断のために、会社名・お名前・メールアドレスの入力を求めること。</li>
             <li>結果の一部を隠して、有料サービスに誘導すること。</li>
           </ul>
           <p class="note">この憲章に反する対応を受けた場合は、info@reiclam.com までお知らせください。確認して、直します。</p>

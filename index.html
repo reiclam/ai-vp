@@ -1452,6 +1452,21 @@
       .hero-visual .hero-caption .privacy-note { color: rgba(255, 255, 255, 0.88); }
       .hero-visual .btn-ghost { background: rgba(255, 255, 255, 0.94); border-color: transparent; }
 
+      /* ハンコ「個人情報一切不要」（装飾。診断ロジック・フォームには無関係） */
+      .hanko-seal { position: absolute; top: 16px; right: 22px; z-index: 3; width: 100px; height: 100px; border-radius: 50%; border: 3.5px solid rgba(198, 40, 32, 0.92); background: rgba(255, 253, 248, 0.9); color: #c62820; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-8deg); font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 900; line-height: 1.18; text-align: center; pointer-events: none; box-shadow: 0 4px 14px rgba(13, 27, 54, 0.25); }
+      .hanko-seal::before { content: ""; position: absolute; inset: 5px; border: 1.5px solid rgba(198, 40, 32, 0.6); border-radius: 50%; }
+      .hanko-seal span { display: block; font-size: 19px; letter-spacing: 0.05em; text-shadow: 0 0 1px rgba(198, 40, 32, 0.35); }
+      .hanko { position: relative; flex: none; width: 58px; height: 58px; border-radius: 50%; border: 2.5px solid rgba(198, 40, 32, 0.92); background: rgba(255, 253, 248, 0.94); color: #c62820; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-8deg); font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 900; line-height: 1.2; text-align: center; box-shadow: 0 2px 8px rgba(28, 43, 74, 0.18); }
+      .hanko::before { content: ""; position: absolute; inset: 3.5px; border: 1.2px solid rgba(198, 40, 32, 0.6); border-radius: 50%; }
+      .hanko > span { display: block; font-size: 11.5px; letter-spacing: 0.03em; }
+      @media (max-width: 640px) {
+        .hanko-seal { width: 64px; height: 64px; top: 10px; right: 12px; border-width: 2.5px; }
+        .hanko-seal::before { inset: 3.5px; border-width: 1.2px; }
+        .hanko-seal span { font-size: 11.5px; }
+        .hanko { width: 50px; height: 50px; }
+        .hanko > span { font-size: 10px; }
+      }
+
       /* アトラクション：写真ヘッダーカード化＋グリッド是正（PC3列×2段／スマホ2列×3段、5＋1崩れ解消） */
       .hs-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
       .hs-art { height: 148px; overflow: hidden; position: relative; background: #dfe9f5; }
@@ -1493,6 +1508,7 @@
       <div class="hero-poly" aria-hidden="true"></div>
       <div class="hero-visual">
         <div class="hero-photo" aria-hidden="true"><img src="assets/photos/hero.jpg" alt="" fetchpriority="high" /></div>
+        <div class="hanko-seal" role="img" aria-label="個人情報一切不要"><span>個人情報</span><span>一切不要</span></div>
         <svg viewBox="0 0 1440 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="決算テーマパーク「AI副社長パーク」の全景イラスト。中央にメインタワーと入園ゲート、左に値段の館、右に耐久コースターと未来の館が並ぶ">
           <defs>
             <linearGradient id="heroSky" x1="0" y1="0" x2="0" y2="1">
@@ -1619,7 +1635,7 @@
               <a class="btn btn-gold btn-big" href="#form-sec">エントランスゲートへ進む</a>
               <button type="button" class="btn btn-ghost" data-sample-btn>入力例を入れて試す</button>
             </div>
-            <p class="privacy-note">入力した数字はブラウザの中だけで処理します。外部への送信・保存はしません。</p>
+            <p class="privacy-note">会社名も、名前も、メールアドレスも要りません。数字だけで診断します。入力した数字はブラウザの中だけで処理し、外部への送信・保存はしません。</p>
           </div>
         </div>
       </div>
@@ -1837,7 +1853,7 @@
         <form class="form-card" id="analyze-form" novalidate>
           <div class="privacy-box">
             <div class="lock" aria-hidden="true">🔒</div>
-            <p><strong>数字は外に出ません。</strong>入力された数値は、このブラウザの中だけで計算に使われます。外部サーバーへの送信・保存は一切行いません。安心してお使いください。</p>
+            <p><strong>個人情報は要りません。数字は外に出ません。</strong>会社名も、お名前も、メールアドレスも聞きません。入れるのは業種と決算の数字だけです。その数字は、このブラウザの中だけで計算に使われます。外部サーバーへの送信・保存は一切行いません。安心してお使いください。</p>
           </div>
           <div class="form-error" id="form-error" role="alert"></div>
 
@@ -1855,11 +1871,6 @@
                   <option value="service">サービス業</option>
                   <option value="other">その他</option>
                 </select>
-              </div>
-              <div class="field">
-                <label for="in-company">会社名<span class="opt">任意</span></label>
-                <div class="input-wrap"><input id="in-company" type="text" placeholder="例：株式会社〇〇" style="text-align:left;" /></div>
-                <div class="hint">レポートの表紙にだけ使います（保存されません）。</div>
               </div>
               <div class="field">
                 <label for="in-benchmark">憧れの上場企業（比較先）</label>
@@ -2009,6 +2020,7 @@
             <p class="park-name">AI副社長パーク</p>
             <p class="park-sub" id="result-meta"></p>
           </div>
+          <span class="hanko" role="img" aria-label="個人情報一切不要"><span>個人情報</span><span>一切不要</span></span>
           <div class="park-head-actions">
             <span class="park-stamp-count" id="park-stamp-count">スタンプ 0 / 5</span>
             <button type="button" class="btn btn-ghost park-gate-btn" id="btn-to-gate">数字を入れ直す（ゲートへ戻る）</button>
@@ -2896,7 +2908,6 @@
         var bench = BENCH[industryKey];
         var d = {
           industryKey: industryKey, industry: bench.label,
-          company: $("in-company").value.trim(),
           benchmarkKey: ($("in-benchmark") && COMPANIES[$("in-benchmark").value]) ? $("in-benchmark").value : "keyence",
           lensKeys: getSelectedLensKeys(),
           sales: readVal("in-sales"), cogs: readVal("in-cogs"), sga: readVal("in-sga"),
@@ -3630,7 +3641,7 @@ function renderTypeCard(type) {
   var foot = $("r-type-foot");
   if (foot) {
     var today = new Date();
-    foot.textContent = "AI副社長パーク ─ 経営タイプ診断" + (state && state.company ? "／" + state.company : "") + "／" + today.getFullYear() + "年" + (today.getMonth() + 1) + "月" + today.getDate() + "日";
+    foot.textContent = "AI副社長パーク ─ 経営タイプ診断／" + today.getFullYear() + "年" + (today.getMonth() + 1) + "月" + today.getDate() + "日";
   }
   $("r-type-name").textContent = type.name;
   $("r-type-catch").textContent = "「" + type.catch + "」";
@@ -3927,7 +3938,7 @@ return band + (worst? " この軸で一番弱いのは「" + worst + "」です�
 
 function render(d) {
 var ind = d.ind;
-$("result-meta").textContent = "対象：" + (d.company? d.company + "／": "") + "業種：" + d.industry +
+$("result-meta").textContent = "業種：" + d.industry +
 "／売上高 " + fmtMan(d.sales) + "／総資産 " + fmtMan(d.totalAssets) + "（流動資産＋固定資産）";
 
 /* 総評 */
@@ -4077,7 +4088,6 @@ lines.push("AI副社長 ─ 経営タイプ診断で、自社の診断結果を�
 lines.push("「AIでは分からなかった問い」を議題に、無料相談（壁打ち）を申し込みます。");
 lines.push("");
 lines.push("");
-lines.push("会社名：" + (d.company || "（未記入）"));
 lines.push("業種：" + d.industry);
 lines.push("格付け：ランク" + d.rank + "（総合スコア" + d.total + "点）");
 if (d.type) lines.push("経営タイプ：" + d.type.name + " ─ " + d.type.catch + "（出現割合 約" + d.type.rarity + "% ※編集部の目安）");
@@ -4144,7 +4154,7 @@ var html = "<!doctype html><html lang='ja'><head><meta charset='utf-8'><title>�
 "table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #bbb;padding:6px 8px}th{background:#0b1f3a;color:#fff}" +
 ".score{font-size:20px}.small{font-size:12px;color:#555}</style></head><body>" +
 "<h1>経営タイプ診断レポート ─ AI副社長</h1>" +
-"<p>" + (d.company? esc(d.company) + "／": "") + "業種：" + esc(d.industry) + "／作成日：" + dateStr + "</p>" +
+"<p>業種：" + esc(d.industry) + "／作成日：" + dateStr + "</p>" +
 "<p class='score'>格付け：<b>ランク" + d.rank + "</b>（総合スコア " + d.total + "点）　安全性 " + d.axis.safety + "点／収益性 " + d.axis.profit + "点／効率性 " + d.axis.eff + "点</p>" +
 (d.type ? "<h2>あなたの経営タイプ ─ " + esc(d.type.name) + "</h2>" +
 "<p><b>「" + esc(d.type.catch) + "」</b>（出現割合 約" + d.type.rarity + "% ※編集部の目安）</p>" +
