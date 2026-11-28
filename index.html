@@ -1914,7 +1914,7 @@
           <div class="abc-box" id="r-abc-box">
             <div class="abc-head"><span class="abc-badge" id="r-abc-badge">相談の目安</span><span class="abc-title" id="r-abc-title"></span></div>
             <p class="abc-text" id="r-abc-text"></p>
-            <p class="abc-criteria">判定の基準 ─ A：売上−30%ケースの耐久月数が3ヶ月以上・自己資本比率30%以上・営業利益が黒字、のすべてを満たす場合。C：同じ耐久月数が1ヶ月未満、または純資産がマイナス（債務超過）の場合。どちらでもない場合はBです。くわしくは<a href="basis/#abc">計算根拠ページ</a>をご覧ください。</p>
+            <p class="abc-criteria">判定の基準 ─ A：売上−30%ケースの耐久月数が6ヶ月以上（耐久ランクで「危険」にならない水準）・自己資本比率30%以上・営業利益が黒字、のすべてを満たす場合。C：同じ耐久月数が1ヶ月未満、または純資産がマイナス（債務超過）の場合。どちらでもない場合はBです。くわしくは<a href="basis/#abc">計算根拠ページ</a>をご覧ください。</p>
           </div>
           <p class="brief-disclosure">このサイトは、経営顧問への相談で運営しています。銀行・保険・M&A仲介などからの紹介料は受け取りません。相談は任意です。約束ごとは<a href="charter/">編集憲章</a>に、計算の根拠は<a href="basis/">計算根拠ページ</a>に公開しています。</p>
           <p class="brief-nopressure">契約しないという選択肢もあります。まずは数字を持ち帰ってください。</p>
@@ -2331,6 +2331,7 @@
             <p class="dur-headline" id="r-dur-headline"></p>
           </div>
           <div class="dur-grid" id="r-dur-grid"></div>
+          <p class="feature-note dur-proxy-note" id="r-dur-proxy-note" hidden>※ 現預金（現金及び預金）が未入力のため、流動資産から計算した<strong>参考値</strong>です。流動資産には売掛金や在庫も含まれ、すぐには支払いに使えないため、実際の持ち時間はこれより短くなることがあります。現預金を入力すると、より実態に近い試算になります。</p>
           <details class="more note-more">
             <summary>注記 ─ 試算の前提をくわしく読む</summary>
             <div class="more-body">
@@ -3710,6 +3711,8 @@ function renderDurability(d) {
     requestAnimationFrame(dtick);
   });
   $("r-dur-basis").textContent = "試算の前提 ─ " + (t.cashIsProxy ? "現金及び預金が未入力のため、流動資産 " : "現金及び預金 ") + fmtMan(t.cashBase) + "／粗利率 " + fmtPct(d.grossMargin) + "／現在の月次営業利益 " + (t.monthlyOp >= 0 ? "+" : "−") + fmtMan(Math.abs(t.monthlyOp)) + "。耐久ランクは売上−30%ケースの耐久月数（24ヶ月以上＝鉄壁／12ヶ月以上＝堅実／6ヶ月以上＝要注意／6ヶ月未満＝危険）で判定しています。";
+  var proxyNote = $("r-dur-proxy-note");
+  if (proxyNote) proxyNote.hidden = !t.cashIsProxy;
 }
 
 /* ---------- 同業の中での立ち位置 ---------- */
@@ -4743,7 +4746,7 @@ Array.prototype.forEach.call(document.querySelectorAll("#lens-switch button"), f
           grade = "c";
           title = "早めに専門家へ相談することをおすすめします";
           text = "資金の耐久か自己資本に、早めの手当てが要るサインが出ています。相談先は私たちでなくても構いません ─ 顧問税理士、取引金融機関、公的な経営相談窓口も選択肢です。この診断の数字を持って行けば、話は早く進みます。";
-        } else if (months !== null && months >= 3 && er !== null && er >= 30 && opM !== null && opM > 0) {
+        } else if (months !== null && months >= 6 && er !== null && er >= 30 && opM !== null && opM > 0) {
           grade = "a";
           title = "現時点では、顧問相談の必要性は低めです";
           text = "耐久・自己資本・利益の3点が、公開している基準を満たしています。今は相談よりも、この体質を崩さない運用が大切です。数字が変わったら、また測りに来てください。";
