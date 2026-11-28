@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>無借金の要塞王｜経営タイプ深掘り ─ AI副社長パーク</title>
+<meta name="description" content="AI副社長パークの経営タイプ「無借金の要塞王」の深掘り。判定条件は安全性90点以上・自己資本比率50%以上・借入依存度20%以下。強み・弱み・銀行の見方・次の一手を、診断ロジックと出典つき数字で解説します。" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="無借金の要塞王｜経営タイプ深掘り ─ AI副社長パーク" />
+<meta property="og:description" content="攻めない強さが、最強の攻め。自己資本比率50%超の会社が持つ本当の武器と、眠る余力の罠。" />
+<meta property="og:url" content="https://ai-vp.com/types/fortress/" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Archivo:wght@700;900&display=swap" rel="stylesheet" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TPFKM7EJ35"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TPFKM7EJ35');
+  var _helpedFired = {};
+  function fireHelped(actionType){
+    if (_helpedFired[actionType]) return; _helpedFired[actionType] = true;
+    gtag('event', 'helped_action', { site: 'ai-fukushacho-park', action_type: actionType });
+  }
+  gtag('event', 'type_page_viewed', { type_key: 'fortress' });
+  fireHelped('type_page_view');
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Noto Sans JP", sans-serif; background: #f4f6fb; color: #262c3d; line-height: 1.75; }
+  .park-head { background: #262c3d; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .park-head .logo { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 18px; color: #ffd93b; text-decoration: none; }
+  .park-head a.back { color: #fff; font-size: 13px; text-decoration: none; border: 1px solid #ffffff66; border-radius: 999px; padding: 4px 14px; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px 64px; }
+  .hero { background: linear-gradient(135deg, #262c3d 0%, #1d3a34 60%, #0f9488 130%); color: #fff; border-radius: 0 0 28px 28px; padding: 44px 28px 36px; text-align: center; margin: 0 -16px 28px; }
+  .hero .area { display: inline-block; background: #0f9488; color: #fff; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 700; font-size: 13px; border-radius: 999px; padding: 3px 16px; margin-bottom: 14px; }
+  .hero h1 { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: clamp(28px, 5vw, 42px); line-height: 1.35; }
+  .hero .catch { color: #ffd93b; font-weight: 700; font-size: clamp(16px, 3vw, 20px); margin-top: 8px; }
+  .hero p.sub { margin-top: 12px; font-size: 15px; color: #e8eaf2; }
+  section.card { background: #fff; border-radius: 20px; padding: 26px 24px; margin-bottom: 22px; box-shadow: 0 4px 18px rgba(38,44,61,.07); }
+  section.card h2 { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 21px; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  section.card h2 .num { background: #f6ad1f; color: #262c3d; border-radius: 50%; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; flex: none; }
+  section.card p, section.card li { font-size: 15px; }
+  ul.plain { list-style: none; }
+  ul.plain li { padding: 8px 0 8px 30px; position: relative; border-bottom: 1px dashed #e3e6ee; }
+  ul.plain li:last-child { border-bottom: none; }
+  ul.plain li::before { content: "✓"; position: absolute; left: 4px; color: #0f9488; font-weight: 800; }
+  ul.warn li::before { content: "⚠"; color: #e8436f; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .fact { background: #f4f6fb; border-radius: 14px; padding: 16px; }
+  .fact .n { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 26px; color: #262c3d; }
+  .fact .d { font-size: 13.5px; margin-top: 4px; }
+  .fact .src { font-size: 12px; color: #6b7280; margin-top: 6px; }
+  .logic { background: #262c3d; color: #fff; border-radius: 14px; padding: 18px; font-size: 14.5px; }
+  .logic code { color: #ffd93b; font-family: inherit; font-weight: 700; }
+  .steps { counter-reset: st; list-style: none; }
+  .steps li { padding: 10px 0 10px 44px; position: relative; border-bottom: 1px dashed #e3e6ee; font-size: 15px; }
+  .steps li:last-child { border-bottom: none; }
+  .steps li::before { counter-increment: st; content: counter(st); position: absolute; left: 2px; top: 10px; background: #262c3d; color: #ffd93b; border-radius: 50%; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; }
+  .note { font-size: 12.5px; color: #6b7280; margin-top: 10px; }
+  .unknown { background: #fff1f0; border: 2px dashed #ef4b32; border-radius: 14px; padding: 14px 16px; font-size: 14px; margin-top: 14px; }
+  .cta { background: linear-gradient(135deg, #ef4b32, #e8436f); color: #fff; border-radius: 20px; padding: 28px 24px; text-align: center; }
+  .cta h2 { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 21px; margin-bottom: 10px; }
+  .cta p { font-size: 14.5px; }
+  .cta a.btn { display: inline-block; background: #fff; color: #cf3a22; font-weight: 800; font-family: "M PLUS Rounded 1c", sans-serif; border-radius: 999px; padding: 12px 30px; margin-top: 16px; text-decoration: none; font-size: 16px; }
+  footer { text-align: center; font-size: 12.5px; color: #6b7280; padding: 8px 16px 30px; }
+  footer a { color: #4a7fb5; }
+</style>
+<style>
+  /* ===== REDESIGN 2026-11-28：新デザイン言語シェル ===== */
+  body { background: linear-gradient(180deg, #e8f6ff 0%, #eefbf5 45%, #fdf6e3 100%); color: #1c2b4a; }
+  .park-head { background: linear-gradient(90deg, #16294d, #2471a3); box-shadow: 0 10px 24px rgba(22, 41, 77, .18); }
+  .park-head .logo { color: #ffc94d; letter-spacing: .03em; }
+  .hero h1, section.card h2, .cta h2, .verdict .big { font-family: "Noto Sans JP", sans-serif; font-weight: 900; letter-spacing: .01em; }
+  section.card { border-radius: 22px; box-shadow: 0 12px 32px rgba(28, 43, 74, .10); }
+  .cta { background: linear-gradient(130deg, #1d3560, #101c33); border-radius: 22px; }
+  .cta a.btn { font-family: "Noto Sans JP", sans-serif; font-weight: 700; color: #16294d; box-shadow: 0 10px 24px rgba(16, 28, 51, .35); }
+  footer { color: #55627c; }
+  .rv { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s cubic-bezier(.22, .61, .36, 1); }
+  .rv.rv-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+  @media print { .rv { opacity: 1 !important; transform: none !important; } }
+
+  /* ROUND2 2026-11-28：ヒーローをトップの明るい言語（白〜淡色＋ネイビー文字）へ統一。タイプ色はアクセントに残す */
+  .hero { background: linear-gradient(150deg, #ffffff 0%, #e2f5f1 100%); color: #1c2b4a; box-shadow: 0 12px 32px rgba(28,43,74,.10); }
+  .hero .catch { color: #0b7a6e; }
+  .hero p.sub { color: #4a5568; }
+  /* フェードイン：文字は最初から読める状態にし、動きは補助に限定 */
+  .rv { opacity: 1; transform: translateY(12px); }
+</style>
+</head>
+<body>
+<header class="park-head">
+  <a class="logo" href="../../">🎢 AI副社長パーク</a>
+  <a class="back" href="../../">← パークマップへ戻る</a>
+</header>
+<div class="wrap">
+
+  <div class="hero">
+    <span class="area">経営タイプ深掘り A-1</span>
+    <h1>無借金の要塞王</h1>
+    <p class="catch">「攻めない強さが、最強の攻め」</p>
+    <p class="sub">「借金はしない。自分の金で戦う」が染みついた、石橋を叩いて渡るタイプ。その正体は「どんな不況が来ても死なない」ことへの強いこだわりです。出現割合は約6% ─ パークの8タイプで最もレアな部類です（※出現割合は編集部の目安で、実測統計ではありません）。</p>
+  </div>
+
+  <section class="card">
+    <h2><span class="num">1</span>判定ロジック ─ どうなるとこのタイプになるか</h2>
+    <p style="margin-bottom:12px;">パークの診断は、タイプを上から順に判定し、最初に当てはまったものを採用します。要塞王は「再建の志士」の次、2番目に判定される最優先級の型です。条件は3つすべてを満たすことです。</p>
+    <div class="logic">
+      安全性スコア <code>90点以上</code> かつ 自己資本比率 <code>50%以上</code> かつ 借入依存度 <code>20%以下</code>（借入金が未入力の場合は借入依存度の条件を免除）<br />
+      自己資本比率 ＝ 純資産 ÷ 総資産 ／ 借入依存度 ＝ 借入金 ÷ 総資産
+    </div>
+    <p style="margin-top:12px;">なぜ50%が線なのか。中小企業の自己資本比率の平均は約41.7%（下記・出典参照）。つまり要塞王の条件は「平均より厚い」どころか、総資産の半分以上が返済不要の自分のお金という水準です。パーク内の業種別目安でも、自己資本比率の上限は製造業45%・サービス業45%が最大で、50%は全業種の目安レンジを超えます。</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span>根拠の数字（出典つき）</h2>
+    <div class="facts">
+      <div class="fact"><div class="n">平均 41.71%</div><div class="d">中小企業の自己資本比率の平均（令和4年度決算）。要塞王の50%ラインは、この平均を8ポイント以上上回ります。</div><div class="src">出典：中小企業庁「中小企業実態基本調査」令和4年度決算実績（税理士法人Accompany解説記事が同調査値を引用）</div></div>
+      <div class="fact"><div class="n">約91% ／ 約78%</div><div class="d">パークの比較企業データでは、キーエンスの自己資本比率は約91%、任天堂は約78%。要塞王の到達点のイメージは、この「ほぼ無借金」の上場企業群です。</div><div class="src">出典：AI副社長パーク内蔵の比較企業データ（各社の公表決算資料に基づく概算・丸めた値）</div></div>
+      <div class="fact"><div class="n">5,000万円</div><div class="d">総資産1億円・自己資本比率50%の会社が、債務超過に陥るまでに吸収できる損失の目安。自己資本比率20%の会社（2,000万円）と比べ、耐えられる赤字は2.5倍です。</div><div class="src">計算：純資産額そのものが損失吸収枠になるという会計上の関係からの単純計算（編集部試算）</div></div>
+      <div class="fact"><div class="n">出現割合 約6%</div><div class="d">パークの診断における要塞王の出現割合の目安。8タイプ中最も低く、レアタイプ（10%以下）の演出対象です。</div><div class="src">出典：AI副社長パーク診断ロジック内の編集部設定値（実測分布ではありません）</div></div>
+    </div>
+    <div class="unknown">⚠ <strong>未確認事項</strong>：診断を受けた会社全体における要塞王の実際の出現率は、まだ集計できていません（未確認）。約6%は編集部の目安です。また自己資本比率の平均41.71%は令和4年度決算の値で、最新の年度の値は本ページ作成時点で未確認です。</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span>強みと、つまずきポイント</h2>
+    <ul class="plain">
+      <li><strong>倒れにくさは全タイプ随一。</strong>返済期限のあるお金が少ないため、売上が落ちても「時間切れ」で潰れるリスクが構造的に低い。</li>
+      <li><strong>選べる立場でいられる。</strong>銀行や取引先からの信用が厚く、値下げ圧力や不利な条件を断る交渉力を持ちます。</li>
+      <li><strong>不況が買いのタイミングになる。</strong>周りが守りに入る局面で、設備・人材・M&amp;Aに動けるのは現金と自己資本を持つ会社だけです。</li>
+    </ul>
+    <ul class="plain warn" style="margin-top:10px;">
+      <li><strong>守りが強すぎて攻めのタイミングを逃す。</strong>「もっと安全に」と積み続けるうちに、投資すべき窓が閉じることがあります。</li>
+      <li><strong>眠らせた余力が機会損失を生む。</strong>自己資本比率が高くても、現預金が普通預金に眠り、資産が働いていなければROE（自己資本利益率）は下がり続けます。</li>
+      <li><strong>「無借金＝正義」が判断を硬直させる。</strong>低金利の借入で回転を上げる方が合理的な場面でも、一律に借入を避けると成長速度で競合に置いていかれます。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">4</span>銀行はこう見ている</h2>
+    <p>金融機関の目線では、要塞王は「貸したいのに借りてくれない会社」です。自己資本比率50%超・借入依存度20%以下は、格付け上も上位に入りやすい水準で、融資の審査で問題になるのは返済能力ではなく「そもそも融資ニーズがあるか」の方になります。</p>
+    <p style="margin-top:10px;">ただし銀行は同時にこうも見ます ─ 借入実績（返済履歴）が乏しい会社は、いざ多額の資金が必要になった時に「付き合いの実績」で後れを取ることがあります。要塞王にとっての銀行との付き合いは、資金調達ではなく<strong>信用の履歴を買っておく行為</strong>として設計するのが合理的です。当座貸越枠の設定や、小口の借入・完済実績の積み上げがその具体策になります。</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">5</span>次の一手 ─ 90日の進め方</h2>
+    <ol class="steps">
+      <li><strong>余力の棚卸し（〜30日）：</strong>現預金・有価証券・遊休資産を「守りの資金（運転資金◯か月分）」と「攻めの資金」に分け、攻めに回せる金額を1つの数字で確定する。</li>
+      <li><strong>投資枠を紙に書く（〜45日）：</strong>診断のラッキーアクション通り、未来への投資枠として金額と期限を紙に書く。使途は設備・人材・新規開拓から1つだけに絞る（複数に分散しない）。</li>
+      <li><strong>信用の履歴を作る（〜90日）：</strong>メインバンクに決算と投資計画を開示し、当座貸越枠など「使わなくても枠がある」状態を作る。攻めの投資の実行判断は、枠の確保と切り離して行う。</li>
+    </ol>
+    <p class="note">相性の良い視座は、渋沢栄一（論語と算盤 ─ 守りと攻めの両立）と孫正義（余力を一点に投じる決断）。診断結果ではこの2人の視座が自動で読み比べに加わります。</p>
+  </section>
+
+  <div class="cta">
+    <h2>あなたの会社は、要塞王か？</h2>
+    <p>決算書の数字を入れるだけ。安全性・自己資本比率・借入依存度から、あなたの経営タイプを判定します。<br />数字はブラウザ内だけで処理し、外部に送信しません。</p>
+    <a class="btn" href="../../" onclick="fireHelped('type_page_to_diagnosis')">経営タイプ診断を受ける</a>
+  </div>
+
+</div>
+<footer>
+  AI副社長パーク ─ 運営：レイクラム合同会社 ／ <a href="../../">パークトップへ</a><br />
+  本ページは2026年11月27日に作成。診断ロジックはAI副社長パーク本体の判定ルールに基づきます。数字は各出典の公表値・概算で、経営判断は税理士等の専門家への相談を推奨します。
+</footer>
+<script>
+/* REDESIGN 2026-11-28：スクロール・リビール（表示補助のみ） */
+(function () {
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var targets = document.querySelectorAll("section.card, .cta, .verdict");
+  if (reduced || !("IntersectionObserver" in window) || !targets.length) return;
+  targets.forEach(function (el) { el.classList.add("rv"); });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add("rv-in"); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.1 });
+  targets.forEach(function (el) { io.observe(el); });
+  setTimeout(function () { targets.forEach(function (el) { el.classList.add("rv-in"); }); }, 3000);
+})();
+</script>
+</body>
+</html>

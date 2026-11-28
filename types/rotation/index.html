@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>回転の魔術師｜経営タイプ深掘り ─ AI副社長パーク</title>
+<meta name="description" content="AI副社長パークの経営タイプ「回転の魔術師」の深掘り。判定条件は総資本回転率1.8回以上。業種別の回転率・在庫回転率の出典つき数字と、強み・弱み・銀行の見方・次の一手を解説します。" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="回転の魔術師｜経営タイプ深掘り ─ AI副社長パーク" />
+<meta property="og:description" content="資産は眠らせるな、回して稼げ。総資本回転率1.8回超の会社の速さの正体と、薄利の罠。" />
+<meta property="og:url" content="https://ai-vp.com/types/rotation/" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Archivo:wght@700;900&display=swap" rel="stylesheet" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TPFKM7EJ35"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TPFKM7EJ35');
+  var _helpedFired = {};
+  function fireHelped(actionType){
+    if (_helpedFired[actionType]) return; _helpedFired[actionType] = true;
+    gtag('event', 'helped_action', { site: 'ai-fukushacho-park', action_type: actionType });
+  }
+  gtag('event', 'type_page_viewed', { type_key: 'rotation' });
+  fireHelped('type_page_view');
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Noto Sans JP", sans-serif; background: #f4f6fb; color: #262c3d; line-height: 1.75; }
+  .park-head { background: #262c3d; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .park-head .logo { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 18px; color: #ffd93b; text-decoration: none; }
+  .park-head a.back { color: #fff; font-size: 13px; text-decoration: none; border: 1px solid #ffffff66; border-radius: 999px; padding: 4px 14px; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px 64px; }
+  .hero { background: linear-gradient(135deg, #262c3d 0%, #4d2b3a 60%, #e8436f 130%); color: #fff; border-radius: 0 0 28px 28px; padding: 44px 28px 36px; text-align: center; margin: 0 -16px 28px; }
+  .hero .area { display: inline-block; background: #e8436f; color: #fff; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 700; font-size: 13px; border-radius: 999px; padding: 3px 16px; margin-bottom: 14px; }
+  .hero h1 { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: clamp(28px, 5vw, 42px); line-height: 1.35; }
+  .hero .catch { color: #ffd93b; font-weight: 700; font-size: clamp(16px, 3vw, 20px); margin-top: 8px; }
+  .hero p.sub { margin-top: 12px; font-size: 15px; color: #e8eaf2; }
+  section.card { background: #fff; border-radius: 20px; padding: 26px 24px; margin-bottom: 22px; box-shadow: 0 4px 18px rgba(38,44,61,.07); }
+  section.card h2 { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 21px; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  section.card h2 .num { background: #f6ad1f; color: #262c3d; border-radius: 50%; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; flex: none; }
+  section.card p, section.card li { font-size: 15px; }
+  ul.plain { list-style: none; }
+  ul.plain li { padding: 8px 0 8px 30px; position: relative; border-bottom: 1px dashed #e3e6ee; }
+  ul.plain li:last-child { border-bottom: none; }
+  ul.plain li::before { content: "✓"; position: absolute; left: 4px; color: #0f9488; font-weight: 800; }
+  ul.warn li::before { content: "⚠"; color: #e8436f; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .fact { background: #f4f6fb; border-radius: 14px; padding: 16px; }
+  .fact .n { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 26px; color: #262c3d; }
+  .fact .d { font-size: 13.5px; margin-top: 4px; }
+  .fact .src { font-size: 12px; color: #6b7280; margin-top: 6px; }
+  .logic { background: #262c3d; color: #fff; border-radius: 14px; padding: 18px; font-size: 14.5px; }
+  .logic code { color: #ffd93b; font-family: inherit; font-weight: 700; }
+  table.ranges { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+  table.ranges th, table.ranges td { border-bottom: 1px solid #e3e6ee; padding: 8px 6px; text-align: left; }
+  table.ranges td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .steps { counter-reset: st; list-style: none; }
+  .steps li { padding: 10px 0 10px 44px; position: relative; border-bottom: 1px dashed #e3e6ee; font-size: 15px; }
+  .steps li:last-child { border-bottom: none; }
+  .steps li::before { counter-increment: st; content: counter(st); position: absolute; left: 2px; top: 10px; background: #262c3d; color: #ffd93b; border-radius: 50%; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; }
+  .note { font-size: 12.5px; color: #6b7280; margin-top: 10px; }
+  .unknown { background: #fff1f0; border: 2px dashed #ef4b32; border-radius: 14px; padding: 14px 16px; font-size: 14px; margin-top: 14px; }
+  .cta { background: linear-gradient(135deg, #ef4b32, #e8436f); color: #fff; border-radius: 20px; padding: 28px 24px; text-align: center; }
+  .cta h2 { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 21px; margin-bottom: 10px; }
+  .cta p { font-size: 14.5px; }
+  .cta a.btn { display: inline-block; background: #fff; color: #cf3a22; font-weight: 800; font-family: "M PLUS Rounded 1c", sans-serif; border-radius: 999px; padding: 12px 30px; margin-top: 16px; text-decoration: none; font-size: 16px; }
+  footer { text-align: center; font-size: 12.5px; color: #6b7280; padding: 8px 16px 30px; }
+  footer a { color: #4a7fb5; }
+</style>
+<style>
+  /* ===== REDESIGN 2026-11-28：新デザイン言語シェル ===== */
+  body { background: linear-gradient(180deg, #e8f6ff 0%, #eefbf5 45%, #fdf6e3 100%); color: #1c2b4a; }
+  .park-head { background: linear-gradient(90deg, #16294d, #2471a3); box-shadow: 0 10px 24px rgba(22, 41, 77, .18); }
+  .park-head .logo { color: #ffc94d; letter-spacing: .03em; }
+  .hero h1, section.card h2, .cta h2, .verdict .big { font-family: "Noto Sans JP", sans-serif; font-weight: 900; letter-spacing: .01em; }
+  section.card { border-radius: 22px; box-shadow: 0 12px 32px rgba(28, 43, 74, .10); }
+  .cta { background: linear-gradient(130deg, #1d3560, #101c33); border-radius: 22px; }
+  .cta a.btn { font-family: "Noto Sans JP", sans-serif; font-weight: 700; color: #16294d; box-shadow: 0 10px 24px rgba(16, 28, 51, .35); }
+  footer { color: #55627c; }
+  .rv { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s cubic-bezier(.22, .61, .36, 1); }
+  .rv.rv-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+  @media print { .rv { opacity: 1 !important; transform: none !important; } }
+
+  /* ROUND2 2026-11-28：ヒーローをトップの明るい言語（白〜淡色＋ネイビー文字）へ統一。タイプ色はアクセントに残す */
+  .hero { background: linear-gradient(150deg, #ffffff 0%, #fdeef3 100%); color: #1c2b4a; box-shadow: 0 12px 32px rgba(28,43,74,.10); }
+  .hero .catch { color: #c22a54; }
+  .hero p.sub { color: #4a5568; }
+  /* フェードイン：文字は最初から読める状態にし、動きは補助に限定 */
+  .rv { opacity: 1; transform: translateY(12px); }
+</style>
+</head>
+<body>
+<header class="park-head">
+  <a class="logo" href="../../">🎢 AI副社長パーク</a>
+  <a class="back" href="../../">← パークマップへ戻る</a>
+</header>
+<div class="wrap">
+
+  <div class="hero">
+    <span class="area">経営タイプ深掘り A-2</span>
+    <h1>回転の魔術師</h1>
+    <p class="catch">「資産は眠らせるな、回して稼げ」</p>
+    <p class="sub">在庫も売掛金も設備も「置いておく」ことを許さないタイプ。薄利でも速く回せば儲かることを体で知っています。出現割合は約11%（※編集部の目安で、実測統計ではありません）。</p>
+  </div>
+
+  <section class="card">
+    <h2><span class="num">1</span>判定ロジック ─ どうなるとこのタイプになるか</h2>
+    <p style="margin-bottom:12px;">パークの診断はタイプを上から順に判定します。回転の魔術師は、要塞王・バランスの番長の条件に当てはまらなかった会社のうち、回転率が突出している場合に決まります。フォールバック（最終判定）でも回転率が使われる、効率性の旗印のタイプです。</p>
+    <div class="logic">
+      総資本回転率 <code>1.8回以上</code> で「回転の魔術師」（優先判定）<br />
+      最終判定でも 総資本回転率 <code>1.0回以上</code> が回転型の目安<br />
+      総資本回転率 ＝ 売上高 ÷ 総資産
+    </div>
+    <p style="margin-top:12px;">1.8回という線の重さは、業種でまったく違います。パーク内の業種別目安レンジと並べると一目瞭然です。</p>
+    <table class="ranges">
+      <tr><th>業種（パークの目安）</th><th style="text-align:right;">総資本回転率の目安</th><th style="text-align:right;">1.8回との関係</th></tr>
+      <tr><td>製造業</td><td class="num">0.9〜1.2回</td><td class="num">目安上限の1.5倍</td></tr>
+      <tr><td>建設業</td><td class="num">1.0〜1.4回</td><td class="num">目安上限超え</td></tr>
+      <tr><td>サービス業</td><td class="num">1.0〜1.5回</td><td class="num">目安上限超え</td></tr>
+      <tr><td>小売業</td><td class="num">1.4〜2.0回</td><td class="num">目安レンジ内・上位</td></tr>
+      <tr><td>卸売業</td><td class="num">1.6〜2.2回</td><td class="num">目安レンジ内</td></tr>
+    </table>
+    <p class="note">出典：AI副社長パーク内蔵の業種別ベンチマーク（中小企業の一般的な水準をもとにした参考レンジで、公的統計そのものではありません）。つまり製造業で1.8回は「異次元の速さ」、卸売業では「速いが射程内」です。自分の業種の物差しで読んでください。</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span>根拠の数字（出典つき）</h2>
+    <div class="facts">
+      <div class="fact"><div class="n">2.7回</div><div class="d">飲食店・宿泊業の総資本回転率の平均値。店舗という軽い資産で回す業種は、もともと回転率が高く出ます。</div><div class="src">出典：日本政策金融公庫「小企業の経営指標調査」業種別経営指標（飲食店，宿泊業・調査対象850社）</div></div>
+      <div class="fact"><div class="n">在庫回転 約11.5回</div><div class="d">在庫回転率の全産業平均。業種別では卸売業 約16.2回／小売業 約13.0回／製造業 約7.5回。回転の魔術師の速さは、まず在庫の回転に表れます。</div><div class="src">出典：中小企業庁「中小企業実態基本調査（令和6年度）」の法人企業データからの算出値（アラジンオフィス解説記事が集計・掲載）</div></div>
+      <div class="fact"><div class="n">総資産 約1.67億円</div><div class="d">売上3億円の会社が回転率1.8回を出すために必要な総資産の上限。回転率1.0回なら総資産3億円が必要で、その差1.33億円が「眠らせていないお金」の大きさです。</div><div class="src">計算：総資産 ＝ 売上高 ÷ 総資本回転率（編集部試算）</div></div>
+      <div class="fact"><div class="n">出現割合 約11%</div><div class="d">パークの診断における回転の魔術師の出現割合の目安。</div><div class="src">出典：AI副社長パーク診断ロジック内の編集部設定値（実測分布ではありません）</div></div>
+    </div>
+    <div class="unknown">⚠ <strong>未確認事項</strong>：診断を受けた会社全体における回転の魔術師の実際の出現率は、まだ集計できていません（未確認）。約11%は編集部の目安です。また在庫回転率の業種別数値は二次集計記事に基づくもので、原典（中小企業実態基本調査）の原表での直接確認は未確認です。</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span>強みと、つまずきポイント</h2>
+    <ul class="plain">
+      <li><strong>少ない元手で大きな売上を作れる。</strong>資金の回収が速いため、同じ自己資本でも他タイプより大きな商いができます。</li>
+      <li><strong>景気の変化に身軽に対応できる。</strong>在庫と売掛金が滞留しない体質は、需要が反転した時の損失を小さく抑えます。</li>
+      <li><strong>詰まりが数字ですぐ見える。</strong>回転率を週次で見ていれば、現場の異変（滞留在庫・回収遅延）を月次決算より早く察知できます。</li>
+    </ul>
+    <ul class="plain warn" style="margin-top:10px;">
+      <li><strong>回転を追うあまり利益率が薄くなる。</strong>速く回すために値引きで回すと、売上は増えても利益と現金が残りません。「忙しいのに儲からない」の典型パターンです。</li>
+      <li><strong>値決めの力が育っていないことがある。</strong>回転で稼ぐ癖がつくと、価格を上げる交渉・商品構成の見直しが後回しになります。</li>
+      <li><strong>回転の前提が崩れると一気に詰まる。</strong>主要取引先の支払いサイト延長や在庫の滞留が起きると、薄い利益率では吸収しきれません。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">4</span>銀行はこう見ている</h2>
+    <p>金融機関は回転の魔術師を「資金需要が読みにくい会社」と見ます。回転が速い会社は運転資金の必要額が小さく、借入残高も低めに出る一方、売上が急拡大した瞬間に運転資金が跳ね上がるからです。売上3億円・回転率1.8回の会社が売上を2割伸ばすと、同じ回転率を保つだけでも総資産は約3,300万円増える計算になります（編集部試算）。</p>
+    <p style="margin-top:10px;">銀行が評価するのは回転率の絶対値より<strong>安定性</strong>です。売掛金の回収サイトと買掛金の支払いサイトの差（資金ギャップ）が毎月ほぼ一定なら、「管理が効いている回転」と判断されます。逆に、決算月だけ回転率が跳ねる会社は、期末の数字作りを疑われます。月次の試算表で回転の推移を見せられることが、このタイプの信用力になります。</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">5</span>次の一手 ─ 90日の進め方</h2>
+    <ol class="steps">
+      <li><strong>滞留の可視化（〜30日）：</strong>診断のラッキーアクション通り、滞留している在庫・売掛金の金額を1枚に可視化する。在庫は「90日以上動いていないもの」、売掛金は「サイト超過分」を金額で出す。</li>
+      <li><strong>回転率を週次の数字にする（〜60日）：</strong>在庫回転・売掛金回転を週次で見る運用に変える。月次で初めて気づく詰まりを、週次で先回りして潰すのがこのタイプの本領です。</li>
+      <li><strong>速さの次は値決め（〜90日）：</strong>回転が守れたら、主力商品1点だけ値上げのテストをする。回転率を1ポイントも落とさず利益率が上がれば、それが「魔術師の次の型」です。値上げ幅と顧客の反応は未確認のまま進めず、テスト結果で判断してください。</li>
+    </ol>
+    <p class="note">相性の良い視座は、三木谷浩史（回転とデータで回す経営）とジェンスン・ファン（需要を読む速さ）。診断結果ではこの2人の視座が自動で読み比べに加わります。</p>
+  </section>
+
+  <div class="cta">
+    <h2>あなたの会社は、回転の魔術師か？</h2>
+    <p>決算書の数字を入れるだけ。総資本回転率と業種の物差しから、あなたの経営タイプを判定します。<br />数字はブラウザ内だけで処理し、外部に送信しません。</p>
+    <a class="btn" href="../../" onclick="fireHelped('type_page_to_diagnosis')">経営タイプ診断を受ける</a>
+  </div>
+
+</div>
+<footer>
+  AI副社長パーク ─ 運営：レイクラム合同会社 ／ <a href="../../">パークトップへ</a><br />
+  本ページは2026年11月27日に作成。診断ロジックはAI副社長パーク本体の判定ルールに基づきます。数字は各出典の公表値・概算で、経営判断は税理士等の専門家への相談を推奨します。
+</footer>
+<script>
+/* REDESIGN 2026-11-28：スクロール・リビール（表示補助のみ） */
+(function () {
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var targets = document.querySelectorAll("section.card, .cta, .verdict");
+  if (reduced || !("IntersectionObserver" in window) || !targets.length) return;
+  targets.forEach(function (el) { el.classList.add("rv"); });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add("rv-in"); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.1 });
+  targets.forEach(function (el) { io.observe(el); });
+  setTimeout(function () { targets.forEach(function (el) { el.classList.add("rv-in"); }); }, 3000);
+})();
+</script>
+</body>
+</html>

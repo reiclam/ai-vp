@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>疾風の拡大王｜経営タイプ深掘り ─ AI副社長パーク</title>
+<meta name="description" content="AI副社長パークの経営タイプ「疾風の拡大王」の深掘り。判定条件は売上成長率10%以上。10%成長が5年で1.61倍になる複利の計算、成長が運転資金をどれだけ食うかの試算、強み・弱み・銀行の見方・次の一手を出典つきで解説します。" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="疾風の拡大王｜経営タイプ深掘り ─ AI副社長パーク" />
+<meta property="og:description" content="速度こそ戦略。売上成長率10%超の会社の勢いの正体と、伸びが止まった瞬間に現れる固定費の重さ。" />
+<meta property="og:url" content="https://ai-vp.com/types/storm/" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Archivo:wght@700;900&display=swap" rel="stylesheet" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TPFKM7EJ35"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TPFKM7EJ35');
+  var _helpedFired = {};
+  function fireHelped(actionType){
+    if (_helpedFired[actionType]) return; _helpedFired[actionType] = true;
+    gtag('event', 'helped_action', { site: 'ai-fukushacho-park', action_type: actionType });
+  }
+  gtag('event', 'type_page_viewed', { type_key: 'storm' });
+  fireHelped('type_page_view');
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Noto Sans JP", sans-serif; background: #f4f6fb; color: #262c3d; line-height: 1.75; }
+  .park-head { background: #262c3d; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .park-head .logo { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 18px; color: #ffd93b; text-decoration: none; }
+  .park-head a.back { color: #fff; font-size: 13px; text-decoration: none; border: 1px solid #ffffff66; border-radius: 999px; padding: 4px 14px; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px 64px; }
+  .hero { background: linear-gradient(135deg, #262c3d 0%, #4d1f16 60%, #ef4b32 130%); color: #fff; border-radius: 0 0 28px 28px; padding: 44px 28px 36px; text-align: center; margin: 0 -16px 28px; }
+  .hero .area { display: inline-block; background: #ef4b32; color: #fff; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 700; font-size: 13px; border-radius: 999px; padding: 3px 16px; margin-bottom: 14px; }
+  .hero h1 { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: clamp(28px, 5vw, 42px); line-height: 1.35; }
+  .hero .catch { color: #ffd93b; font-weight: 700; font-size: clamp(16px, 3vw, 20px); margin-top: 8px; }
+  .hero p.sub { margin-top: 12px; font-size: 15px; color: #e8eaf2; }
+  section.card { background: #fff; border-radius: 20px; padding: 26px 24px; margin-bottom: 22px; box-shadow: 0 4px 18px rgba(38,44,61,.07); }
+  section.card h2 { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 21px; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  section.card h2 .num { background: #f6ad1f; color: #262c3d; border-radius: 50%; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; flex: none; }
+  section.card p, section.card li { font-size: 15px; }
+  ul.plain { list-style: none; }
+  ul.plain li { padding: 8px 0 8px 30px; position: relative; border-bottom: 1px dashed #e3e6ee; }
+  ul.plain li:last-child { border-bottom: none; }
+  ul.plain li::before { content: "✓"; position: absolute; left: 4px; color: #0f9488; font-weight: 800; }
+  ul.warn li::before { content: "⚠"; color: #e8436f; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .fact { background: #f4f6fb; border-radius: 14px; padding: 16px; }
+  .fact .n { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 26px; color: #262c3d; }
+  .fact .d { font-size: 13.5px; margin-top: 4px; }
+  .fact .src { font-size: 12px; color: #6b7280; margin-top: 6px; }
+  .logic { background: #262c3d; color: #fff; border-radius: 14px; padding: 18px; font-size: 14.5px; }
+  .logic code { color: #ffd93b; font-family: inherit; font-weight: 700; }
+  table.ranges { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+  table.ranges th, table.ranges td { border-bottom: 1px solid #e3e6ee; padding: 8px 6px; text-align: left; }
+  table.ranges td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .steps { counter-reset: st; list-style: none; }
+  .steps li { padding: 10px 0 10px 44px; position: relative; border-bottom: 1px dashed #e3e6ee; font-size: 15px; }
+  .steps li:last-child { border-bottom: none; }
+  .steps li::before { counter-increment: st; content: counter(st); position: absolute; left: 2px; top: 10px; background: #262c3d; color: #ffd93b; border-radius: 50%; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; }
+  .note { font-size: 12.5px; color: #6b7280; margin-top: 10px; }
+  .unknown { background: #fff1f0; border: 2px dashed #ef4b32; border-radius: 14px; padding: 14px 16px; font-size: 14px; margin-top: 14px; }
+  .cta { background: linear-gradient(135deg, #ef4b32, #e8436f); color: #fff; border-radius: 20px; padding: 28px 24px; text-align: center; }
+  .cta h2 { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 21px; margin-bottom: 10px; }
+  .cta p { font-size: 14.5px; }
+  .cta a.btn { display: inline-block; background: #fff; color: #cf3a22; font-weight: 800; font-family: "M PLUS Rounded 1c", sans-serif; border-radius: 999px; padding: 12px 30px; margin-top: 16px; text-decoration: none; font-size: 16px; }
+  footer { text-align: center; font-size: 12.5px; color: #6b7280; padding: 8px 16px 30px; }
+  footer a { color: #4a7fb5; }
+</style>
+<style>
+  /* ===== REDESIGN 2026-11-28：新デザイン言語シェル ===== */
+  body { background: linear-gradient(180deg, #e8f6ff 0%, #eefbf5 45%, #fdf6e3 100%); color: #1c2b4a; }
+  .park-head { background: linear-gradient(90deg, #16294d, #2471a3); box-shadow: 0 10px 24px rgba(22, 41, 77, .18); }
+  .park-head .logo { color: #ffc94d; letter-spacing: .03em; }
+  .hero h1, section.card h2, .cta h2, .verdict .big { font-family: "Noto Sans JP", sans-serif; font-weight: 900; letter-spacing: .01em; }
+  section.card { border-radius: 22px; box-shadow: 0 12px 32px rgba(28, 43, 74, .10); }
+  .cta { background: linear-gradient(130deg, #1d3560, #101c33); border-radius: 22px; }
+  .cta a.btn { font-family: "Noto Sans JP", sans-serif; font-weight: 700; color: #16294d; box-shadow: 0 10px 24px rgba(16, 28, 51, .35); }
+  footer { color: #55627c; }
+  .rv { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s cubic-bezier(.22, .61, .36, 1); }
+  .rv.rv-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+  @media print { .rv { opacity: 1 !important; transform: none !important; } }
+
+  /* ROUND2 2026-11-28：ヒーローをトップの明るい言語（白〜淡色＋ネイビー文字）へ統一。タイプ色はアクセントに残す */
+  .hero { background: linear-gradient(150deg, #ffffff 0%, #fdeee9 100%); color: #1c2b4a; box-shadow: 0 12px 32px rgba(28,43,74,.10); }
+  .hero .catch { color: #cf3a22; }
+  .hero p.sub { color: #4a5568; }
+  /* フェードイン：文字は最初から読める状態にし、動きは補助に限定 */
+  .rv { opacity: 1; transform: translateY(12px); }
+</style>
+</head>
+<body>
+<header class="park-head">
+  <a class="logo" href="../../">🎢 AI副社長パーク</a>
+  <a class="back" href="../../">← パークマップへ戻る</a>
+</header>
+<div class="wrap">
+
+  <div class="hero">
+    <span class="area">経営タイプ深掘り A-4</span>
+    <h1>疾風の拡大王</h1>
+    <p class="catch">「速度こそ戦略」</p>
+    <p class="sub">考えるより先に動く。売上が伸びている時の自分が一番好きなタイプ。止まっていること自体がリスクだと感じています。出現割合は約12%（※編集部の目安で、実測統計ではありません）。なお売上成長率は前期売上を入力した場合だけ判定に使われます ─ 入れなければ、このタイプにはなりません。</p>
+  </div>
+
+  <section class="card">
+    <h2><span class="num">1</span>判定ロジック ─ どうなるとこのタイプになるか</h2>
+    <p style="margin-bottom:12px;">パークの診断はタイプを上から順に判定します。拡大王は、再建の志士・要塞王・バランスの番長・回転の魔術師・高収益の求道者の条件に当てはまらなかった会社のうち、拡大の勢いが際立っている場合に決まります。フォールバック（最終判定）でも成長率が使われます。</p>
+    <div class="logic">
+      売上成長率 <code>10%以上</code> で「疾風の拡大王」（優先判定）<br />
+      最終判定でも 売上成長率 <code>5%以上</code> が拡大王型の目安<br />
+      売上成長率 ＝（売上高 − 前期売上高）÷ 前期売上高
+    </div>
+    <p style="margin-top:12px;">10%成長の重さは、続いた年数でまったく変わります。単年の数字と、複利で積み上がった姿を並べて読んでください。</p>
+    <table class="ranges">
+      <tr><th>年成長率が続いた場合</th><th style="text-align:right;">3年後</th><th style="text-align:right;">5年後</th><th style="text-align:right;">売上2倍まで</th></tr>
+      <tr><td>年5%成長</td><td class="num">1.16倍</td><td class="num">1.28倍</td><td class="num">約14.2年</td></tr>
+      <tr><td>年10%成長（拡大王の入口）</td><td class="num">1.33倍</td><td class="num">1.61倍</td><td class="num">約7.3年</td></tr>
+      <tr><td>年20%成長</td><td class="num">1.73倍</td><td class="num">2.49倍</td><td class="num">約3.8年</td></tr>
+    </table>
+    <p class="note">計算：各倍率は（1＋成長率）の累乗、2倍までの年数は72の法則ではなく対数による計算値（編集部試算）。単年10%は「勢い」、3年続く10%は「会社の格が変わる成長」です。</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span>根拠の数字（出典つき）</h2>
+    <div class="facts">
+      <div class="fact"><div class="n">5年で1.61倍</div><div class="d">売上3億円の会社が年10%成長を5年続けると、売上は約4.83億円になります。逆に言えば、その間に必要な人・設備・在庫も同じ比率で増える設計が要ります。</div><div class="src">計算：3億円 × 1.10の5乗 ≒ 4.83億円（編集部試算）</div></div>
+      <div class="fact"><div class="n">約6,000万円</div><div class="d">売上3億円・総資本回転率1.0回の会社が売上を20%（6,000万円）伸ばす時に、同じ回転率を保つために増える総資産の目安。成長は、利益が出ていても先に運転資金を食います。</div><div class="src">計算：増える総資産 ＝ 増える売上 ÷ 総資本回転率 ＝ 6,000万円 ÷ 1.0（編集部試算）</div></div>
+      <div class="fact"><div class="n">スコア 88点</div><div class="d">パークのスコア換算では、売上成長率10%は効率性の換算で88点、20%で100点。0%は48点、マイナス5%は30点 ─ 成長率の符号ひとつで評価は大きく動きます。</div><div class="src">出典：AI副社長パーク診断のスコア換算表（売上成長率の区間線形補間）</div></div>
+      <div class="fact"><div class="n">出現割合 約12%</div><div class="d">パークの診断における拡大王の出現割合の目安。ただし前期売上を入力した会社だけが判定対象になるため、実際の母数は他のタイプより小さくなります。</div><div class="src">出典：AI副社長パーク診断ロジック内の編集部設定値（実測分布ではありません）</div></div>
+    </div>
+    <div class="unknown">⚠ <strong>未確認事項</strong>：診断を受けた会社全体における拡大王の実際の出現率は、まだ集計できていません（未確認）。約12%は編集部の目安です。また自社の成長が市場全体の伸びによるものか、自社のシェア拡大によるものかの切り分けは、この診断だけでは未確認です ─ 業界の伸び率との比較は別途必要です。</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span>強みと、つまずきポイント</h2>
+    <ul class="plain">
+      <li><strong>成長の勢いそのものが武器。</strong>新規の顧客・人材・金融機関のすべてが、伸びている会社に集まってきます。採用でも融資でも、成長率は最強の説明資料です。</li>
+      <li><strong>固定費の重さを、成長で相対的に軽くできる。</strong>売上が伸びる会社は、人件費や家賃の比率が自然に下がり、利益率まで改善する好循環に入れます。</li>
+      <li><strong>意思決定の速さが組織に染みついている。</strong>拡大局面で鍛えた「まず動く」文化は、市場が反転した時の対応速度にもなります。</li>
+    </ul>
+    <ul class="plain warn" style="margin-top:10px;">
+      <li><strong>伸びの裏で管理と資金繰りが追いつかなくなる。</strong>上の試算の通り、成長には売上の伸びに比例した資産の増加が先行します。黒字でも現金が足りなくなる「黒字倒産」のリスクは、成長期にこそ高まります。</li>
+      <li><strong>売上が止まった瞬間、固定費の重さが姿を現す。</strong>拡大に合わせて増やした人・設備・拠点は、売上が横ばいになった途端に利益を圧迫します。固定費の増加は、売上の伸びより1テンポ遅れて承認する規律が要ります。</li>
+      <li><strong>伸びの源泉が1つだと、反転も速い。</strong>大口顧客や単一チャネルに依存した成長は、その1つの変化で成長率ごと崩れます。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">4</span>銀行はこう見ている</h2>
+    <p>金融機関は拡大王を「融資したいが、資金使途を厳しく見る会社」と見ます。成長している会社の資金需要は正当で、銀行にとっても貸しやすい相手です。ただしパークの銀行目線のロジックが示す通り、売上が減少に転じた局面では銀行は「将来の返済原資」を慎重に見ます ─ 成長が前提の借入ほど、成長が止まった時の説明が問われます。</p>
+    <p style="margin-top:10px;">銀行が評価するのは成長率の絶対値より<strong>成長の中身と資金計画の一致</strong>です。受注残・継続契約・来期の見通しなど、決算書の外にある前向きな材料を資料にできると評価は変わります（パークの銀行目線ロジックでも、売上減少局面での前向き資料の提示が評価を変える点として明示されています）。拡大王こそ、成長率と一緒に「増えた売上に対して運転資金がいくら要り、どうまかなうか」の1枚を常備すべきタイプです。</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">5</span>次の一手 ─ 90日の進め方</h2>
+    <ol class="steps">
+      <li><strong>伸びの源泉を特定する（〜30日）：</strong>診断のラッキーアクション通り、伸びの源泉（どの顧客・商品が売上を伸ばしたか）を金額で特定する。上位の源泉が全体の伸びの何割を占めるか ─ 集中度を1つの数字で確定します。</li>
+      <li><strong>運転資金の先読み表を作る（〜60日）：</strong>今の成長率が続いた場合に必要な総資産の増加額を、回転率から逆算して月次で追う表を作る。資金の不足は「起きてから」ではなく「3か月前に見える」状態にします。</li>
+      <li><strong>次の資源を源泉へ集中させる（〜90日）：</strong>特定した源泉に、人と予算の次の配分を集中させる。同時に、売上が横ばいになった場合に止める固定費の順番（ブレーキの設計）も紙に書いておく ─ アクセルとブレーキを同じ会議で決めるのが拡大王の完成形です。</li>
+    </ol>
+    <p class="note">相性の良い視座は、孫正義（成長への一点集中）とイーロン・マスク（速度と第一原理）。診断結果ではこの2人の視座が自動で読み比べに加わります。</p>
+  </section>
+
+  <div class="cta">
+    <h2>あなたの会社は、疾風の拡大王か？</h2>
+    <p>決算書の数字を入れるだけ。前期の売上も入れると、売上成長率からあなたの経営タイプを判定します。<br />数字はブラウザ内だけで処理し、外部に送信しません。</p>
+    <a class="btn" href="../../" onclick="fireHelped('type_page_to_diagnosis')">経営タイプ診断を受ける</a>
+  </div>
+
+</div>
+<footer>
+  AI副社長パーク ─ 運営：レイクラム合同会社 ／ <a href="../../">パークトップへ</a><br />
+  本ページは2026年11月28日に作成。診断ロジックはAI副社長パーク本体の判定ルールに基づきます。数字は各出典の公表値・概算で、経営判断は税理士等の専門家への相談を推奨します。
+</footer>
+<script>
+/* REDESIGN 2026-11-28：スクロール・リビール（表示補助のみ） */
+(function () {
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var targets = document.querySelectorAll("section.card, .cta, .verdict");
+  if (reduced || !("IntersectionObserver" in window) || !targets.length) return;
+  targets.forEach(function (el) { el.classList.add("rv"); });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add("rv-in"); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.1 });
+  targets.forEach(function (el) { io.observe(el); });
+  setTimeout(function () { targets.forEach(function (el) { el.classList.add("rv-in"); }); }, 3000);
+})();
+</script>
+</body>
+</html>

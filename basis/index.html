@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>計算根拠 ─ 会社の値段・倒産耐久・偏差値・A/B/C判定の算式と前提｜AI副社長パーク</title>
+    <meta name="description" content="AI副社長パークの診断で使う計算の算式・前提・限界をすべて公開します。会社の値段、倒産耐久テスト、同業偏差値、相談の目安（A/B/C判定）の根拠はこちらです。" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TPFKM7EJ35"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-TPFKM7EJ35');
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root { --navy:#262c3d; --navy-panel:#1c2b4a; --blue:#0068b7; --ink:#303441; --ink-soft:#5a6070; --line:#e3e0d5; --paper:#f9f7f0; --gold:#e9a13b; }
+      * { box-sizing: border-box; }
+      body { margin:0; font-family:"Noto Sans JP",sans-serif; color:var(--ink); background:linear-gradient(180deg,#eaf4fb 0%,#eefaf3 34%,#fdf6e3 68%,#f3eafd 100%); line-height:1.75; }
+      .wrap { max-width:880px; margin:0 auto; padding:0 20px; }
+      .park-head { background:linear-gradient(120deg,#2b3350,#1c2b4a 55%,#0d4d79); color:#fff; }
+      .park-head .wrap { display:flex; align-items:center; justify-content:space-between; padding-top:14px; padding-bottom:14px; }
+      .park-name { font-weight:900; letter-spacing:.04em; }
+      .park-name small { display:block; font-weight:500; font-size:11px; color:#bcd2ea; letter-spacing:.14em; }
+      .back { color:#fff; text-decoration:none; font-weight:700; font-size:13px; border:1.5px solid rgba(255,255,255,.55); padding:7px 14px; border-radius:999px; white-space:nowrap; }
+      .hero { background:linear-gradient(150deg,#ffffff 0%,#e8f1fb 100%); border-radius:0 0 28px 28px; box-shadow:0 12px 32px rgba(28,43,74,.10); padding:44px 0 36px; }
+      .area { display:inline-block; font-weight:900; font-size:12px; letter-spacing:.12em; color:#fff; background:#0068b7; border-radius:999px; padding:4px 14px; }
+      .hero h1 { font-size:clamp(28px,5.4vw,42px); font-weight:900; color:var(--navy); margin:14px 0 8px; line-height:1.35; }
+      .hero .catch { font-weight:900; color:#0068b7; font-size:clamp(16px,3vw,20px); margin:0 0 10px; }
+      .hero p.sub { color:#4a5568; margin:0; }
+      main { padding:34px 0 10px; }
+      section.card { background:#fff; border-radius:20px; box-shadow:0 10px 30px rgba(28,43,74,.08); padding:26px 28px; margin-bottom:20px; }
+      section.card h2 { font-size:21px; font-weight:900; color:var(--navy); margin:0 0 12px; }
+      section.card h3 { font-size:16.5px; font-weight:900; color:var(--navy); margin:20px 0 6px; }
+      section.card p, section.card li { font-size:15px; }
+      section.card ul, section.card ol { padding-left:1.3em; margin:8px 0; }
+      section.card li { margin-bottom:5px; }
+      .formula { background:#f4f6fb; border-radius:12px; padding:14px 18px; font-weight:700; color:var(--navy-panel); margin:10px 0; }
+      table { border-collapse:collapse; width:100%; margin:10px 0; font-size:14.5px; }
+      th, td { border:1px solid var(--line); padding:8px 12px; text-align:left; }
+      th { background:#f4f6fb; color:var(--navy); font-weight:900; }
+      .note { font-size:13px; color:var(--ink-soft); }
+      .cta { background:linear-gradient(120deg,#2b3350,#1c2b4a 55%,#0d4d79); color:#fff; border-radius:20px; padding:28px; text-align:center; margin:26px 0 34px; }
+      .cta .t { font-weight:900; font-size:20px; margin:0 0 8px; }
+      .cta p { margin:0 0 16px; color:#dbe6f5; font-size:14.5px; }
+      .btn { display:inline-block; background:linear-gradient(120deg,#f5b942,#e9a13b); color:#262c3d; font-weight:900; text-decoration:none; padding:13px 26px; border-radius:999px; margin:4px; }
+      .btn.ghost { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.6); }
+      footer { background:#141a2e; color:#aab4cc; font-size:13px; padding:30px 0 40px; }
+      footer .f-name { color:#fff; font-weight:900; font-size:16px; margin:0 0 6px; }
+      footer p { margin:4px 0; }
+      footer a { color:#ffc94d; }
+      @media (max-width:640px){ section.card{padding:20px;} .park-head .wrap{padding-top:10px;padding-bottom:10px;} }
+        </style>
+  </head>
+  <body>
+    <header class="park-head">
+      <div class="wrap">
+        <div class="park-name">AI副社長パーク<small>AI VP PARK</small></div>
+        <a class="back" href="../">← パークトップへ</a>
+      </div>
+    </header>
+    <div class="hero">
+      <div class="wrap">
+        <span class="area">BASIS ─ 計算根拠</span>
+        <h1>計算根拠 ─ 数字の出し方、全部出します</h1>
+        <p class="catch">ブラックボックスの診断は、信用しなくて大丈夫です。</p>
+        <p class="sub">会社の値段・倒産耐久・偏差値・相談の目安（A/B/C判定）について、算式と前提と限界を1ページにまとめました。</p>
+      </div>
+    </div>
+    <main>
+      <div class="wrap">
+
+        <section class="card">
+          <h2>このページについて</h2>
+          <p>AI副社長パークの診断は、ブラックボックスにしません。このページでは、すべての計算の算式・前提・限界を公開します。数字の出し方に納得できない場合は、遠慮なくお問い合わせください。指摘を受けたら、根拠を確認して直します。</p>
+          <p class="note">最終更新日：2026年11月28日／対象：トップページの経営タイプ診断、簡易チェック、勝ち目診断を除く各アトラクション</p>
+        </section>
+
+        <section class="card" id="value">
+          <h2>会社の値段（簡易試算）</h2>
+          <p>2つの見方を並べ、小さい方〜大きい方を「値段の幅」として出します。</p>
+          <div class="formula">a（純資産ベース）＝ 自己資本（純資産）の金額</div>
+          <div class="formula">b（収益ベース）＝ 営業利益 × 業種倍率（営業利益が赤字の場合は経常利益で代用）</div>
+          <table>
+            <tr><th>業種</th><th>倍率</th></tr>
+            <tr><td>製造業</td><td>5倍</td></tr>
+            <tr><td>卸売業</td><td>4倍</td></tr>
+            <tr><td>小売業</td><td>4倍</td></tr>
+            <tr><td>建設業</td><td>4倍</td></tr>
+            <tr><td>サービス業</td><td>6倍</td></tr>
+            <tr><td>その他</td><td>5倍</td></tr>
+          </table>
+          <h3>前提と限界</h3>
+          <ul>
+            <li>片方しか出せない場合は、その1つだけを表示します。両方とも出せない場合は「算定できません」と表示します。</li>
+            <li>土地・建物の含み損益、のれん（営業権）、簿外の債務などは含みません。実際のM&amp;Aの評価額とは異なります。</li>
+            <li>あくまで「自社の値段の目安を知る」ための簡易試算であり、売却価格を約束するものではありません。</li>
+          </ul>
+        </section>
+
+        <section class="card" id="durability">
+          <h2>倒産耐久テスト</h2>
+          <p>売上が10%・30%・50%落ちた局面で、手元の資金が何ヶ月もつかを試算します。</p>
+          <div class="formula">前提資金 ＝ 現金及び預金（未入力の場合は流動資産で代用し、その旨を表示します）</div>
+          <div class="formula">月次収支 ＝ 営業利益 ÷ 12 −（売上 × 下落率 × 粗利率 ÷ 12）</div>
+          <div class="formula">耐久月数 ＝ 前提資金 ÷ 月次赤字額（月次収支が黒字の場合は「黒字維持」と表示します）</div>
+          <p>粗利率は（売上 − 売上原価）÷ 売上で計算します。ランクは売上−30%ケースの耐久月数で判定します。</p>
+          <table>
+            <tr><th>耐久月数（−30%ケース）</th><th>ランク</th></tr>
+            <tr><td>24ヶ月以上（黒字維持を含む）</td><td>鉄壁</td></tr>
+            <tr><td>12ヶ月以上</td><td>堅実</td></tr>
+            <tr><td>6ヶ月以上</td><td>要注意</td></tr>
+            <tr><td>6ヶ月未満</td><td>危険</td></tr>
+          </table>
+          <h3>前提と限界</h3>
+          <ul>
+            <li>粗利率は現状のまま、販管費などの固定費も現状のまま、という前提です。実際には経費の削減や金融機関との交渉で、耐久は延ばせます。</li>
+            <li>借入金の返済や設備投資の支出は、この簡易試算には含みません。</li>
+          </ul>
+        </section>
+
+        <section class="card" id="standing">
+          <h2>同業での立ち位置・偏差値</h2>
+          <p>業種ごとの目安レンジと比べて、御社の立ち位置を偏差値（25〜75）で出します。対象は、自己資本比率・売上高営業利益率・流動比率・売上成長率・ROAの5指標です。</p>
+          <div class="formula">各指標の偏差値 ＝ 50 ＋（実績値 − レンジ中央）÷（レンジ幅 × 10%）× 10 ── 25〜75の範囲に制限</div>
+          <p>全体の偏差値は5指標の平均です。「同業100社中 上位○社相当」は、偏差値を正規分布に当てはめた目安です。</p>
+          <h3>前提と限界</h3>
+          <ul>
+            <li>目安レンジは、中小企業の財務指標の公表資料をもとに当サイトが設定した参考レンジであり、公的統計の数値そのものではありません。</li>
+            <li>業種の細分類や会社の規模による差は反映していません。順位はあくまで目安としてお使いください。</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>格付けスコア（総合点）と経営タイプ</h2>
+          <h3>格付けスコア</h3>
+          <p>安全性40%・収益性35%・効率性25%の配分で3軸を採点し、加重平均を総合点（100点満点）とします。各指標は、区間の目安に照らして線形に0〜100点へ換算します。</p>
+          <table>
+            <tr><th>総合点</th><th>ランク</th></tr>
+            <tr><td>85点以上</td><td>S</td></tr>
+            <tr><td>70点以上</td><td>A</td></tr>
+            <tr><td>55点以上</td><td>B</td></tr>
+            <tr><td>40点以上</td><td>C</td></tr>
+            <tr><td>40点未満</td><td>D</td></tr>
+          </table>
+          <h3>経営タイプ</h3>
+          <p>8つの経営タイプは、安全性・自己資本比率・借入依存度・利益の出方・成長のしかたなどを、決まった優先順位のルールで照らし合わせて判定します。たとえば「無借金の要塞王」は、安全性のスコアが90点以上・自己資本比率50%以上・借入依存度20%以下（借入金の入力がない場合を含む）を満たす場合に判定されます。</p>
+        </section>
+
+        <section class="card" id="abc">
+          <h2>相談の目安（A／B／C判定）</h2>
+          <p>結果画面の冒頭に出る「相談の目安」は、格付けスコアとは別の、追加の表示です。スコアそのものは変えていません。判定は次の公開基準だけで行います。</p>
+          <table>
+            <tr><th>判定</th><th>基準</th><th>表示する言葉</th></tr>
+            <tr><td>A</td><td>耐久月数（売上−30%ケース）が3ヶ月以上・自己資本比率30%以上・営業利益が黒字、のすべてを満たす</td><td>現時点では、顧問相談の必要性は低めです</td></tr>
+            <tr><td>C</td><td>耐久月数（同）が1ヶ月未満、または純資産がマイナス（債務超過）</td><td>早めに専門家へ相談することをおすすめします</td></tr>
+            <tr><td>B</td><td>AでもCでもない</td><td>まず自社で改善できることがあります</td></tr>
+          </table>
+          <ul>
+            <li>入力は1期分のため、「2期連続の赤字」は判定に使っていません。</li>
+            <li>Cの場合でも、相談先はレイクラムに限りません。顧問税理士、取引金融機関、公的な経営相談窓口も選択肢として結果画面に明記しています。</li>
+            <li>この判定は目安であり、融資の可否や専門家の助言を保証するものではありません。</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>簡易チェック（3項目）の前提</h2>
+          <ul>
+            <li>会社の値段は、収益ベース（営業利益 × 業種倍率）のみで概算します。純資産ベースは出しません。</li>
+            <li>倒産耐久の概算は、売上原価を入力した場合に限り、本診断と同じ式・同じランク基準で計算します。</li>
+            <li>現預金の「月商の約○ヶ月分」は、現預金 ÷（売上 ÷ 12）です。</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>限界と注意 ─ 共通</h2>
+          <ul>
+            <li>このサイトの計算は、経営の意思決定を助けるための簡易試算です。税理士・公認会計士・金融機関など専門家の助言に代わるものではありません。</li>
+            <li>入力した決算数値は、すべてブラウザの中だけで処理します。外部への送信・保存はしません。</li>
+            <li>計算の前提や倍率・閾値を変更した場合は、このページの更新日と内容を更新します。</li>
+          </ul>
+        </section>
+
+        <div class="cta">
+          <p class="t">根拠を見たうえで、診断へどうぞ</p>
+          <p>数字はブラウザの中だけで処理します。外部への送信・保存はしません。相談は任意です。</p>
+          <a class="btn" href="../#form-sec">無料で診断してみる</a>
+          <a class="btn ghost" href="mailto:info@reiclam.com">無料相談に申し込む</a>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        <p class="f-name">AI副社長パーク ─ 経営タイプ診断</p>
+        <p>運営：レイクラム合同会社（経営顧問サービス）</p>
+        <p>お問い合わせ：info@reiclam.com</p>
+        <p><a href="../basis/">計算根拠</a> ／ <a href="../charter/">編集憲章・顧問サービス</a> ／ <a href="../kachime/">勝ち目診断</a></p>
+        <p>入力した数字はブラウザの中だけで処理します。外部への送信・保存はしません。</p>
+      </div>
+    </footer>
+  </body>
+</html>

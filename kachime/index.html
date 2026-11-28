@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>勝ち目診断 第1回｜防犯グッズ×楽天アフィリエイトメディア ─ AI副社長パーク</title>
+<meta name="description" content="その事業、アリかナシか。同じ事業アイデアをChatGPT・Claude・Museの3つのAIが別々に診断し、一致した点と割れた点を並べ、最後は自分の金で賭ける当事者・藤井が「やる／やらない」を判定する、AI副社長パークの新アトラクション。第1回は防犯グッズ×楽天アフィリエイトメディア。" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="勝ち目診断 第1回｜防犯グッズ×楽天アフィリエイトメディア" />
+<meta property="og:description" content="3つのAIの合議＋藤井判定で、事業アイデアの勝ち目を判定する。ChatGPTの楽観シミュレーション vs Claudeの冷静な逆算 vs 出典つき調査。" />
+<meta property="og:url" content="https://ai-vp.com/kachime/" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Archivo:wght@700;900&display=swap" rel="stylesheet" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TPFKM7EJ35"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TPFKM7EJ35');
+  var _helpedFired = {};
+  function fireHelped(actionType){
+    if (_helpedFired[actionType]) return; _helpedFired[actionType] = true;
+    gtag('event', 'helped_action', { site: 'ai-fukushacho-park', action_type: actionType });
+  }
+  gtag('event', 'kachime_viewed', { episode_id: 'ep01_bouhan' });
+  fireHelped('kachime_view');
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Noto Sans JP", sans-serif; background: #f4f6fb; color: #262c3d; line-height: 1.75; }
+  .park-head { background: #262c3d; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .park-head .logo { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 18px; color: #ffd93b; text-decoration: none; }
+  .park-head a.back { color: #fff; font-size: 13px; text-decoration: none; border: 1px solid #ffffff66; border-radius: 999px; padding: 4px 14px; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px 64px; }
+  .hero { background: linear-gradient(135deg, #262c3d 0%, #3a2b4d 60%, #5b2333 100%); color: #fff; border-radius: 0 0 28px 28px; padding: 44px 28px 36px; text-align: center; margin: 0 -16px 28px; }
+  .hero .area { display: inline-block; background: #ef4b32; color: #fff; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 700; font-size: 13px; border-radius: 999px; padding: 3px 16px; margin-bottom: 14px; }
+  .hero h1 { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: clamp(26px, 5vw, 40px); line-height: 1.35; }
+  .hero .ep { color: #ffd93b; font-weight: 700; margin-bottom: 6px; }
+  .hero p.sub { margin-top: 12px; font-size: 15px; color: #e8eaf2; }
+  section.card { background: #fff; border-radius: 20px; padding: 26px 24px; margin-bottom: 22px; box-shadow: 0 4px 18px rgba(38,44,61,.07); }
+  section.card h2 { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 21px; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  section.card h2 .num { background: #f6ad1f; color: #262c3d; border-radius: 50%; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; flex: none; }
+  .verdict { background: #fff8e6; border: 3px solid #f6ad1f; border-radius: 20px; padding: 28px 24px; margin-bottom: 22px; text-align: center; }
+  .verdict .label { font-size: 13px; font-weight: 700; letter-spacing: .12em; color: #8a5a12; }
+  .verdict .big { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: clamp(30px, 6vw, 44px); color: #b97a08; margin: 6px 0 10px; }
+  .verdict p { font-size: 15px; text-align: left; }
+  ul.agree { list-style: none; }
+  ul.agree li { padding: 8px 0 8px 30px; position: relative; border-bottom: 1px dashed #e3e6ee; font-size: 15px; }
+  ul.agree li:last-child { border-bottom: none; }
+  ul.agree li::before { content: "✓"; position: absolute; left: 4px; color: #0f9488; font-weight: 800; }
+  .split-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .split-item { border-radius: 14px; padding: 16px; font-size: 14px; }
+  .split-item h3 { font-size: 14px; margin-bottom: 6px; font-family: "M PLUS Rounded 1c", sans-serif; }
+  .c-gpt { background: #eef6ff; border: 2px solid #4a7fb5; }
+  .c-claude { background: #fdf1f5; border: 2px solid #e8436f; }
+  .c-research { background: #e9faf6; border: 2px solid #0f9488; }
+  .split-topic { font-weight: 700; margin: 16px 0 8px; font-size: 15px; }
+  .split-topic:first-of-type { margin-top: 0; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .fact { background: #f4f6fb; border-radius: 14px; padding: 16px; }
+  .fact .n { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 26px; color: #262c3d; }
+  .fact .d { font-size: 13.5px; margin-top: 4px; }
+  .fact .src { font-size: 12px; color: #6b7280; margin-top: 6px; }
+  .sim-presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .sim-presets button { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 700; font-size: 13.5px; border-radius: 999px; border: 2px solid #262c3d; background: #fff; color: #262c3d; padding: 7px 16px; cursor: pointer; }
+  .sim-presets button.active { background: #262c3d; color: #ffd93b; }
+  .sim-row { display: grid; grid-template-columns: 130px 1fr 92px; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 14px; }
+  .sim-row output { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  input[type="range"] { width: 100%; accent-color: #ef4b32; }
+  .sim-result { background: #262c3d; color: #fff; border-radius: 14px; padding: 18px; text-align: center; margin-top: 16px; }
+  .sim-result .yen { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: clamp(28px, 5vw, 38px); color: #ffd93b; }
+  .sim-result .detail { font-size: 13.5px; color: #d6dae6; margin-top: 4px; }
+  .note { font-size: 12.5px; color: #6b7280; margin-top: 10px; }
+  .cta { background: linear-gradient(135deg, #ef4b32, #e8436f); color: #fff; border-radius: 20px; padding: 28px 24px; text-align: center; }
+  .cta h2 { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 21px; margin-bottom: 10px; }
+  .cta p { font-size: 14.5px; }
+  .cta a.btn { display: inline-block; background: #fff; color: #cf3a22; font-weight: 800; font-family: "M PLUS Rounded 1c", sans-serif; border-radius: 999px; padding: 12px 30px; margin-top: 16px; text-decoration: none; font-size: 16px; }
+  footer { text-align: center; font-size: 12.5px; color: #6b7280; padding: 8px 16px 30px; }
+  footer a { color: #4a7fb5; }
+  .unknown { background: #fff1f0; border: 2px dashed #ef4b32; border-radius: 14px; padding: 14px 16px; font-size: 14px; margin-top: 14px; }
+</style>
+<style>
+  /* ===== REDESIGN 2026-11-28：新デザイン言語シェル ===== */
+  body { background: linear-gradient(180deg, #e8f6ff 0%, #eefbf5 45%, #fdf6e3 100%); color: #1c2b4a; }
+  .park-head { background: linear-gradient(90deg, #16294d, #2471a3); box-shadow: 0 10px 24px rgba(22, 41, 77, .18); }
+  .park-head .logo { color: #ffc94d; letter-spacing: .03em; }
+  .hero h1, section.card h2, .cta h2, .verdict .big { font-family: "Noto Sans JP", sans-serif; font-weight: 900; letter-spacing: .01em; }
+  section.card { border-radius: 22px; box-shadow: 0 12px 32px rgba(28, 43, 74, .10); }
+  .cta { background: linear-gradient(130deg, #1d3560, #101c33); border-radius: 22px; }
+  .cta a.btn { font-family: "Noto Sans JP", sans-serif; font-weight: 700; color: #16294d; box-shadow: 0 10px 24px rgba(16, 28, 51, .35); }
+  footer { color: #55627c; }
+  .rv { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s cubic-bezier(.22, .61, .36, 1); }
+  .rv.rv-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+  @media print { .rv { opacity: 1 !important; transform: none !important; } }
+
+  /* ROUND2 2026-11-28：ヒーローをトップの明るい言語（白〜淡色＋ネイビー文字）へ統一。タイプ色はアクセントに残す */
+  .hero { background: linear-gradient(150deg, #ffffff 0%, #f3eafd 100%); color: #1c2b4a; box-shadow: 0 12px 32px rgba(28,43,74,.10); }
+  .hero .catch { color: #5b34b8; }
+  .hero p.sub { color: #4a5568; }
+  .hero .sim-note { color: #4a5568; }
+  .hero .sim-label { color: #4a5568; }
+  /* フェードイン：文字は最初から読める状態にし、動きは補助に限定 */
+  .rv { opacity: 1; transform: translateY(12px); }
+</style>
+</head>
+<body>
+<header class="park-head">
+  <a class="logo" href="../">🎢 AI副社長パーク</a>
+  <a class="back" href="../">← パークマップへ戻る</a>
+</header>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="ep">新アトラクション「勝ち目診断」第1回</div>
+    <span class="area">チャレンジエリア</span>
+    <h1>防犯グッズ×楽天アフィリエイト<br />メディアに、勝ち目はあるか</h1>
+    <p class="sub">同じ事業アイデアを、ChatGPT・Claude・Muse（出典つき深掘り調査）の3者が別々に診断。<br />一致した点と、意見が割れた点を並べて見せます。最後の判定は、人間が下します。</p>
+  </div>
+
+  <div class="verdict">
+    <div class="label">藤井判定 ─ 自分の金と時間で賭ける当事者として</div>
+    <div class="big">条件付きGO</div>
+    <p>汎用の「防犯グッズおすすめメディア」のままなら、勝ち目はほぼないのでやらない。やるなら形を変える：①窓に特化し、警察統計で裏付けする ②賃貸・一人暮らしに絞る ③自治体補助金で「実質いくらで買えるか」を計算して見せる ④事件の当日に「今やること」を出す速報の型 ⑤予算別セット提案で低い料率を補う。この5点を同時に満たせるなら、可能性はある。</p>
+  </div>
+
+  <section class="card">
+    <h2><span class="num">1</span>三者合議 ─ 一致した点</h2>
+    <ul class="agree">
+      <li>サイト名の第一候補は「AI防犯部」（3者とも提示）</li>
+      <li>主戦場は窓・玄関。窓特化は警察統計でも裏付けられる</li>
+      <li>賃貸・一人暮らしへの特化が勝ち筋</li>
+      <li>記事の量産ではなく「診断ツール」が核になる</li>
+      <li>護身用品（警棒・催涙スプレー等）は主力にしない</li>
+      <li>恐怖をあおる売り方はしない（信頼とブランドを削る）</li>
+      <li>単品ではなく予算別「対策セット」で提案し、客単価を上げる</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span>三者合議 ─ 意見が割れた点</h2>
+
+    <div class="split-topic">💰 収益の見立て（一番割れた）</div>
+    <div class="split-grid">
+      <div class="split-item c-gpt"><h3>ChatGPT（楽観）</h3>月10万訪問で<strong>月45万円</strong>というシミュレーションを提示。ただし送客率20%・購入率5%は根拠のない仮置き。</div>
+      <div class="split-item c-claude"><h3>Claude（冷静な逆算）</h3>1件の報酬は客単価1.5万円×料率2〜3%＝300〜450円。月10万円には約250〜330件の購入、月3.3万〜4.4万訪問が必要と逆算。</div>
+      <div class="split-item c-research"><h3>Muse調査（天井の指摘）</h3>料率と上限で天井が決まる。1件の報酬は数十〜数百円で、月1万円でも平均150円なら月約67成約が必要。</div>
+    </div>
+
+    <div class="split-topic">🛡 護身用品の線引き</div>
+    <div class="split-grid">
+      <div class="split-item c-gpt"><h3>ChatGPT</h3>警棒・催涙スプレー・スタンガンは「初期のアフィリエイト対象から外す」。軽犯罪法1条2号のグレーゾーンが理由。</div>
+      <div class="split-item c-claude"><h3>Claude</h3>3段階ルールを提示。A＝ブザー・ライト等は推奨可／B＝催涙スプレー等は解説のみ・リンクなし／C＝特殊警棒などは<strong>「扱わない」</strong>。ChatGPTより厳密。</div>
+      <div class="split-item c-research"><h3>Muse調査</h3>「合法」と断定する記事自体がリスク、という点で両者と一致。扱うなら「買う前に知るべき法的注意」の読み物として。</div>
+    </div>
+
+    <div class="split-topic">🎯 勝ち筋の芯</div>
+    <div class="split-grid">
+      <div class="split-item c-gpt"><h3>ChatGPT</h3>グッズ紹介ではなく「AI防犯診断（無料・3分）」を核にした課題解決サイトにせよ。記事は集客装置、診断が本体。</div>
+      <div class="split-item c-claude"><h3>Claude</h3>勝ち筋は「怖がらせない・迷わせない・買いすぎさせない」。誠実さ自体が差別化になる。整理軸は防犯の4原則「時間・光・音・目」。</div>
+      <div class="split-item c-research"><h3>Muse調査</h3>競合はマイベスト（実機検証）、ALSOK／セコム公式、SUUMO、価格.comが検索を支配。汎用では入り込む余地なし、という点は3者一致。</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span>根拠の数字（出典つき）</h2>
+    <div class="facts">
+      <div class="fact"><div class="n">窓 57.9%</div><div class="d">一戸建て住宅への侵入口の割合。手口はガラス破り42.2%・無締り41.5%。</div><div class="src">出典：警察庁統計（2025年）</div></div>
+      <div class="fact"><div class="n">47,233件</div><div class="d">2025年の侵入窃盗認知件数（前年比+9.8%）。住宅対象は17,152件（+7.2%）。長期減少から反転した。</div><div class="src">出典：警察庁</div></div>
+      <div class="fact"><div class="n">料率 2〜4%</div><div class="d">楽天アフィリエイトのジャンル別料率（DIY 4%／日用品雑貨 3%／家電・カメラ 2%）。報酬上限は1商品1個1,000円、同一ユーザー月3,000円。</div><div class="src">出典：楽天公式（確認済み）</div></div>
+      <div class="fact"><div class="n">4,405億円</div><div class="d">防犯関連742社の2025年売上合計（+6%）。ただし大手の伸びは法人・イベント・価格改定が主因で、家庭向け単体は緩やか。</div><div class="src">出典：東京商工リサーチ</div></div>
+      <div class="fact"><div class="n">窓用品 12倍</div><div class="d">広域強盗事件の報道後、ホームセンターで窓用防犯用品の売上が前年同月比約12倍に。需要は事件・報道で跳ねる型。</div><div class="src">出典：NBS長野放送（2023年2月）</div></div>
+      <div class="fact"><div class="n">1/2・上限2万円</div><div class="d">東京都の個人宅向け防犯機器購入補助（区の上乗せで3/4・上限3〜6万円の例も）。「実質いくらで買えるか」が強い購買動機になる。</div><div class="src">出典：東京都・各区の制度（報道・自治体まとめ）</div></div>
+    </div>
+    <div class="unknown">⚠ <strong>未確認事項</strong>：「防犯グッズ おすすめ」等の主要キーワードの月間検索ボリューム実数は、まだ実測できていません。参入判断のいちばん大事な未確認項目として、ここに明記します。</div>
+  </section>
+
+  <section class="card" id="sim">
+    <h2><span class="num">4</span>触ってみよう ─ 報酬シミュレーター</h2>
+    <p style="font-size:14.5px; margin-bottom:14px;">3者の試算があれだけ割れたのは、置いた前提が違うからです。前提を自分で動かして、どこに天井があるか確かめてください。プリセットは3者の試算そのものです。</p>
+    <div class="sim-presets">
+      <button type="button" data-preset="gpt">ChatGPTの仮説</button>
+      <button type="button" data-preset="claude">Claudeの逆算</button>
+      <button type="button" data-preset="real">現実ライン</button>
+    </div>
+    <div class="sim-row"><label for="visits">月間訪問数</label><input type="range" id="visits" min="1000" max="200000" step="1000" value="10000" /><output id="visitsOut"></output></div>
+    <div class="sim-row"><label for="clickRate">送客率</label><input type="range" id="clickRate" min="1" max="30" step="1" value="10" /><output id="clickRateOut"></output></div>
+    <div class="sim-row"><label for="convRate">購入率</label><input type="range" id="convRate" min="1" max="10" step="0.5" value="3" /><output id="convRateOut"></output></div>
+    <div class="sim-row"><label for="aov">平均注文額</label><input type="range" id="aov" min="3000" max="30000" step="500" value="8000" /><output id="aovOut"></output></div>
+    <div class="sim-row"><label for="rate">料率</label><input type="range" id="rate" min="2" max="4" step="0.5" value="3" /><output id="rateOut"></output></div>
+    <div class="sim-result">
+      <div>見込み月間報酬</div>
+      <div class="yen" id="simYen">¥0</div>
+      <div class="detail" id="simDetail"></div>
+    </div>
+    <p class="note">計算式：成約数 ＝ 訪問数 × 送客率 × 購入率／1件の報酬 ＝ 平均注文額 × 料率（ただし楽天の上限ルールで1件1,000円まで）。同一ユーザーからの報酬は月3,000円が上限です。このシミュレーターは前提を変えた場合の目安であり、収益を保証するものではありません。入力した数値は外部に送信されません。</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">5</span>実測で答え合わせ</h2>
+    <p style="font-size:14.5px;">この診断が普通のAI診断と違うのは、ここから先です。藤井は、診断した事業を実際にAI社員に回して運営し、毎朝の日報「AI社員で大儲け作戦」で実数字を公開しています。「診断ではこう出た → 実際にやったらこうなった」の答え合わせまで見せるのが、勝ち目診断の約束です。</p>
+    <p style="font-size:14.5px; margin-top:10px;">なお、この防犯メディア自体を実際に始めるかどうかは、現在検討中です（このページは診断の実例として公開しています）。始めた場合は、その実数字をここで答え合わせします。</p>
+  </section>
+
+  <div class="cta" id="kachime-cta">
+    <h2>第2回、募集します</h2>
+    <p>「うちのこの事業、勝ち目はある？」── 社長ご自身の事業アイデアを、三者合議＋藤井判定で診断します。<br />もっと深く相談したい方は、そのまま藤井本人への相談もできます。</p>
+    <a class="btn" href="mailto:info@reiclam.com?subject=%E5%8B%9D%E3%81%A1%E7%9B%AE%E8%A8%BA%E6%96%AD%E3%81%B8%E3%81%AE%E5%BF%9C%E5%8B%9F%EF%BD%9C%E7%9B%B8%E8%AB%87&body=%E4%BA%8B%E6%A5%AD%E3%82%A2%E3%82%A4%E3%83%87%E3%82%A2%E3%81%AE%E6%A6%82%E8%A6%81%EF%BC%88%E8%AA%B0%E3%81%AB%EF%BC%8F%E4%BD%95%E3%82%92%EF%BC%8F%E3%81%84%E3%81%8F%E3%82%89%E3%81%A7%EF%BC%89%EF%BC%9A%0A%0A%E4%BB%8A%E3%81%AE%E7%8A%B6%E6%B3%81%EF%BC%88%E6%9C%AA%E5%A7%8B%EF%BD%9C%E9%81%8B%E7%94%A8%E4%B8%AD%EF%BC%89%EF%BC%9A%0A%0A%E4%B8%80%E7%95%AA%E8%81%9E%E3%81%8D%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A%0A">事業アイデアを送る／相談する</a>
+    <p style="margin-top:12px; font-size:12.5px;">応募内容がそのまま公開されることはありません。公開する場合は事前にご連絡します。</p>
+  </div>
+
+</div>
+<footer>
+  AI副社長パーク ─ 運営：レイクラム合同会社 ／ <a href="../">パークトップへ</a><br />
+  このページの診断は2026年11月26日に実施したものです。数字は各出典の公表値で、将来の成果を保証するものではありません。
+</footer>
+<script>
+  var presets = {
+    gpt:    { visits: 100000, clickRate: 20, convRate: 5, aov: 15000, rate: 3 },
+    claude: { visits: 40000,  clickRate: 15, convRate: 5, aov: 15000, rate: 2.5 },
+    real:   { visits: 10000,  clickRate: 10, convRate: 3, aov: 8000,  rate: 3 }
+  };
+  var ids = ['visits','clickRate','convRate','aov','rate'];
+  var simFired = false;
+  function fmt(n){ return n.toLocaleString('ja-JP'); }
+  function render(){
+    var v = +document.getElementById('visits').value;
+    var c = +document.getElementById('clickRate').value;
+    var cv = +document.getElementById('convRate').value;
+    var a = +document.getElementById('aov').value;
+    var r = +document.getElementById('rate').value;
+    document.getElementById('visitsOut').textContent = fmt(v) + '人';
+    document.getElementById('clickRateOut').textContent = c + '%';
+    document.getElementById('convRateOut').textContent = cv + '%';
+    document.getElementById('aovOut').textContent = '¥' + fmt(a);
+    document.getElementById('rateOut').textContent = r + '%';
+    var orders = Math.round(v * c/100 * cv/100);
+    var per = Math.min(Math.round(a * r/100), 1000);
+    var total = orders * per;
+    document.getElementById('simYen').textContent = '¥' + fmt(total);
+    document.getElementById('simDetail').textContent = '月 ' + fmt(orders) + ' 件の成約 × 1件 ' + fmt(per) + ' 円' + (a * r/100 > 1000 ? '（料率計算では ' + fmt(Math.round(a*r/100)) + ' 円ですが、上限ルールで1,000円に頭打ち）' : '');
+  }
+  ids.forEach(function(id){
+    document.getElementById(id).addEventListener('input', function(){
+      document.querySelectorAll('.sim-presets button').forEach(function(b){ b.classList.remove('active'); });
+      render();
+      if (!simFired) { simFired = true; gtag('event', 'kachime_sim_used', { preset: 'custom' }); fireHelped('kachime_sim'); }
+    });
+  });
+  document.querySelectorAll('.sim-presets button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var p = presets[btn.dataset.preset];
+      ids.forEach(function(id){ document.getElementById(id).value = p[id]; });
+      document.querySelectorAll('.sim-presets button').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      render();
+      gtag('event', 'kachime_sim_used', { preset: btn.dataset.preset });
+      fireHelped('kachime_sim');
+    });
+  });
+  render();
+  var ctaSeen = false;
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting && !ctaSeen) {
+        ctaSeen = true;
+        gtag('event', 'kachime_completed', { episode_id: 'ep01_bouhan' });
+        fireHelped('kachime_completed');
+      }
+    });
+  }, { threshold: 0.4 });
+  obs.observe(document.getElementById('kachime-cta'));
+</script>
+<script>
+/* REDESIGN 2026-11-28：スクロール・リビール（表示補助のみ） */
+(function () {
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var targets = document.querySelectorAll("section.card, .cta, .verdict");
+  if (reduced || !("IntersectionObserver" in window) || !targets.length) return;
+  targets.forEach(function (el) { el.classList.add("rv"); });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add("rv-in"); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.1 });
+  targets.forEach(function (el) { io.observe(el); });
+  setTimeout(function () { targets.forEach(function (el) { el.classList.add("rv-in"); }); }, 3000);
+})();
+</script>
+</body>
+</html>
