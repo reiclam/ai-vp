@@ -144,7 +144,12 @@
   /* フェードイン：文字は最初から読める状態にし、動きは補助に限定 */
   .rv { opacity: 1; transform: translateY(12px); }
 </style>
-</head>
+<style>
+      .page-photo { height: 172px; overflow: hidden; }
+      .page-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      @media (max-width: 640px) { .page-photo { height: 108px; } }
+    </style>
+  </head>
 <body>
 <header class="park-head">
   <a class="logo" href="../../">🎢 AI副社長パーク</a>
@@ -152,7 +157,8 @@
 </header>
 <div class="wrap">
 
-  <div class="hero">
+  <div class="page-photo"><img src="../../assets/photos/type-storm.jpg" alt="疾走する列車" /></div>
+    <div class="hero">
     <span class="area">経営タイプ深掘り A-4</span>
     <h1>疾風の拡大王</h1>
     <p class="catch">「速度こそ戦略」</p>

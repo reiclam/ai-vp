@@ -1427,13 +1427,72 @@
         .hero-visual > svg { height: 118px; }
       }
 
-    </style>
+    
+      /* ================= PHOTO 2026-11-28：写真主役リニューアル ================= */
+      /* ヒーロー：パークイラストの帯をやめ、実写写真を全面に敷いて看板を重ねる */
+      .hero { padding: 0 0 40px; }
+      .hero-visual { position: relative; max-width: none; margin: 0; padding: 0; overflow: hidden; background: #16294d; }
+      .hero-visual > svg { display: none !important; }
+      .hero-photo { position: absolute; inset: 0; z-index: 0; }
+      .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 36%; display: block; }
+      .hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13, 27, 54, 0.12) 0%, rgba(13, 27, 54, 0.03) 30%, rgba(13, 27, 54, 0.55) 68%, rgba(13, 27, 54, 0.88) 100%); }
+      .hero-visual .hero-caption { position: relative; z-index: 2; background: none; padding: clamp(120px, 24vh, 230px) 0 30px; }
+      .hero-visual .hero-site { color: #ffd98a; }
+      .hero-visual .hero-site::after { background: rgba(255, 217, 138, 0.55); }
+      .hero-visual .hero-kanban { color: #fff; text-shadow: 0 3px 16px rgba(0, 0, 0, 0.45); }
+      .hero-visual .hero-kanban .kb-accent { color: #ffd93b; }
+      .hero-visual .hero-promise { color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); }
+      .hero-visual .hero-diag-title { color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); }
+      .hero-visual .hero-diag-title .hc-blue { color: #8ec9ff; }
+      .hero-visual .hero-diag-title .hc-pink { color: #ffa4bc; }
+      .hero-visual .hero-diag-title .hc-orange { color: #ffb066; }
+      .hero-visual .hero-diag-title .hc-green { color: #93e6ab; }
+      .hero-visual .hero-diag-title .hc-purple { color: #d3b3ff; }
+      .hero-visual .hero-caption .sub { color: #eaf1ff; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); }
+      .hero-visual .hero-caption .privacy-note { color: rgba(255, 255, 255, 0.88); }
+      .hero-visual .btn-ghost { background: rgba(255, 255, 255, 0.94); border-color: transparent; }
+
+      /* アトラクション：写真ヘッダーカード化＋グリッド是正（PC3列×2段／スマホ2列×3段、5＋1崩れ解消） */
+      .hs-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .hs-art { height: 148px; overflow: hidden; position: relative; background: #dfe9f5; }
+      .hs-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .hs-body { padding: 12px 16px 14px; }
+      .hs-exp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+      /* 8タイプ：写真ヘッダー＋エンブレムは写真右上のバッジに */
+      .types-grid .type-mini { position: relative; overflow: hidden; padding: 0 0 14px; }
+      .tm-photo { display: block; height: 88px; overflow: hidden; background: #dfe9f5; }
+      .tm-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .type-mini .tm-emblem { position: absolute; top: 10px; right: 10px; width: 46px; height: 46px; margin: 0; background: #fff; border-radius: 50%; padding: 5px; box-shadow: 0 6px 14px rgba(28, 43, 74, 0.28); z-index: 2; }
+      .type-mini .tm-name { margin: 12px 16px 4px; }
+      .type-mini .tm-catch { margin: 0 16px; }
+
+      /* セクション間の写真バンド */
+      .photo-band { margin: 0 0 26px; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+      .photo-band img { width: 100%; height: 250px; object-fit: cover; display: block; }
+
+      @media (max-width: 640px) {
+        .hero { padding: 0 0 30px; }
+        .hero-visual .hero-caption { padding: 96px 0 22px; }
+        .hs-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .hs-art { height: 84px; }
+        .hs-body { padding: 8px 10px 10px; }
+        .hs-name { font-size: 13.5px; }
+        .hs-exp { font-size: 11px; }
+        .tm-photo { height: 72px; }
+        .photo-band img { height: 150px; }
+        /* フローティングCTA：右下ピルをやめ画面下の固定バーにし、本文末尾に余白を確保して被りを解消 */
+        .float-cta { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); justify-content: center; border-radius: 16px; padding: 13px 16px; font-size: 15px; }
+        body { padding-bottom: 84px; }
+      }
+</style>
   </head>
   <body>
     <!-- ================= HERO（全面キービジュアル） ================= -->
     <header class="hero">
       <div class="hero-poly" aria-hidden="true"></div>
       <div class="hero-visual">
+        <div class="hero-photo" aria-hidden="true"><img src="assets/photos/hero.jpg" alt="" fetchpriority="high" /></div>
         <svg viewBox="0 0 1440 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="決算テーマパーク「AI副社長パーク」の全景イラスト。中央にメインタワーと入園ゲート、左に値段の館、右に耐久コースターと未来の館が並ぶ">
           <defs>
             <linearGradient id="heroSky" x1="0" y1="0" x2="0" y2="1">
@@ -1572,45 +1631,45 @@
           </div>
           <div class="hs-grid">
             <button type="button" class="hs-card hs-main" data-open="type">
-              <span class="hs-art" data-hs-art="type" aria-hidden="true"></span>
+              <span class="hs-art" aria-hidden="true"><img src="assets/photos/attr-type.jpg" alt="" loading="lazy" /></span>
               <span class="hs-body">
                 <span class="hs-name">経営タイプ診断<span class="hs-tag">メイン</span></span>
                 <span class="hs-exp">あなたの経営タイプと称号が判明！</span>
               </span>
             </button>
             <button type="button" class="hs-card" data-open="value">
-              <span class="hs-art" data-hs-art="value" aria-hidden="true"></span>
+              <span class="hs-art" aria-hidden="true"><img src="assets/photos/attr-value.jpg" alt="" loading="lazy" /></span>
               <span class="hs-body">
                 <span class="hs-name">会社の値段</span>
                 <span class="hs-exp">あなたの会社に値札が付きます</span>
               </span>
             </button>
             <button type="button" class="hs-card" data-open="durability">
-              <span class="hs-art" data-hs-art="durability" aria-hidden="true"></span>
+              <span class="hs-art" aria-hidden="true"><img src="assets/photos/attr-durability.jpg" alt="" loading="lazy" /></span>
               <span class="hs-body">
                 <span class="hs-name">倒産耐久テスト</span>
-                <span class="hs-exp">売上ダウンの絶叫に、何ヶ月耐えられる？</span>
+                <span class="hs-exp">売上ダウンに、何ヶ月耐えられる？</span>
               </span>
             </button>
             <button type="button" class="hs-card" data-open="standing">
-              <span class="hs-art" data-hs-art="standing" aria-hidden="true"></span>
+              <span class="hs-art" aria-hidden="true"><img src="assets/photos/attr-standing.jpg" alt="" loading="lazy" /></span>
               <span class="hs-body">
                 <span class="hs-name">同業での立ち位置</span>
                 <span class="hs-exp">同業の中で何番目か分かります</span>
               </span>
             </button>
             <button type="button" class="hs-card" data-open="retire">
-              <span class="hs-art" data-hs-art="retire" aria-hidden="true"></span>
+              <span class="hs-art" aria-hidden="true"><img src="assets/photos/attr-retire.jpg" alt="" loading="lazy" /></span>
               <span class="hs-body">
                 <span class="hs-name">引退と退職金</span>
                 <span class="hs-exp">社長の引退プランが見えます</span>
               </span>
             </button>
             <a class="hs-card" href="kachime/">
-              <span class="hs-art" aria-hidden="true"><svg viewBox="0 0 640 300" aria-hidden="true"><rect width="640" height="300" fill="#fdeceb" /><circle cx="92" cy="52" r="28" fill="#ffd93b" /><rect x="0" y="248" width="640" height="52" fill="#69b96f" /><circle cx="320" cy="140" r="86" fill="#ffffff" stroke="#ef4b32" stroke-width="10" /><circle cx="320" cy="140" r="52" fill="#fdeceb" stroke="#ef4b32" stroke-width="6" /><circle cx="320" cy="140" r="20" fill="#ef4b32" /><rect x="452" y="120" width="120" height="52" rx="10" fill="#262c3d" transform="rotate(-8 512 146)" /><text x="512" y="156" text-anchor="middle" font-size="26" font-weight="900" fill="#ffd93b" transform="rotate(-8 512 146)">判定</text><path d="M120,210 L196,168 L238,188 L300,140" fill="none" stroke="#0f9488" stroke-width="8" stroke-linecap="round" /><polygon points="300,140 278,140 292,158" fill="#0f9488" /></svg></span>
+              <span class="hs-art" aria-hidden="true"><img src="assets/photos/attr-kachime.jpg" alt="" loading="lazy" /></span>
               <span class="hs-body">
                 <span class="hs-name">勝ち目診断<span class="hs-tag">新登場</span></span>
-                <span class="hs-exp">その事業、アリかナシか。3つのAIの合議＋藤井判定で言い切ります</span>
+                <span class="hs-exp">その事業、アリかナシか言い切ります</span>
               </span>
             </a>
           </div>
@@ -1621,6 +1680,7 @@
     <!-- ================= LINEUP ================= -->
     <section id="lineup-sec">
       <div class="wrap">
+        <figure class="photo-band"><img src="assets/photos/attr-kachime.jpg" alt="会議で数字を囲む風景" loading="lazy" /></figure>
         <div class="sec-head">
           <div class="no">THE LINEUP</div>
           <h2>この会社たちと、並べて測れます</h2>
@@ -1697,14 +1757,14 @@
           <div class="rule"></div>
         </div>
         <div class="types-grid">
-          <a class="type-mini" data-emblem="fortress" href="types/fortress/"><p class="tm-name">無借金の要塞王</p><p class="tm-catch">攻めない強さが、最強の攻め</p></a>
-          <a class="type-mini" data-emblem="rotation" href="types/rotation/"><p class="tm-name">回転の魔術師</p><p class="tm-catch">資産は眠らせるな、回して稼げ</p></a>
-          <a class="type-mini" data-emblem="seeker" href="types/seeker/"><p class="tm-name">高収益の求道者</p><p class="tm-catch">安く売らない。価値を売る</p></a>
-          <a class="type-mini" data-emblem="storm" href="types/storm/"><p class="tm-name">疾風の拡大王</p><p class="tm-catch">速度こそ戦略</p></a>
-          <a class="type-mini" data-emblem="lion" href="#form-sec"><p class="tm-name">眠れる獅子</p><p class="tm-catch">余力はある。あとは目覚めるだけ</p></a>
-          <a class="type-mini" data-emblem="challenger" href="#form-sec"><p class="tm-name">一発逆転の挑戦者</p><p class="tm-catch">リスクを取る者にだけ、逆転がある</p></a>
-          <a class="type-mini" data-emblem="balance" href="#form-sec"><p class="tm-name">バランスの番長</p><p class="tm-catch">穴がない。それが一番の個性</p></a>
-          <a class="type-mini" data-emblem="rebuild" href="#form-sec"><p class="tm-name">再建の志士</p><p class="tm-catch">ここからが、本当の経営</p></a>
+          <a class="type-mini" data-emblem="fortress" href="types/fortress/"><span class="tm-photo" aria-hidden="true"><img src="assets/photos/type-fortress.jpg" alt="" loading="lazy" /></span><p class="tm-name">無借金の要塞王</p><p class="tm-catch">攻めない強さが、最強の攻め</p></a>
+          <a class="type-mini" data-emblem="rotation" href="types/rotation/"><span class="tm-photo" aria-hidden="true"><img src="assets/photos/type-rotation.jpg" alt="" loading="lazy" /></span><p class="tm-name">回転の魔術師</p><p class="tm-catch">資産は眠らせるな、回して稼げ</p></a>
+          <a class="type-mini" data-emblem="seeker" href="types/seeker/"><span class="tm-photo" aria-hidden="true"><img src="assets/photos/type-seeker.jpg" alt="" loading="lazy" /></span><p class="tm-name">高収益の求道者</p><p class="tm-catch">安く売らない。価値を売る</p></a>
+          <a class="type-mini" data-emblem="storm" href="types/storm/"><span class="tm-photo" aria-hidden="true"><img src="assets/photos/type-storm.jpg" alt="" loading="lazy" /></span><p class="tm-name">疾風の拡大王</p><p class="tm-catch">速度こそ戦略</p></a>
+          <a class="type-mini" data-emblem="lion" href="#form-sec"><span class="tm-photo" aria-hidden="true"><img src="assets/photos/type-lion.jpg" alt="" loading="lazy" /></span><p class="tm-name">眠れる獅子</p><p class="tm-catch">余力はある。あとは目覚めるだけ</p></a>
+          <a class="type-mini" data-emblem="challenger" href="#form-sec"><span class="tm-photo" aria-hidden="true"><img src="assets/photos/type-challenger.jpg" alt="" loading="lazy" /></span><p class="tm-name">一発逆転の挑戦者</p><p class="tm-catch">リスクを取る者にだけ、逆転がある</p></a>
+          <a class="type-mini" data-emblem="balance" href="#form-sec"><span class="tm-photo" aria-hidden="true"><img src="assets/photos/type-balance.jpg" alt="" loading="lazy" /></span><p class="tm-name">バランスの番長</p><p class="tm-catch">穴がない。それが一番の個性</p></a>
+          <a class="type-mini" data-emblem="rebuild" href="#form-sec"><span class="tm-photo" aria-hidden="true"><img src="assets/photos/type-rebuild.jpg" alt="" loading="lazy" /></span><p class="tm-name">再建の志士</p><p class="tm-catch">ここからが、本当の経営</p></a>
         </div>
       </div>
     </section>
@@ -2582,6 +2642,7 @@
     <!-- ================= SATORU ================= -->
     <section id="satoru-sec">
       <div class="wrap">
+        <figure class="photo-band"><img src="assets/photos/hero.jpg" alt="見上げるビル群と青空" loading="lazy" /></figure>
         <div class="sec-head">
           <div class="no">YOUR VICE PRESIDENT</div>
           <h2>あなたの副社長を紹介します</h2>
