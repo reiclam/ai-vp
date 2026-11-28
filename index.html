@@ -1369,6 +1369,18 @@
       /* フッターのリンク */
       footer .f-links a { color: #ffc94d; }
 
+      /* ================= PATCH1 2026-11-28：タイプカードのリンク化／ヒーローイラストの見え方 ================= */
+      /* リンク化したタイプカード：見た目は従来のカードのまま（下線・色の変化なし） */
+      a.type-mini { display: block; text-decoration: none; color: inherit; }
+      a.type-mini:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      /* ヒーロー：ポスター状に幅を絞って高さを広げ、タワーと入園ゲートが見える切り取りにする */
+      .hero-visual { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+      .hero-visual > svg { height: clamp(180px, 30vw, 340px); }
+      @media (max-width: 640px) {
+        .hero-visual { padding: 0 12px; }
+        .hero-visual > svg { height: 118px; }
+      }
+
     </style>
   </head>
   <body>
@@ -1509,7 +1521,7 @@
       <div class="hero-showcase">
         <div class="wrap">
           <div class="hs-head">
-            <p class="hs-title"><span class="hs-count">全6種</span>6つのアトラクション</p>
+            <p class="hs-title"><span class="hs-count">全6種</span>のアトラクション</p>
             <p class="hs-lead">気になる館をタップ！ 入園前はエントランスゲートへ、入園後はそのまま入場できます（勝ち目診断は入園前でも入れます）</p>
           </div>
           <div class="hs-grid">
@@ -1639,14 +1651,14 @@
           <div class="rule"></div>
         </div>
         <div class="types-grid">
-          <div class="type-mini" data-emblem="fortress"><p class="tm-name">無借金の要塞王</p><p class="tm-catch">攻めない強さが、最強の攻め</p></div>
-          <div class="type-mini" data-emblem="rotation"><p class="tm-name">回転の魔術師</p><p class="tm-catch">資産は眠らせるな、回して稼げ</p></div>
-          <div class="type-mini" data-emblem="seeker"><p class="tm-name">高収益の求道者</p><p class="tm-catch">安く売らない。価値を売る</p></div>
-          <div class="type-mini" data-emblem="storm"><p class="tm-name">疾風の拡大王</p><p class="tm-catch">速度こそ戦略</p></div>
-          <div class="type-mini" data-emblem="lion"><p class="tm-name">眠れる獅子</p><p class="tm-catch">余力はある。あとは目覚めるだけ</p></div>
-          <div class="type-mini" data-emblem="challenger"><p class="tm-name">一発逆転の挑戦者</p><p class="tm-catch">リスクを取る者にだけ、逆転がある</p></div>
-          <div class="type-mini" data-emblem="balance"><p class="tm-name">バランスの番長</p><p class="tm-catch">穴がない。それが一番の個性</p></div>
-          <div class="type-mini" data-emblem="rebuild"><p class="tm-name">再建の志士</p><p class="tm-catch">ここからが、本当の経営</p></div>
+          <a class="type-mini" data-emblem="fortress" href="types/fortress/"><p class="tm-name">無借金の要塞王</p><p class="tm-catch">攻めない強さが、最強の攻め</p></a>
+          <a class="type-mini" data-emblem="rotation" href="types/rotation/"><p class="tm-name">回転の魔術師</p><p class="tm-catch">資産は眠らせるな、回して稼げ</p></a>
+          <a class="type-mini" data-emblem="seeker" href="types/seeker/"><p class="tm-name">高収益の求道者</p><p class="tm-catch">安く売らない。価値を売る</p></a>
+          <a class="type-mini" data-emblem="storm" href="types/storm/"><p class="tm-name">疾風の拡大王</p><p class="tm-catch">速度こそ戦略</p></a>
+          <a class="type-mini" data-emblem="lion" href="#form-sec"><p class="tm-name">眠れる獅子</p><p class="tm-catch">余力はある。あとは目覚めるだけ</p></a>
+          <a class="type-mini" data-emblem="challenger" href="#form-sec"><p class="tm-name">一発逆転の挑戦者</p><p class="tm-catch">リスクを取る者にだけ、逆転がある</p></a>
+          <a class="type-mini" data-emblem="balance" href="#form-sec"><p class="tm-name">バランスの番長</p><p class="tm-catch">穴がない。それが一番の個性</p></a>
+          <a class="type-mini" data-emblem="rebuild" href="#form-sec"><p class="tm-name">再建の志士</p><p class="tm-catch">ここからが、本当の経営</p></a>
         </div>
       </div>
     </section>
