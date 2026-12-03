@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>赤字の会社でも値段はつく？ いくらになる？｜AI副社長パーク</title>
+    <meta name="description" content="赤字でも会社の値段がつく場合はあります。鍵は純資産（自己資本）がプラスかどうか。当サイトの2方式（純資産ベース／収益ベース）で、赤字会社の値段の出方を数字例つきで解説します。" />
+    <link rel="canonical" href="https://ai-vp.com/qa/red-company-value/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="AI副社長パーク" />
+    <meta property="og:title" content="赤字の会社でも値段はつく？ いくらになる？｜AI副社長パーク" />
+    <meta property="og:description" content="赤字＝値段ゼロ、ではありません。純資産がプラスなら値段の土台になります。営業赤字・経常黒字の例で、2方式の計算を具体的に示します。" />
+    <meta property="og:url" content="https://ai-vp.com/qa/red-company-value/" />
+    <meta property="og:image" content="https://ai-vp.com/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="赤字の会社でも値段はつく？ いくらになる？｜AI副社長パーク" />
+    <meta name="twitter:description" content="赤字＝値段ゼロ、ではありません。純資産がプラスなら値段の土台になります。営業赤字・経常黒字の例で、2方式の計算を具体的に示します。" />
+    <meta name="twitter:image" content="https://ai-vp.com/assets/og-image.jpg" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KF66MK5DKL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-KF66MK5DKL');
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "赤字の会社でも値段はつきますか？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "つく場合はあります。当サイトの簡易試算では、値段は純資産ベース（自己資本の金額）と収益ベース（営業利益×業種倍率、営業利益が赤字の場合は経常利益で代用）の2方式で出します。自己資本がプラスなら純資産ベースが土台になり、経常利益が黒字なら収益ベースも出ます。債務超過の場合は値段がつきにくくなります。"
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "債務超過の会社は売れませんか？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "純資産がマイナスの場合、当サイトの簡易試算では値段がつきにくくなります。まずは純利益を積んで債務超過を解消することが先になります。なお、この試算は含み損益や簿外債務を含まない簡易試算であり、実際のM&Aの評価とは異なります。"
+            }
+        }
+    ]
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root { --navy:#262c3d; --navy-panel:#1c2b4a; --blue:#0068b7; --ink:#303441; --ink-soft:#5a6070; --line:#e3e0d5; --paper:#f9f7f0; --gold:#e9a13b; }
+      * { box-sizing: border-box; }
+      body { margin:0; font-family:"Noto Sans JP",sans-serif; color:var(--ink); background:linear-gradient(180deg,#eaf4fb 0%,#eefaf3 34%,#fdf6e3 68%,#f3eafd 100%); line-height:1.75; }
+      .wrap { max-width:880px; margin:0 auto; padding:0 20px; }
+      .park-head { background:linear-gradient(120deg,#2b3350,#1c2b4a 55%,#0d4d79); color:#fff; }
+      .park-head .wrap { display:flex; align-items:center; justify-content:space-between; padding-top:14px; padding-bottom:14px; }
+      .park-name { font-weight:900; letter-spacing:.04em; }
+      .park-name small { display:block; font-weight:500; font-size:11px; color:#bcd2ea; letter-spacing:.14em; }
+      .back { color:#fff; text-decoration:none; font-weight:700; font-size:13px; border:1.5px solid rgba(255,255,255,.55); padding:7px 14px; border-radius:999px; white-space:nowrap; }
+      .hero { background:linear-gradient(150deg,#ffffff 0%,#e8f1fb 100%); border-radius:0 0 28px 28px; box-shadow:0 12px 32px rgba(28,43,74,.10); padding:44px 0 36px; }
+      .area { display:inline-block; font-weight:900; font-size:12px; letter-spacing:.12em; color:#fff; background:#0068b7; border-radius:999px; padding:4px 14px; }
+      .hero h1 { font-size:clamp(26px,5.2vw,40px); font-weight:900; color:var(--navy); margin:14px 0 8px; line-height:1.35; }
+      .hero .catch { font-weight:900; color:#0068b7; font-size:clamp(16px,3vw,20px); margin:0 0 10px; }
+      .hero p.sub { color:#4a5568; margin:0; }
+      main { padding:34px 0 10px; }
+      section.card { background:#fff; border-radius:20px; box-shadow:0 10px 30px rgba(28,43,74,.08); padding:26px 28px; margin-bottom:20px; }
+      section.card h2 { font-size:21px; font-weight:900; color:var(--navy); margin:0 0 12px; }
+      section.card h3 { font-size:16.5px; font-weight:900; color:var(--navy); margin:20px 0 6px; }
+      section.card p, section.card li { font-size:15px; }
+      section.card ul, section.card ol { padding-left:1.3em; margin:8px 0; }
+      section.card li { margin-bottom:5px; }
+      .answer { background:#fff8e8; border:2px solid var(--gold); border-radius:20px; padding:26px 28px; margin-bottom:20px; box-shadow:0 10px 30px rgba(28,43,74,.08); }
+      .answer .a-label { display:inline-block; font-weight:900; font-size:12px; letter-spacing:.12em; color:#fff; background:var(--gold); border-radius:999px; padding:3px 14px; margin-bottom:10px; }
+      .answer p { font-size:16.5px; margin:0; }
+      .answer p strong { color:var(--navy); }
+      .formula { background:#f4f6fb; border-radius:12px; padding:14px 18px; font-weight:700; color:var(--navy-panel); margin:10px 0; }
+      table { border-collapse:collapse; width:100%; margin:10px 0; font-size:14.5px; }
+      th, td { border:1px solid var(--line); padding:8px 12px; text-align:left; }
+      th { background:#f4f6fb; color:var(--navy); font-weight:900; }
+      td.num { text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+      .note { font-size:13px; color:var(--ink-soft); }
+      .cta { background:linear-gradient(120deg,#2b3350,#1c2b4a 55%,#0d4d79); color:#fff; border-radius:20px; padding:28px; text-align:center; margin:26px 0 34px; }
+      .cta .t { font-weight:900; font-size:20px; margin:0 0 8px; }
+      .cta p { margin:0 0 16px; color:#dbe6f5; font-size:14.5px; }
+      .btn { display:inline-block; background:linear-gradient(120deg,#f5b942,#e9a13b); color:#262c3d; font-weight:900; text-decoration:none; padding:13px 26px; border-radius:999px; margin:4px; }
+      .btn.ghost { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.6); }
+      footer { background:#141a2e; color:#aab4cc; font-size:13px; padding:30px 0 40px; }
+      footer .f-name { color:#fff; font-weight:900; font-size:16px; margin:0 0 6px; }
+      footer p { margin:4px 0; }
+      footer a { color:#ffc94d; }
+      @media (max-width:640px){ section.card,.answer{padding:20px;} .park-head .wrap{padding-top:10px;padding-bottom:10px;} }
+    </style>
+    <style>
+      .page-photo { height: 172px; overflow: hidden; }
+      .page-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      @media (max-width: 640px) { .page-photo { height: 108px; } }
+    </style>
+    <style>
+      .hanko { position: relative; flex: none; width: 58px; height: 58px; border-radius: 50%; border: 2.5px solid rgba(198,40,32,.92); background: rgba(255,253,248,.94); color: #c62820; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-8deg); font-family: "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif; font-weight: 900; line-height: 1.2; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.20); }
+      .hanko::before { content: ""; position: absolute; inset: 3.5px; border: 1.2px solid rgba(198,40,32,.6); border-radius: 50%; }
+      .hanko > span { display: block; font-size: 11.5px; letter-spacing: .03em; }
+      @media (max-width: 640px) { .hanko { width: 50px; height: 50px; } .hanko > span { font-size: 10px; } }
+    </style>
+  </head>
+  <body>
+    <header class="park-head">
+      <div class="wrap">
+        <div class="park-name">AI副社長パーク<small>AI VP PARK</small></div>
+        <span class="hanko" role="img" aria-label="個人情報一切不要"><span>個人情報</span><span>一切不要</span></span>
+        <a class="back" href="../../">← パークトップへ</a>
+      </div>
+    </header>
+    <div class="page-photo"><img src="../../assets/photos/attr-value.jpg" alt="会社の値段" /></div>
+    <div class="hero">
+      <div class="wrap">
+        <span class="area">Q&amp;A ─ 会社の値段</span>
+        <h1>赤字の会社でも、値段はつく？</h1>
+        <p class="catch">鍵は「利益」より先に「純資産がプラスかどうか」です。</p>
+        <p class="sub">「うちは赤字だから売れない」と諦める前に。赤字会社の値段がどう出るのかを、当サイトの簡易試算の2方式で解説します。</p>
+      </div>
+    </div>
+    <main>
+      <div class="wrap">
+
+        <div class="answer">
+          <span class="a-label">答え</span>
+          <p>赤字でも、値段がつく場合はあります。当サイトの簡易試算では、値段は<strong>純資産ベース（＝自己資本の金額）</strong>と<strong>収益ベース（営業利益×業種倍率。営業利益が赤字の場合は経常利益で代用）</strong>の2方式で出します。自己資本がプラスなら純資産ベースが値段の土台になり、経常利益が黒字なら収益ベースも出ます。逆に、<strong>債務超過（純資産がマイナス）では、どちらの方式でも値段がつきにくく</strong>なります。</p>
+        </div>
+
+        <section class="card">
+          <h2>赤字会社の値段は、2方式でこう出る</h2>
+          <h3>方式a：純資産ベース ─ 赤字でも、自己資本が残っていれば出る</h3>
+          <div class="formula">純資産ベース ＝ 自己資本（純資産）の金額</div>
+          <p>過去の利益の蓄積である自己資本がプラスなら、その金額がそのまま値段の土台になります。今期が赤字でも、自己資本が残っている会社は少なくありません。</p>
+          <h3>方式b：収益ベース ─ 営業赤字なら経常利益で代用する</h3>
+          <div class="formula">収益ベース ＝ 営業利益 × 業種倍率（営業利益が赤字の場合は経常利益で代用）</div>
+          <p>業種倍率は製造業5倍／卸売業・小売業・建設業4倍／サービス業6倍／その他5倍です（<a href="../../basis/#value">計算根拠ページ</a>で公開）。本業は赤字でも、経常利益が黒字の会社なら、この方式でも値段が出ます。</p>
+        </section>
+
+        <section class="card">
+          <h2>具体例 ─ 営業赤字・経常黒字の製造業</h2>
+          <p>総資産2億円、負債1億4,000万円、自己資本6,000万円。営業利益は800万円の赤字、経常利益は200万円の黒字、という製造業の会社で計算します。</p>
+          <table>
+            <tr><th>方式</th><th>計算</th><th>値段</th></tr>
+            <tr><td>純資産ベース</td><td>自己資本 6,000万円</td><td class="num">6,000万円</td></tr>
+            <tr><td>収益ベース</td><td>経常利益 200万円 × 製造業倍率5倍</td><td class="num">1,000万円</td></tr>
+          </table>
+          <p>当サイトでは2方式を並べて<strong>1,000万円〜6,000万円の「幅」</strong>として出します。赤字でも、自己資本が残っていれば値段の土台はある、ということが数字で分かります。</p>
+          <p class="note">逆に債務超過（純資産がマイナス）の場合は、純資産ベースはマイナスになり、値段がつかないことがあります。その場合は、まず債務超過の解消が先になります（<a href="../../types/rebuild/">再建の志士のページ</a>もあわせてどうぞ）。</p>
+        </section>
+
+        <section class="card">
+          <h2>注意 ─ この試算に含まれないもの</h2>
+          <ul>
+            <li>土地・建物の含み損益、のれん（営業権）、簿外の債務は含みません。実際のM&amp;Aの評価額とは異なります。</li>
+            <li>あくまで「自社の値段の目安を知る」ための簡易試算であり、売却価格を約束するものではありません。</li>
+            <li>値段を上げる順番は、利益率と自己資本を上げることです。診断の3軸（安全性40%・収益性35%・効率性25%）で、どこから手を付けるかが見えます。</li>
+          </ul>
+        </section>
+
+        <div class="cta">
+          <p class="t">まず、御社の値段の「幅」を出してみてください</p>
+          <p>診断では、純資産ベースと収益ベースの2方式で値段の幅と、同業での立ち位置がその場で出ます。数字はブラウザの中だけで処理し、外部への送信・保存はしません。相談は任意です。</p>
+          <a class="btn" href="../../#form-sec">無料で診断してみる</a>
+          <a class="btn ghost" href="../company-value/">会社の値段の計算方法を見る</a>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        <p class="f-name">AI副社長パーク ─ 経営タイプ診断</p>
+        <p>運営：レイクラム合同会社（経営顧問サービス）</p>
+        <p>お問い合わせ：info@reiclam.com</p>
+        <p><a href="../../basis/">計算根拠</a> ／ <a href="../../charter/">編集憲章・顧問サービス</a> ／ <a href="../../kachime/">勝ち目診断</a></p>
+        <p>入力した数字はブラウザの中だけで処理します。外部への送信・保存はしません。</p>
+      </div>
+    </footer>
+  </body>
+</html>

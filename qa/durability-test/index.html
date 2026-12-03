@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>倒産耐久テストって何？ 何が分かるの？｜AI副社長パーク</title>
+    <meta name="description" content="倒産耐久テストは、売上が10%・30%・50%減った場合に現預金が何ヶ月持つかを試算する、当サイトの診断です。ランク（鉄壁／堅実／要注意／危険）と計算の前提を解説します。" />
+    <link rel="canonical" href="https://ai-vp.com/qa/durability-test/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="AI副社長パーク" />
+    <meta property="og:title" content="倒産耐久テストって何？ 何が分かるの？｜AI副社長パーク" />
+    <meta property="og:description" content="売上−30%で何ヶ月持つか。それが倒産耐久テストです。3ケースの試算と4段階ランク、前提と限界を公開します。" />
+    <meta property="og:url" content="https://ai-vp.com/qa/durability-test/" />
+    <meta property="og:image" content="https://ai-vp.com/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="倒産耐久テストって何？ 何が分かるの？｜AI副社長パーク" />
+    <meta name="twitter:description" content="売上−30%で何ヶ月持つか。それが倒産耐久テストです。3ケースの試算と4段階ランク、前提と限界を公開します。" />
+    <meta name="twitter:image" content="https://ai-vp.com/assets/og-image.jpg" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KF66MK5DKL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-KF66MK5DKL');
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "倒産耐久テストとは何ですか？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "売上が10%・30%・50%減った場合に、手元の現預金で何ヶ月持ちこたえられるか（耐久月数）を試算する、当サイトの診断です。判定は売上30%減のケースで行い、24ヶ月以上（黒字維持を含む）が鉄壁、12ヶ月以上が堅実、6ヶ月以上が要注意、6ヶ月未満が危険です。"
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "倒産耐久テストの計算には何が必要ですか？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "売上、売上原価（粗利率の計算用）、営業利益、現預金です。現預金が未入力の場合は流動資産で代用し、その旨を表示します。借入金の返済や設備投資の支出は含まない簡易試算で、計算式と前提は計算根拠ページで公開しています。"
+            }
+        }
+    ]
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root { --navy:#262c3d; --navy-panel:#1c2b4a; --blue:#0068b7; --ink:#303441; --ink-soft:#5a6070; --line:#e3e0d5; --paper:#f9f7f0; --gold:#e9a13b; }
+      * { box-sizing: border-box; }
+      body { margin:0; font-family:"Noto Sans JP",sans-serif; color:var(--ink); background:linear-gradient(180deg,#eaf4fb 0%,#eefaf3 34%,#fdf6e3 68%,#f3eafd 100%); line-height:1.75; }
+      .wrap { max-width:880px; margin:0 auto; padding:0 20px; }
+      .park-head { background:linear-gradient(120deg,#2b3350,#1c2b4a 55%,#0d4d79); color:#fff; }
+      .park-head .wrap { display:flex; align-items:center; justify-content:space-between; padding-top:14px; padding-bottom:14px; }
+      .park-name { font-weight:900; letter-spacing:.04em; }
+      .park-name small { display:block; font-weight:500; font-size:11px; color:#bcd2ea; letter-spacing:.14em; }
+      .back { color:#fff; text-decoration:none; font-weight:700; font-size:13px; border:1.5px solid rgba(255,255,255,.55); padding:7px 14px; border-radius:999px; white-space:nowrap; }
+      .hero { background:linear-gradient(150deg,#ffffff 0%,#e8f1fb 100%); border-radius:0 0 28px 28px; box-shadow:0 12px 32px rgba(28,43,74,.10); padding:44px 0 36px; }
+      .area { display:inline-block; font-weight:900; font-size:12px; letter-spacing:.12em; color:#fff; background:#0068b7; border-radius:999px; padding:4px 14px; }
+      .hero h1 { font-size:clamp(26px,5.2vw,40px); font-weight:900; color:var(--navy); margin:14px 0 8px; line-height:1.35; }
+      .hero .catch { font-weight:900; color:#0068b7; font-size:clamp(16px,3vw,20px); margin:0 0 10px; }
+      .hero p.sub { color:#4a5568; margin:0; }
+      main { padding:34px 0 10px; }
+      section.card { background:#fff; border-radius:20px; box-shadow:0 10px 30px rgba(28,43,74,.08); padding:26px 28px; margin-bottom:20px; }
+      section.card h2 { font-size:21px; font-weight:900; color:var(--navy); margin:0 0 12px; }
+      section.card h3 { font-size:16.5px; font-weight:900; color:var(--navy); margin:20px 0 6px; }
+      section.card p, section.card li { font-size:15px; }
+      section.card ul, section.card ol { padding-left:1.3em; margin:8px 0; }
+      section.card li { margin-bottom:5px; }
+      .answer { background:#fff8e8; border:2px solid var(--gold); border-radius:20px; padding:26px 28px; margin-bottom:20px; box-shadow:0 10px 30px rgba(28,43,74,.08); }
+      .answer .a-label { display:inline-block; font-weight:900; font-size:12px; letter-spacing:.12em; color:#fff; background:var(--gold); border-radius:999px; padding:3px 14px; margin-bottom:10px; }
+      .answer p { font-size:16.5px; margin:0; }
+      .answer p strong { color:var(--navy); }
+      .formula { background:#f4f6fb; border-radius:12px; padding:14px 18px; font-weight:700; color:var(--navy-panel); margin:10px 0; }
+      table { border-collapse:collapse; width:100%; margin:10px 0; font-size:14.5px; }
+      th, td { border:1px solid var(--line); padding:8px 12px; text-align:left; }
+      th { background:#f4f6fb; color:var(--navy); font-weight:900; }
+      td.num { text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+      .note { font-size:13px; color:var(--ink-soft); }
+      .cta { background:linear-gradient(120deg,#2b3350,#1c2b4a 55%,#0d4d79); color:#fff; border-radius:20px; padding:28px; text-align:center; margin:26px 0 34px; }
+      .cta .t { font-weight:900; font-size:20px; margin:0 0 8px; }
+      .cta p { margin:0 0 16px; color:#dbe6f5; font-size:14.5px; }
+      .btn { display:inline-block; background:linear-gradient(120deg,#f5b942,#e9a13b); color:#262c3d; font-weight:900; text-decoration:none; padding:13px 26px; border-radius:999px; margin:4px; }
+      .btn.ghost { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.6); }
+      footer { background:#141a2e; color:#aab4cc; font-size:13px; padding:30px 0 40px; }
+      footer .f-name { color:#fff; font-weight:900; font-size:16px; margin:0 0 6px; }
+      footer p { margin:4px 0; }
+      footer a { color:#ffc94d; }
+      @media (max-width:640px){ section.card,.answer{padding:20px;} .park-head .wrap{padding-top:10px;padding-bottom:10px;} }
+    </style>
+    <style>
+      .page-photo { height: 172px; overflow: hidden; }
+      .page-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      @media (max-width: 640px) { .page-photo { height: 108px; } }
+    </style>
+    <style>
+      .hanko { position: relative; flex: none; width: 58px; height: 58px; border-radius: 50%; border: 2.5px solid rgba(198,40,32,.92); background: rgba(255,253,248,.94); color: #c62820; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-8deg); font-family: "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif; font-weight: 900; line-height: 1.2; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.20); }
+      .hanko::before { content: ""; position: absolute; inset: 3.5px; border: 1.2px solid rgba(198,40,32,.6); border-radius: 50%; }
+      .hanko > span { display: block; font-size: 11.5px; letter-spacing: .03em; }
+      @media (max-width: 640px) { .hanko { width: 50px; height: 50px; } .hanko > span { font-size: 10px; } }
+    </style>
+  </head>
+  <body>
+    <header class="park-head">
+      <div class="wrap">
+        <div class="park-name">AI副社長パーク<small>AI VP PARK</small></div>
+        <span class="hanko" role="img" aria-label="個人情報一切不要"><span>個人情報</span><span>一切不要</span></span>
+        <a class="back" href="../../">← パークトップへ</a>
+      </div>
+    </header>
+    <div class="page-photo"><img src="../../assets/photos/attr-durability.jpg" alt="荒波" /></div>
+    <div class="hero">
+      <div class="wrap">
+        <span class="area">Q&amp;A ─ 資金繰り・倒産耐久</span>
+        <h1>倒産耐久テストって何？ 何が分かるの？</h1>
+        <p class="catch">分かるのは1つ。「売上が減っても、あと何ヶ月持つか」です。</p>
+        <p class="sub">当サイトの看板診断の1つ、倒産耐久テストの中身を、計算式とランクの基準まで全部公開します。</p>
+      </div>
+    </div>
+    <main>
+      <div class="wrap">
+
+        <div class="answer">
+          <span class="a-label">答え</span>
+          <p>倒産耐久テストは、<strong>売上が10%・30%・50%減った場合に、手元の現預金で何ヶ月持ちこたえられるか（耐久月数）</strong>を試算する診断です。判定は売上−30%ケースで行い、<strong>24ヶ月以上（黒字維持を含む）が「鉄壁」、12ヶ月以上が「堅実」、6ヶ月以上が「要注意」、6ヶ月未満が「危険」</strong>です。計算式と前提は計算根拠ページ（/basis/）で公開しています。</p>
+        </div>
+
+        <section class="card">
+          <h2>計算の仕組み</h2>
+          <div class="formula">前提資金 ＝ 現金及び預金（未入力の場合は流動資産で代用し、その旨を表示）</div>
+          <div class="formula">月次収支 ＝ 営業利益 ÷ 12 −（売上 × 下落率 × 粗利率 ÷ 12）</div>
+          <div class="formula">耐久月数 ＝ 前提資金 ÷ 月次赤字額（月次収支が黒字の場合は「黒字維持」と表示）</div>
+          <p>考え方はシンプルです。売上が減ると、減った分の粗利がそのまま月の収支から消えます。粗利率は（売上 − 売上原価）÷ 売上 で計算します。</p>
+          <table>
+            <tr><th>耐久月数（売上−30%ケース）</th><th>ランク</th></tr>
+            <tr><td>24ヶ月以上（黒字維持を含む）</td><td>鉄壁</td></tr>
+            <tr><td>12ヶ月以上</td><td>堅実</td></tr>
+            <tr><td>6ヶ月以上</td><td>要注意</td></tr>
+            <tr><td>6ヶ月未満</td><td>危険</td></tr>
+          </table>
+        </section>
+
+        <section class="card">
+          <h2>このテストで分かること・分からないこと</h2>
+          <h3>分かること</h3>
+          <ul>
+            <li>売上が減った局面で、立て直しに使える「時間」がどれだけあるか。</li>
+            <li>現預金の厚みと利益率のどちらが弱点か（同じ売上減でも、粗利率が高い会社は長く持ちます）。</li>
+            <li>相談の目安（A／B／C判定）の土台。C判定の条件の1つは「耐久月数1ヶ月未満」です。</li>
+          </ul>
+          <h3>分からないこと（前提と限界）</h3>
+          <ul>
+            <li>粗利率と固定費は現状のまま、という前提です。実際には経費削減や金融機関との交渉で耐久は延ばせます。</li>
+            <li>借入金の返済や設備投資の支出は、この簡易試算には含みません。</li>
+            <li>あくまで簡易試算であり、倒産するかどうかを予測するものではありません。</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>関連する物差し</h2>
+          <ul>
+            <li><a href="../cash-months/">現預金は月商の何ヶ月分あれば安心？</a> ─ 単純な割り算との違い。</li>
+            <li><a href="../cash-vs-current-assets/">流動資産と現預金、何が違う？</a> ─ 前提資金に流動資産を使う場合の注意。</li>
+            <li><a href="../borrow-when-red/">赤字でも借りられる？</a> ─ 銀行も耐久月数に近い物差しを見ています。</li>
+          </ul>
+        </section>
+
+        <div class="cta">
+          <p class="t">御社の耐久月数を、出してみてください</p>
+          <p>売上−10%／−30%／−50%の3ケースで、何ヶ月持つかがその場で出ます。数字はブラウザの中だけで処理し、外部への送信・保存はしません。相談は任意です。</p>
+          <a class="btn" href="../../#form-sec">無料で診断してみる</a>
+          <a class="btn ghost" href="../../basis/#durability">計算根拠を見る</a>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        <p class="f-name">AI副社長パーク ─ 経営タイプ診断</p>
+        <p>運営：レイクラム合同会社（経営顧問サービス）</p>
+        <p>お問い合わせ：info@reiclam.com</p>
+        <p><a href="../../basis/">計算根拠</a> ／ <a href="../../charter/">編集憲章・顧問サービス</a> ／ <a href="../../kachime/">勝ち目診断</a></p>
+        <p>入力した数字はブラウザの中だけで処理します。外部への送信・保存はしません。</p>
+      </div>
+    </footer>
+  </body>
+</html>
