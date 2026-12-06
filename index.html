@@ -161,12 +161,12 @@
       .hero-points { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 30px; padding: 0; list-style: none; }
       .hero-points li {
         border: 1px solid rgba(230, 201, 110, 0.55); color: #f0e6c8;
-        padding: 7px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 500;
+        padding: 7px 14px; border-radius: 0; font-size: 13.5px; font-weight: 500;
       }
       .btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 8px;
         border: none; cursor: pointer; text-decoration: none; font-weight: 700;
-        padding: 13px 28px; border-radius: 6px; font-size: 16px; min-height: 52px;
+        padding: 13px 28px; border-radius: 0; font-size: 16px; min-height: 52px;
         transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
       }
       .btn-gold { background: var(--gold); color: #14100a; box-shadow: 0 6px 18px rgba(201, 162, 39, 0.35); }
@@ -176,7 +176,7 @@
       .btn-ghost { background: transparent; border: 1.5px solid var(--line); color: var(--ink); }
       .btn-ghost:hover { border-color: var(--gold); }
       .hero .privacy-note { margin-top: 18px; font-size: 13.5px; color: #aebdd2; }
-      .hero-satoru { display: flex; gap: 14px; align-items: center; margin-top: 34px; background: rgba(255,255,255,0.05); border: 1px solid rgba(230,201,110,0.35); border-radius: 10px; padding: 14px 18px; max-width: 720px; }
+      .hero-satoru { display: flex; gap: 14px; align-items: center; margin-top: 34px; background: rgba(255,255,255,0.05); border: 1px solid rgba(230,201,110,0.35); border-radius: 0; padding: 14px 18px; max-width: 720px; }
       .hero-satoru img { width: 62px; height: 62px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--gold); flex: none; }
       .hero-satoru p { margin: 0; font-size: 14.5px; color: #d7dee9; }
       .hero-satoru p b { color: #fff; }
@@ -192,7 +192,7 @@
       .rule { height: 3px; width: 64px; background: var(--gold); margin-top: 14px; }
 
       .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-      .step { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 8px; padding: 22px; box-shadow: var(--shadow); }
+      .step { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 0; padding: 22px; box-shadow: var(--shadow); }
       @media (prefers-color-scheme: dark) { .step { border-top-color: var(--gold); } }
       .step .num { font-family: "Noto Serif JP", serif; font-size: 30px; font-weight: 900; color: var(--gold-dark); }
       @media (prefers-color-scheme: dark) { .step .num { color: var(--gold-bright); } }
@@ -201,7 +201,7 @@
 
       /* ---------- LINEUP ---------- */
       .lineup { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
-      .lineup-card { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 8px; padding: 20px 18px; box-shadow: var(--shadow); }
+      .lineup-card { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 0; padding: 20px 18px; box-shadow: var(--shadow); }
       .lineup-card .lc-name { font-family: "Noto Serif JP", serif; font-weight: 900; font-size: 19px; margin: 0 0 2px; line-height: 1.45; }
       .lineup-card .lc-catch { color: var(--gold-dark); font-weight: 900; font-size: 15px; margin: 0 0 8px; }
       @media (prefers-color-scheme: dark) { .lineup-card .lc-catch { color: var(--gold-bright); } }
@@ -209,8 +209,8 @@
       .lineup-note { font-size: 13px; color: var(--ink-soft); margin: 14px 0 0; }
 
       /* ---------- FORM ---------- */
-      .form-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); padding: 28px; }
-      .privacy-box { display: flex; gap: 12px; background: var(--card-2); border: 1px solid var(--gold); border-radius: 8px; padding: 14px 18px; margin-bottom: 24px; font-size: 14.5px; }
+      .form-card { background: var(--card); border: 1px solid var(--line); border-radius: 0; box-shadow: var(--shadow); padding: 28px; }
+      .privacy-box { display: flex; gap: 12px; background: var(--card-2); border: 1px solid var(--gold); border-radius: 0; padding: 14px 18px; margin-bottom: 24px; font-size: 14.5px; }
       .privacy-box .lock { font-size: 22px; line-height: 1.3; }
       .privacy-box p { margin: 0; }
       fieldset { border: none; margin: 0 0 8px; padding: 0; }
@@ -218,10 +218,10 @@
       .fs-note { color: var(--ink-soft); font-size: 13.5px; margin: 0 0 14px; }
       .fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 18px; margin-bottom: 22px; }
       .field label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 5px; }
-      .field label .opt { font-weight: 500; color: var(--ink-soft); font-size: 12.5px; border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; margin-left: 6px; }
+      .field label .opt { font-weight: 500; color: var(--ink-soft); font-size: 12.5px; border: 1px solid var(--line); border-radius: 0; padding: 0 6px; margin-left: 6px; }
       .field .input-wrap { display: flex; align-items: center; gap: 8px; }
       .field input, .field select {
-        width: 100%; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 6px;
+        width: 100%; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 0;
         background: var(--card); color: var(--ink); font-size: 17px; text-align: right;
       }
       .field select { text-align: left; }
@@ -229,25 +229,25 @@
       .field .unit { color: var(--ink-soft); font-size: 14px; flex: none; }
       .field .hint { font-size: 12.5px; color: var(--ink-soft); margin-top: 4px; }
       .form-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 6px; }
-      .form-error { display: none; background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad); border-radius: 8px; padding: 12px 16px; margin-bottom: 18px; font-weight: 700; font-size: 14.5px; }
+      .form-error { display: none; background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad); border-radius: 0; padding: 12px 16px; margin-bottom: 18px; font-weight: 700; font-size: 14.5px; }
       .form-error.show { display: block; }
 
       /* ---------- RESULTS ---------- */
       #result { display: none; }
       #result.show { display: block; }
-      .verdict-band { background: var(--navy); color: #eef1f6; border-radius: 10px; padding: 26px 28px; border-left: 6px solid var(--gold); margin-bottom: 20px; }
+      .verdict-band { background: var(--navy); color: #eef1f6; border-radius: 0; padding: 26px 28px; border-left: 6px solid var(--gold); margin-bottom: 20px; }
       .verdict-band .who { font-size: 13px; letter-spacing: 0.18em; color: var(--gold-bright); font-weight: 700; margin: 0 0 8px; }
       .verdict-band .conclusion { font-family: "Noto Serif JP", serif; font-size: clamp(19px, 3.4vw, 25px); font-weight: 700; margin: 0 0 10px; line-height: 1.55; }
       .verdict-band .detail { margin: 0; color: #c9d4e4; font-size: 15px; }
       .score-grid { display: grid; grid-template-columns: 300px 1fr; gap: 16px; margin-bottom: 20px; }
-      .score-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); padding: 24px; text-align: center; }
+      .score-card { background: var(--card); border: 1px solid var(--line); border-radius: 0; box-shadow: var(--shadow); padding: 24px; text-align: center; }
       .score-card .lbl { font-size: 13px; letter-spacing: 0.2em; color: var(--ink-soft); font-weight: 700; }
       .score-num { font-family: "Noto Serif JP", serif; font-size: 76px; font-weight: 900; line-height: 1.05; color: var(--navy); }
       @media (prefers-color-scheme: dark) { .score-num { color: #fff; } }
       .score-num small { font-size: 22px; color: var(--ink-soft); }
-      .rank-badge { display: inline-block; margin-top: 6px; font-family: "Noto Serif JP", serif; font-weight: 900; font-size: 21px; color: #14100a; background: var(--gold); border-radius: 6px; padding: 4px 20px; }
+      .rank-badge { display: inline-block; margin-top: 6px; font-family: "Noto Serif JP", serif; font-weight: 900; font-size: 21px; color: #14100a; background: var(--gold); border-radius: 0; padding: 4px 20px; }
       .rank-word { margin-top: 10px; font-weight: 700; font-size: 15px; }
-      .axes-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); padding: 24px 26px; }
+      .axes-card { background: var(--card); border: 1px solid var(--line); border-radius: 0; box-shadow: var(--shadow); padding: 24px 26px; }
       .axes-card h3 { margin: 0 0 16px; font-size: 16px; }
       .axis { margin-bottom: 18px; }
       .axis:last-child { margin-bottom: 4px; }
@@ -255,11 +255,11 @@
       .axis .axis-name { font-weight: 700; }
       .axis .axis-name span { color: var(--ink-soft); font-weight: 500; font-size: 13px; margin-left: 8px; }
       .axis .axis-val { font-family: "Noto Serif JP", serif; font-weight: 900; font-size: 22px; }
-      .bar { height: 12px; background: var(--card-2); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
-      .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-dark), var(--gold)); border-radius: 999px; transition: width 0.8s ease; }
+      .bar { height: 12px; background: var(--card-2); border: 1px solid var(--line); border-radius: 0; overflow: hidden; }
+      .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-dark), var(--gold)); border-radius: 0; transition: width 0.8s ease; }
       .axis .axis-note { font-size: 13.5px; color: var(--ink-soft); margin-top: 5px; }
 
-      .panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); padding: 26px 28px; margin-bottom: 20px; }
+      .panel { background: var(--card); border: 1px solid var(--line); border-radius: 0; box-shadow: var(--shadow); padding: 26px 28px; margin-bottom: 20px; }
       .panel > h3 { font-family: "Noto Serif JP", serif; font-size: 21px; font-weight: 900; margin: 0 0 6px; }
       .panel > .panel-sub { color: var(--ink-soft); font-size: 14px; margin: 0 0 18px; }
 
@@ -271,7 +271,7 @@
       .ind-name { font-weight: 700; }
       .ind-name small { display: block; font-weight: 500; color: var(--ink-soft); font-size: 12px; }
       .ind-val { font-family: "Noto Serif JP", serif; font-weight: 700; font-size: 19px; text-align: right; }
-      .chip { display: inline-block; font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 3px 12px; white-space: nowrap; }
+      .chip { display: inline-block; font-size: 12.5px; font-weight: 700; border-radius: 0; padding: 3px 12px; white-space: nowrap; }
       .chip.good { background: var(--good-bg); color: var(--good); }
       .chip.mid { background: var(--mid-bg); color: var(--mid); }
       .chip.bad { background: var(--bad-bg); color: var(--bad); }
@@ -282,7 +282,7 @@
       .bench-note { font-size: 13px; color: var(--ink-soft); margin: 14px 0 0; }
 
       .sw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-      .sw-box { border-radius: 8px; padding: 20px 22px; }
+      .sw-box { border-radius: 0; padding: 20px 22px; }
       .sw-box.strength { background: var(--good-bg); }
       .sw-box.weakness { background: var(--bad-bg); }
       .sw-box h4 { margin: 0 0 10px; font-size: 16px; }
@@ -297,20 +297,20 @@
       @media (prefers-color-scheme: dark) { .bank-list li::before { color: var(--gold-bright); } }
       .bank-list b { font-weight: 700; }
 
-      .action-card { border: 1.5px solid var(--navy); border-radius: 10px; padding: 24px 26px; margin-bottom: 16px; background: var(--card); }
+      .action-card { border: 1.5px solid var(--navy); border-radius: 0; padding: 24px 26px; margin-bottom: 16px; background: var(--card); }
       @media (prefers-color-scheme: dark) { .action-card { border-color: var(--gold); } }
       .action-card:last-child { margin-bottom: 0; }
       .action-top { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 10px; }
-      .prio { flex: none; background: var(--navy); color: var(--gold-bright); font-weight: 900; border-radius: 6px; padding: 6px 12px; font-size: 13px; letter-spacing: 0.08em; text-align: center; line-height: 1.35; }
+      .prio { flex: none; background: var(--navy); color: var(--gold-bright); font-weight: 900; border-radius: 0; padding: 6px 12px; font-size: 13px; letter-spacing: 0.08em; text-align: center; line-height: 1.35; }
       .prio b { display: block; font-size: 21px; color: #fff; font-family: "Noto Serif JP", serif; }
       .action-top h4 { margin: 2px 0 0; font-size: 19px; font-family: "Noto Serif JP", serif; font-weight: 900; }
       .action-card dl { margin: 0 0 6px; }
       .action-card dt { font-weight: 900; font-size: 13px; color: var(--gold-dark); letter-spacing: 0.1em; margin-top: 12px; }
       @media (prefers-color-scheme: dark) { .action-card dt { color: var(--gold-bright); } }
       .action-card dd { margin: 3px 0 0; font-size: 15px; }
-      .sim { margin-top: 18px; background: var(--card-2); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
+      .sim { margin-top: 18px; background: var(--card-2); border: 1px solid var(--line); border-radius: 0; padding: 18px 20px; }
       .sim h5 { margin: 0 0 4px; font-size: 14.5px; font-weight: 900; }
-      .sim h5 .tag { background: var(--gold); color: #14100a; font-size: 11.5px; border-radius: 4px; padding: 2px 8px; margin-right: 8px; vertical-align: 2px; }
+      .sim h5 .tag { background: var(--gold); color: #14100a; font-size: 11.5px; border-radius: 0; padding: 2px 8px; margin-right: 8px; vertical-align: 2px; }
       .sim .sim-desc { font-size: 13.5px; color: var(--ink-soft); margin: 0 0 12px; }
       .sim-control { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
       .sim-control label { font-weight: 700; font-size: 14px; }
@@ -330,7 +330,7 @@
       .q-list .q-main { font-weight: 700; font-size: 15.5px; }
       .q-list .q-why { color: var(--ink-soft); font-size: 14px; margin-top: 2px; }
 
-      .cta-panel { background: linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 80%); color: #eef1f6; border-radius: 10px; padding: 32px; border-bottom: 4px solid var(--gold); margin-bottom: 20px; }
+      .cta-panel { background: linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 80%); color: #eef1f6; border-radius: 0; padding: 32px; border-bottom: 4px solid var(--gold); margin-bottom: 20px; }
       .cta-panel h3 { font-family: "Noto Serif JP", serif; font-size: clamp(21px, 3.6vw, 27px); font-weight: 900; margin: 0 0 12px; }
       .cta-panel p { color: #c9d4e4; margin: 0 0 14px; max-width: 760px; }
       .cta-panel p strong { color: #fff; }
@@ -345,43 +345,43 @@
 
       /* ---------- LENS SELECTOR & REPORT ---------- */
       .lens-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px; }
-      .lens-card { position: relative; display: block; cursor: pointer; background: var(--card-2); border: 1.5px solid var(--line); border-radius: 8px; padding: 16px 16px 14px; transition: border-color 0.12s ease, background 0.12s ease; }
+      .lens-card { position: relative; display: block; cursor: pointer; background: var(--card-2); border: 1.5px solid var(--line); border-radius: 0; padding: 16px 16px 14px; transition: border-color 0.12s ease, background 0.12s ease; }
       .lens-card:hover { border-color: var(--gold); }
       .lens-card input { position: absolute; opacity: 0; pointer-events: none; }
       .lens-card .lens-name { font-family: "Noto Serif JP", serif; font-weight: 900; font-size: 17px; margin: 0 0 2px; line-height: 1.4; }
       .lens-card .lens-catch { font-size: 13.5px; font-weight: 700; color: var(--gold-dark); margin: 0 0 8px; }
       @media (prefers-color-scheme: dark) { .lens-card .lens-catch { color: var(--gold-bright); } }
       .lens-card .lens-kws { display: flex; flex-wrap: wrap; gap: 5px; }
-      .lens-card .lens-kws span { font-size: 11.5px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; color: var(--ink-soft); background: var(--card); }
+      .lens-card .lens-kws span { font-size: 11.5px; border: 1px solid var(--line); border-radius: 0; padding: 1px 9px; color: var(--ink-soft); background: var(--card); }
       .lens-card.sel { border-color: var(--gold); background: var(--mid-bg); box-shadow: 0 0 0 1px var(--gold); }
-      .lens-card.sel::after { content: "選択中"; position: absolute; top: 10px; right: 10px; background: var(--gold); color: #14100a; font-size: 11px; font-weight: 900; border-radius: 4px; padding: 2px 8px; }
+      .lens-card.sel::after { content: "選択中"; position: absolute; top: 10px; right: 10px; background: var(--gold); color: #14100a; font-size: 11px; font-weight: 900; border-radius: 0; padding: 2px 8px; }
       .lens-card:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
       .lens-panel { border: 2px solid var(--navy); }
       @media (prefers-color-scheme: dark) { .lens-panel { border-color: var(--gold); } }
       .lens-panel > h3 { font-size: 23px; }
       .lens-switch { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-      .lens-switch button { border: 1.5px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 14px; cursor: pointer; min-height: 44px; }
+      .lens-switch button { border: 1.5px solid var(--line); background: var(--card); color: var(--ink); border-radius: 0; padding: 8px 16px; font-weight: 700; font-size: 14px; cursor: pointer; min-height: 44px; }
       .lens-switch button:hover { border-color: var(--gold); }
       .lens-switch button.sel { background: var(--navy); color: var(--gold-bright); border-color: var(--navy); }
       @media (prefers-color-scheme: dark) { .lens-switch button.sel { background: var(--gold); color: #14100a; border-color: var(--gold); } }
-      .lens-head { background: var(--navy); color: #eef1f6; border-radius: 8px; padding: 18px 22px; margin-bottom: 18px; }
+      .lens-head { background: var(--navy); color: #eef1f6; border-radius: 0; padding: 18px 22px; margin-bottom: 18px; }
       .lens-head .lh-name { font-family: "Noto Serif JP", serif; font-size: 22px; font-weight: 900; margin: 0 0 2px; }
-      .lens-head .lh-name .lh-tag { font-size: 12.5px; font-family: "Noto Sans JP", sans-serif; background: var(--gold); color: #14100a; border-radius: 4px; padding: 2px 10px; margin-left: 10px; vertical-align: 3px; }
+      .lens-head .lh-name .lh-tag { font-size: 12.5px; font-family: "Noto Sans JP", sans-serif; background: var(--gold); color: #14100a; border-radius: 0; padding: 2px 10px; margin-left: 10px; vertical-align: 3px; }
       .lens-head .lh-catch { margin: 0 0 8px; color: var(--gold-bright); font-weight: 700; font-size: 15px; }
       .lens-head .lh-kws { display: flex; flex-wrap: wrap; gap: 6px; }
-      .lens-head .lh-kws span { font-size: 12px; border: 1px solid rgba(230,201,110,0.55); color: #f0e6c8; border-radius: 999px; padding: 2px 10px; }
+      .lens-head .lh-kws span { font-size: 12px; border: 1px solid rgba(230,201,110,0.55); color: #f0e6c8; border-radius: 0; padding: 2px 10px; }
       .lens-block { margin-bottom: 18px; }
       .lens-block:last-of-type { margin-bottom: 0; }
       .lens-block h4 { margin: 0 0 6px; font-size: 15px; font-weight: 900; color: var(--gold-dark); letter-spacing: 0.06em; }
       @media (prefers-color-scheme: dark) { .lens-block h4 { color: var(--gold-bright); } }
       .lens-block p { margin: 0; font-size: 15.5px; }
       .lens-block.overall p { font-family: "Noto Serif JP", serif; font-size: 17.5px; font-weight: 700; line-height: 1.7; }
-      .lens-block.move { background: var(--mid-bg); border-radius: 8px; padding: 16px 18px; }
+      .lens-block.move { background: var(--mid-bg); border-radius: 0; padding: 16px 18px; }
       .lens-block.move p { font-weight: 700; }
       .lens-block.question { border-top: 1px dashed var(--line); padding-top: 16px; }
       .lens-block.question p { font-family: "Noto Serif JP", serif; font-size: 17px; font-weight: 700; }
       .lens-disclaimer { font-size: 12.5px; color: var(--ink-soft); margin: 18px 0 0; border-top: 1px solid var(--line); padding-top: 12px; }
-      .lens-summary { background: var(--card-2); border: 1.5px solid var(--gold); border-radius: 8px; padding: 18px 20px; margin-bottom: 8px; }
+      .lens-summary { background: var(--card-2); border: 1.5px solid var(--gold); border-radius: 0; padding: 18px 20px; margin-bottom: 8px; }
       .lens-summary-title { margin: 0 0 4px; font-family: "Noto Serif JP", serif; font-size: 17.5px; font-weight: 900; }
       .lens-summary-sub { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-soft); }
       .lens-sum-head, .lens-sum-row { display: grid; grid-template-columns: 0.85fr 1.5fr 1.5fr; gap: 14px; align-items: start; }
@@ -407,11 +407,11 @@
       .bench-panel > h3 { font-size: 23px; }
       .bench-select-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
       .bench-select-row label { font-weight: 700; font-size: 14.5px; }
-      .bench-select-row select { padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); font-size: 16px; min-height: 44px; }
+      .bench-select-row select { padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 0; background: var(--card); color: var(--ink); font-size: 16px; min-height: 44px; }
       .bench-select-row select:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
-      .bench-profile { background: var(--navy); color: #eef1f6; border-radius: 8px; padding: 18px 22px; margin-bottom: 18px; }
+      .bench-profile { background: var(--navy); color: #eef1f6; border-radius: 0; padding: 18px 22px; margin-bottom: 18px; }
       .bench-profile .bp-name { font-family: "Noto Serif JP", serif; font-size: 22px; font-weight: 900; margin: 0 0 2px; }
-      .bench-profile .bp-name .bp-style { font-size: 13px; font-family: "Noto Sans JP", sans-serif; background: var(--gold); color: #14100a; border-radius: 4px; padding: 2px 10px; margin-left: 10px; vertical-align: 3px; }
+      .bench-profile .bp-name .bp-style { font-size: 13px; font-family: "Noto Sans JP", sans-serif; background: var(--gold); color: #14100a; border-radius: 0; padding: 2px 10px; margin-left: 10px; vertical-align: 3px; }
       .bench-profile .bp-desc { margin: 0 0 6px; color: #c9d4e4; font-size: 14.5px; }
       .bench-profile .bp-source { margin: 0; font-size: 12.5px; color: #93a5bf; }
       .bench-table-head, .bench-row { display: grid; grid-template-columns: 1.3fr 0.8fr 0.8fr 0.7fr; gap: 12px; align-items: center; }
@@ -429,7 +429,7 @@
       .bench-row .b-diff.behind { color: var(--bad); }
       .bench-row .b-diff.close { color: var(--mid); }
       .bench-parts { display: grid; gap: 16px; margin-top: 20px; }
-      .bench-part { border-radius: 8px; padding: 20px 22px; }
+      .bench-part { border-radius: 0; padding: 20px 22px; }
       .bench-part.strength { background: var(--good-bg); }
       .bench-part.gap { background: var(--bad-bg); }
       .bench-part.strategy { background: var(--card-2); border: 1.5px solid var(--gold); }
@@ -450,7 +450,7 @@
       }
 
       /* ---------- SATORU ---------- */
-      .satoru-card { display: grid; grid-template-columns: 300px 1fr; gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); }
+      .satoru-card { display: grid; grid-template-columns: 300px 1fr; gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: 0; overflow: hidden; box-shadow: var(--shadow); }
       .satoru-card img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 300px; }
       .satoru-body { padding: 28px 30px; }
       .satoru-body .role { font-size: 13px; letter-spacing: 0.18em; color: var(--gold-dark); font-weight: 700; }
@@ -465,7 +465,7 @@
 
       /* ---------- COLUMNS ---------- */
       .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-      .column-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 26px 28px; box-shadow: var(--shadow); }
+      .column-card { background: var(--card); border: 1px solid var(--line); border-radius: 0; padding: 26px 28px; box-shadow: var(--shadow); }
       .column-card .col-no { font-size: 12.5px; letter-spacing: 0.25em; color: var(--gold-dark); font-weight: 900; }
       @media (prefers-color-scheme: dark) { .column-card .col-no { color: var(--gold-bright); } }
       .column-card h3 { font-family: "Noto Serif JP", serif; font-size: 20px; font-weight: 900; margin: 8px 0 12px; }
@@ -473,7 +473,7 @@
       .column-card p b { color: var(--ink); }
       .column-card p:last-child { margin-bottom: 0; }
 
-      .disclaimer { margin-top: 48px; background: var(--card-2); border: 1px solid var(--line); border-radius: 8px; padding: 18px 22px; font-size: 13.5px; color: var(--ink-soft); }
+      .disclaimer { margin-top: 48px; background: var(--card-2); border: 1px solid var(--line); border-radius: 0; padding: 18px 22px; font-size: 13.5px; color: var(--ink-soft); }
       .disclaimer b { color: var(--ink); }
       footer { margin-top: 40px; background: var(--navy-deep); color: #aebdd2; padding: 36px 0 44px; font-size: 14px; }
       footer .f-name { font-family: "Noto Serif JP", serif; color: #fff; font-size: 19px; font-weight: 900; margin-bottom: 8px; }
@@ -575,11 +575,11 @@
       .hero-satoru .quote { font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; color: #ffe3a3; }
       .btn-navy { background: var(--pop); color: #fff; box-shadow: 0 8px 20px rgba(239, 75, 50, 0.35); }
       .btn-navy:hover { background: var(--pop-dark); }
-      .btn-big { font-size: 19px; padding: 16px 38px; border-radius: 999px; min-height: 60px; }
+      .btn-big { font-size: 19px; padding: 16px 38px; border-radius: 0; min-height: 60px; }
 
       /* ---------- タイプ一覧（予告編） ---------- */
       .types-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-      .type-mini { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 18px 16px; box-shadow: var(--shadow); }
+      .type-mini { background: var(--card); border: 1.5px solid var(--line); border-radius: 0; padding: 18px 16px; box-shadow: var(--shadow); }
       .type-mini .tm-name { font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 17.5px; margin: 0 0 4px; line-height: 1.45; }
       .type-mini .tm-catch { color: var(--pop-dark); font-weight: 700; font-size: 13.5px; margin: 0; }
       @media (max-width: 860px) { .types-grid { grid-template-columns: 1fr 1fr; } }
@@ -588,7 +588,7 @@
       /* ---------- 診断演出オーバーレイ ---------- */
       #diag-overlay { position: fixed; inset: 0; z-index: 80; background: rgba(16, 14, 22, 0.74); display: none; align-items: center; justify-content: center; padding: 20px; }
       #diag-overlay.show { display: flex; }
-      .diag-box { background: var(--card); color: var(--ink); border-radius: 18px; padding: 30px 30px 24px; max-width: 460px; width: 100%; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4); }
+      .diag-box { background: var(--card); color: var(--ink); border-radius: 0; padding: 30px 30px 24px; max-width: 460px; width: 100%; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4); }
       .diag-box h3 { font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 21px; margin: 0 0 4px; text-align: center; }
       .diag-box .diag-sub { text-align: center; color: var(--ink-soft); font-size: 13.5px; margin: 0 0 18px; }
       .diag-spin { width: 46px; height: 46px; border-radius: 50%; border: 5px solid var(--line); border-top-color: var(--pop); animation: diagSpin 0.8s linear infinite; margin: 4px auto 16px; }
@@ -602,7 +602,7 @@
       .diag-step.done .ds-mark { background: var(--teal); border-color: var(--teal); color: #fff; }
 
       /* ---------- タイプ結果カード ---------- */
-      .type-card { background: var(--card); border-radius: 18px; box-shadow: 0 20px 46px rgba(239, 75, 50, 0.16), var(--shadow); overflow: hidden; margin-bottom: 8px; animation: typePop 0.55s cubic-bezier(0.2, 1.35, 0.4, 1) both; }
+      .type-card { background: var(--card); border-radius: 0; box-shadow: 0 20px 46px rgba(239, 75, 50, 0.16), var(--shadow); overflow: hidden; margin-bottom: 8px; animation: typePop 0.55s cubic-bezier(0.2, 1.35, 0.4, 1) both; }
       @keyframes typePop { from { opacity: 0; transform: scale(0.94) translateY(16px); } to { opacity: 1; transform: scale(1) translateY(0); } }
       .type-ribbon { height: 14px; background: repeating-linear-gradient(45deg, var(--pop) 0 26px, var(--gold) 26px 52px, var(--teal) 52px 78px, var(--rose) 78px 104px); }
       .type-inner { padding: 30px 32px 28px; text-align: center; background-image: radial-gradient(rgba(239, 75, 50, 0.09) 2.2px, transparent 2.4px), radial-gradient(rgba(15, 148, 136, 0.09) 2.2px, transparent 2.4px); background-size: 26px 26px; background-position: 0 0, 13px 13px; }
@@ -611,10 +611,10 @@
       .type-name .hl { background: linear-gradient(transparent 60%, rgba(246, 173, 31, 0.55) 60%); padding: 0 6px; }
       .type-catch { font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 700; font-size: clamp(17px, 3.2vw, 22px); color: var(--pop-dark); margin: 0 0 16px; }
       .type-desc { max-width: 700px; margin: 0 auto; text-align: left; font-size: 15.5px; }
-      .type-basis { display: inline-block; margin-top: 16px; background: var(--card-2); border-radius: 999px; padding: 7px 18px; font-size: 13.5px; font-weight: 700; color: var(--ink-soft); }
+      .type-basis { display: inline-block; margin-top: 16px; background: var(--card-2); border-radius: 0; padding: 7px 18px; font-size: 13.5px; font-weight: 700; color: var(--ink-soft); }
       .type-basis b { color: var(--ink); }
       .type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; text-align: left; margin-top: 24px; }
-      .type-box { background: var(--card-2); border-radius: 12px; padding: 16px 18px; }
+      .type-box { background: var(--card-2); border-radius: 0; padding: 16px 18px; }
       .type-box h4 { margin: 0 0 6px; font-size: 14px; font-weight: 900; letter-spacing: 0.05em; }
       .type-box h4 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; }
       .type-box.strength h4 .dot { background: var(--teal); }
@@ -625,7 +625,7 @@
       .type-lenses { margin-top: 22px; border-top: 1px dashed var(--line); padding-top: 18px; }
       .type-lenses .tl-label { font-size: 13px; font-weight: 900; letter-spacing: 0.14em; color: var(--ink-soft); margin: 0 0 10px; }
       .type-lenses .tl-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-      .type-lenses .tl-chip { background: var(--navy); color: #fff; border-radius: 999px; padding: 7px 18px; font-weight: 700; font-size: 14.5px; }
+      .type-lenses .tl-chip { background: var(--navy); color: #fff; border-radius: 0; padding: 7px 18px; font-weight: 700; font-size: 14.5px; }
       .type-lenses .tl-chip small { color: var(--gold-bright); font-weight: 700; margin-left: 6px; font-size: 12px; }
       .type-lenses .tl-note { font-size: 13px; color: var(--ink-soft); margin: 10px 0 0; }
       @media (max-width: 860px) { .type-grid { grid-template-columns: 1fr; } .type-inner { padding: 24px 18px 22px; } }
@@ -633,7 +633,7 @@
       /* ---------- くわしい結果の区切り ---------- */
       .detail-divider { display: flex; align-items: center; gap: 14px; margin: 38px 0 24px; }
       .detail-divider::before, .detail-divider::after { content: ""; flex: 1; height: 2px; background: var(--line); }
-      .detail-divider span { font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 15px; background: var(--navy); color: #fff; border-radius: 999px; padding: 8px 22px; white-space: nowrap; }
+      .detail-divider span { font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 15px; background: var(--navy); color: #fff; border-radius: 0; padding: 8px 22px; white-space: nowrap; }
       .detail-divider span small { color: var(--gold-bright); font-weight: 700; margin-left: 8px; font-size: 12px; }
 
       @media (prefers-reduced-motion: reduce) {
@@ -653,21 +653,21 @@
 
       .value-big { font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: clamp(30px, 6vw, 48px); line-height: 1.3; text-align: center; color: var(--pop-dark); margin: 10px 0 20px; }
       .value-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-      .value-method { background: var(--card-2); border-radius: 12px; padding: 18px 20px; }
+      .value-method { background: var(--card-2); border-radius: 0; padding: 18px 20px; }
       .value-method .vm-label { margin: 0 0 4px; font-size: 13px; font-weight: 900; letter-spacing: 0.08em; color: var(--ink-soft); }
       .value-method .vm-num { margin: 0 0 6px; font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 26px; }
       .value-method .vm-note { margin: 0; font-size: 13px; color: var(--ink-soft); }
       @media (max-width: 640px) { .value-methods { grid-template-columns: 1fr; } }
 
       .dur-head { display: flex; gap: 18px; align-items: center; margin-bottom: 18px; flex-wrap: wrap; }
-      .dur-rank-badge { flex: none; font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 30px; border-radius: 14px; padding: 12px 26px; color: #fff; background: var(--ink-soft); }
+      .dur-rank-badge { flex: none; font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 30px; border-radius: 0; padding: 12px 26px; color: #fff; background: var(--ink-soft); }
       .dur-rank-badge.r-teppei { background: var(--teal); }
       .dur-rank-badge.r-kenjitsu { background: var(--good); }
       .dur-rank-badge.r-yochui { background: #d9930d; }
       .dur-rank-badge.r-kiken { background: var(--bad); }
       .dur-headline { margin: 0; font-weight: 700; font-size: 16.5px; flex: 1; min-width: 220px; }
       .dur-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-      .dur-case { background: var(--card-2); border-radius: 12px; padding: 18px; text-align: center; }
+      .dur-case { background: var(--card-2); border-radius: 0; padding: 18px; text-align: center; }
       .dur-case .dc-drop { font-weight: 900; font-size: 15px; margin: 0 0 6px; }
       .dur-case .dc-months { font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 30px; margin: 0 0 2px; line-height: 1.25; }
       .dur-case .dc-months small { font-size: 15px; }
@@ -677,7 +677,7 @@
       @media (max-width: 640px) { .dur-grid { grid-template-columns: 1fr; } }
 
       .stand-head { display: flex; gap: 22px; align-items: center; margin-bottom: 18px; flex-wrap: wrap; }
-      .stand-score { flex: none; text-align: center; background: var(--card-2); border-radius: 14px; padding: 16px 26px; }
+      .stand-score { flex: none; text-align: center; background: var(--card-2); border-radius: 0; padding: 16px 26px; }
       .stand-num { font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 52px; line-height: 1.1; color: var(--pop-dark); }
       .stand-lbl { font-size: 12px; font-weight: 700; color: var(--ink-soft); letter-spacing: 0.08em; }
       .stand-text { flex: 1; min-width: 220px; }
@@ -688,8 +688,8 @@
       .stand-row .st-name { font-weight: 700; }
       .stand-row .st-val { text-align: right; font-family: "Noto Serif JP", serif; font-weight: 700; }
       .stand-row .st-dev { text-align: right; font-weight: 900; }
-      .stand-row .st-bar { height: 10px; background: var(--card-2); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
-      .stand-row .st-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--pop)); border-radius: 999px; }
+      .stand-row .st-bar { height: 10px; background: var(--card-2); border: 1px solid var(--line); border-radius: 0; overflow: hidden; }
+      .stand-row .st-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--pop)); border-radius: 0; }
       @media (max-width: 640px) {
         .stand-row { grid-template-columns: 1fr auto; grid-template-areas: "n v" "n d" "b b"; row-gap: 4px; }
         .stand-row .st-name { grid-area: n; } .stand-row .st-val { grid-area: v; }
@@ -698,8 +698,8 @@
 
       .retire-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; max-width: 640px; margin-bottom: 18px; }
       @media (max-width: 640px) { .retire-inputs { grid-template-columns: 1fr; } }
-      .retire-prompt { background: var(--card-2); border-radius: 10px; padding: 16px 18px; margin: 0; color: var(--ink-soft); font-size: 14.5px; }
-      .retire-result { background: var(--card-2); border-radius: 12px; padding: 20px 22px; }
+      .retire-prompt { background: var(--card-2); border-radius: 0; padding: 16px 18px; margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+      .retire-result { background: var(--card-2); border-radius: 0; padding: 20px 22px; }
       .retire-result .rr-big { font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: clamp(24px, 4.6vw, 34px); margin: 0 0 4px; }
       .retire-result .rr-range { margin: 0 0 12px; color: var(--ink-soft); font-size: 14px; }
       .retire-result .rr-verdict { margin: 0; font-weight: 700; font-size: 15.5px; }
@@ -727,7 +727,7 @@
       .park-head {
         background: linear-gradient(125deg, #f2542d 0%, #ef4b32 46%, #e8436f 100%);
         border-bottom: 6px solid var(--gold);
-        border-radius: 16px;
+        border-radius: 0;
         padding: 22px 26px;
         display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
         margin-bottom: 22px; color: #fff;
@@ -736,12 +736,12 @@
       .park-name { font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: clamp(26px, 5vw, 38px); margin: 0; line-height: 1.25; letter-spacing: 0.02em; }
       .park-sub { margin: 4px 0 0; font-size: 13.5px; color: #ffe3d9; }
       .park-head-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-      .park-stamp-count { background: rgba(0,0,0,0.22); border: 1.5px solid rgba(255,255,255,0.55); border-radius: 999px; padding: 8px 18px; font-weight: 900; font-size: 15px; }
+      .park-stamp-count { background: rgba(0,0,0,0.22); border: 1.5px solid rgba(255,255,255,0.55); border-radius: 0; padding: 8px 18px; font-weight: 900; font-size: 15px; }
       .park-gate-btn { border-color: rgba(255,255,255,0.6); color: #fff; background: rgba(255,255,255,0.10); }
       .park-gate-btn:hover { border-color: #fff; }
 
       /* ---------- スタンプラリー ---------- */
-      .stamp-card { background: var(--card); border: 2px solid var(--gold); border-radius: 16px; box-shadow: var(--shadow); padding: 22px 24px; margin-bottom: 26px; }
+      .stamp-card { background: var(--card); border: 2px solid var(--gold); border-radius: 0; box-shadow: var(--shadow); padding: 22px 24px; margin-bottom: 26px; }
       .stamp-head h3 { font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 21px; margin: 0 0 4px; }
       .stamp-head p { margin: 0 0 16px; color: var(--ink-soft); font-size: 14px; }
       .stamp-slots { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -751,14 +751,14 @@
       .stamp-slot .ss-name { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.4; }
       .stamp-slot.got .ss-name { color: var(--ink); }
       .stamp-msg { margin: 14px 0 0; font-weight: 700; font-size: 14.5px; color: var(--pop-dark); }
-      .stamp-complete-banner { margin-top: 16px; background: linear-gradient(125deg, #f2542d, #e8436f); color: #fff; border-radius: 12px; padding: 18px 20px; text-align: center; }
+      .stamp-complete-banner { margin-top: 16px; background: linear-gradient(125deg, #f2542d, #e8436f); color: #fff; border-radius: 0; padding: 18px 20px; text-align: center; }
       .stamp-complete-banner .scb-title { font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 22px; margin: 0 0 4px; }
       .stamp-complete-banner .scb-text { margin: 0 0 14px; font-size: 14px; color: #ffe3d9; }
 
       /* ---------- パークマップ ---------- */
       .map-title { font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: clamp(19px, 3.4vw, 24px); margin: 0 0 16px; }
       .attr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 22px; }
-      .attr-card { background: var(--card); border: 1.5px solid var(--line); border-top: 6px solid var(--ink-soft); border-radius: 16px; padding: 22px 22px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+      .attr-card { background: var(--card); border: 1.5px solid var(--line); border-top: 6px solid var(--ink-soft); border-radius: 0; padding: 22px 22px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
       .attr-card.main { grid-column: 1 / -1; border-top-color: var(--pop); background-image: radial-gradient(rgba(239,75,50,0.07) 2.2px, transparent 2.4px); background-size: 26px 26px; }
       .attr-card.a-value { border-top-color: var(--gold); }
       .attr-card.a-durability { border-top-color: #b03a2e; }
@@ -767,7 +767,7 @@
       .attr-card.a-detail { border-top-color: var(--navy); }
       .attr-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
       .attr-area { font-size: 12px; font-weight: 900; letter-spacing: 0.14em; color: var(--ink-soft); }
-      .attr-stamp { font-size: 12px; font-weight: 900; border-radius: 999px; padding: 3px 12px; background: var(--card-2); color: var(--ink-soft); border: 1.5px solid var(--line); white-space: nowrap; }
+      .attr-stamp { font-size: 12px; font-weight: 900; border-radius: 0; padding: 3px 12px; background: var(--card-2); color: var(--ink-soft); border: 1.5px solid var(--line); white-space: nowrap; }
       .attr-stamp.got { background: var(--gold); border-color: var(--gold); color: #14100a; }
       .attr-stamp.bonus { background: transparent; }
       .attr-card h4 { font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 21px; margin: 0 0 6px; line-height: 1.4; }
@@ -776,25 +776,25 @@
       .attr-card.a-durability .attr-catch { color: #b03a2e; }
       .attr-card.a-retire .attr-catch { color: #4a7fb5; }
       .attr-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-      .attr-meta span { font-size: 12.5px; font-weight: 700; border: 1px solid var(--line); border-radius: 999px; padding: 2px 11px; color: var(--ink-soft); background: var(--card-2); }
+      .attr-meta span { font-size: 12.5px; font-weight: 700; border: 1px solid var(--line); border-radius: 0; padding: 2px 11px; color: var(--ink-soft); background: var(--card-2); }
       .attr-desc { margin: 0 0 16px; font-size: 14px; color: var(--ink-soft); flex: 1; }
       .attr-card .btn { align-self: flex-start; }
       @media (max-width: 640px) { .attr-grid { grid-template-columns: 1fr; } .attr-card .btn { align-self: stretch; } }
 
-      .guide-strip { display: flex; gap: 16px; align-items: center; background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 18px 22px; box-shadow: var(--shadow); margin-bottom: 8px; }
+      .guide-strip { display: flex; gap: 16px; align-items: center; background: var(--card); border: 1.5px solid var(--line); border-radius: 0; padding: 18px 22px; box-shadow: var(--shadow); margin-bottom: 8px; }
       .guide-strip img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--gold); flex: none; }
       .guide-strip .guide-title { font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 17px; margin: 0 0 4px; }
       .guide-strip p { margin: 0; font-size: 14px; color: var(--ink-soft); }
       @media (max-width: 520px) { .guide-strip { flex-direction: column; text-align: center; } }
 
       /* ---------- アトラクション見出し（看板） ---------- */
-      .attr-head { border-radius: 16px; padding: 22px 26px; margin-bottom: 20px; background: var(--card); border: 2px solid var(--gold); box-shadow: var(--shadow); }
+      .attr-head { border-radius: 0; padding: 22px 26px; margin-bottom: 20px; background: var(--card); border: 2px solid var(--gold); box-shadow: var(--shadow); }
       .attr-head-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
-      .attr-head .attr-area { background: var(--navy); color: #fff; border-radius: 999px; padding: 3px 14px; font-size: 12px; }
+      .attr-head .attr-area { background: var(--navy); color: #fff; border-radius: 0; padding: 3px 14px; font-size: 12px; }
       .attr-meta-chip { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
       .attr-head h3 { font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: clamp(23px, 4.6vw, 32px); margin: 0 0 6px; line-height: 1.35; }
       .attr-head-catch { margin: 0 0 10px; font-weight: 700; font-size: 16px; color: var(--pop-dark); }
-      .attr-guide { margin: 0; font-size: 14px; background: var(--card-2); border-radius: 10px; padding: 10px 14px; }
+      .attr-guide { margin: 0; font-size: 14px; background: var(--card-2); border-radius: 0; padding: 10px 14px; }
       .attr-guide b { color: var(--pop-dark); }
       .attr-head.thrill { background: var(--navy-deep); color: #eef1f6; border-color: #b03a2e; }
       .attr-head.thrill .attr-head-catch { color: #ff9d8a; }
@@ -811,7 +811,7 @@
       @media (max-width: 640px) { .attr-nav { flex-direction: column; align-items: stretch; } .attr-nav .btn { width: 100%; } }
 
       /* ---------- 制覇レポート ---------- */
-      .complete-summary { background: var(--card); border: 2px solid var(--gold); border-radius: 14px; box-shadow: var(--shadow); padding: 8px 24px; margin-bottom: 20px; }
+      .complete-summary { background: var(--card); border: 2px solid var(--gold); border-radius: 0; box-shadow: var(--shadow); padding: 8px 24px; margin-bottom: 20px; }
       .complete-summary .cs-row { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px dashed var(--line); flex-wrap: wrap; }
       .complete-summary .cs-row:last-child { border-bottom: none; }
       .complete-summary .cs-k { font-weight: 900; font-size: 14px; color: var(--ink-soft); }
@@ -822,7 +822,7 @@
          ============================================================ */
       /* ---------- 折りたたみ（くわしく読む） ---------- */
       .more { margin-top: 14px; }
-      .more > summary { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; color: var(--pop-dark); background: var(--card-2); border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 18px; min-height: 44px; list-style: none; }
+      .more > summary { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; color: var(--pop-dark); background: var(--card-2); border: 1.5px solid var(--line); border-radius: 0; padding: 8px 18px; min-height: 44px; list-style: none; }
       .more > summary::-webkit-details-marker { display: none; }
       .more > summary::after { content: "＋"; font-weight: 900; }
       .more[open] > summary::after { content: "－"; }
@@ -853,17 +853,17 @@
       .hero-showcase { padding: 18px 0 4px; }
       .hs-head { display: flex; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 12px; }
       .hs-title { font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: clamp(21px, 3.4vw, 27px); color: #fff; margin: 0; line-height: 1.3; }
-      .hs-title .hs-count { display: inline-block; background: var(--gold); color: #14100a; font-size: 13px; font-weight: 900; border-radius: 999px; padding: 2px 11px; margin-right: 9px; vertical-align: 4px; letter-spacing: 0.08em; }
+      .hs-title .hs-count { display: inline-block; background: var(--gold); color: #14100a; font-size: 13px; font-weight: 900; border-radius: 0; padding: 2px 11px; margin-right: 9px; vertical-align: 4px; letter-spacing: 0.08em; }
       .hs-lead { margin: 0; font-size: 13.5px; font-weight: 700; color: #ffe9c9; }
       .hs-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-      .hs-card { display: flex; flex-direction: column; width: 100%; text-align: left; background: #fff; color: #262c3d; border: none; border-radius: 14px; overflow: hidden; padding: 0; cursor: pointer; box-shadow: 0 10px 22px rgba(60, 10, 0, 0.28); transition: transform 0.12s ease, box-shadow 0.12s ease; }
+      .hs-card { display: flex; flex-direction: column; width: 100%; text-align: left; background: #fff; color: #262c3d; border: none; border-radius: 0; overflow: hidden; padding: 0; cursor: pointer; box-shadow: 0 10px 22px rgba(60, 10, 0, 0.28); transition: transform 0.12s ease, box-shadow 0.12s ease; }
       .hs-card:hover { transform: translateY(-3px); box-shadow: 0 16px 28px rgba(60, 10, 0, 0.32); }
       .hs-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
       .hs-art { display: block; flex: none; }
       .hs-art svg { display: block; width: 100%; height: auto; }
       .hs-body { display: block; padding: 9px 12px 11px; }
       .hs-name { display: block; font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 15.5px; line-height: 1.35; }
-      .hs-tag { display: inline-block; background: #ef4b32; color: #fff; font-size: 10.5px; font-weight: 900; border-radius: 999px; padding: 1px 8px; margin-left: 5px; vertical-align: 3px; letter-spacing: 0.06em; }
+      .hs-tag { display: inline-block; background: #ef4b32; color: #fff; font-size: 10.5px; font-weight: 900; border-radius: 0; padding: 1px 8px; margin-left: 5px; vertical-align: 3px; letter-spacing: 0.06em; }
       .hs-exp { display: block; font-size: 12.5px; font-weight: 700; line-height: 1.5; color: #b23c17; margin-top: 3px; }
       @media (max-width: 640px) {
         .hero-showcase { padding: 10px 0 2px; }
@@ -873,7 +873,7 @@
         .hs-title .hs-count { font-size: 11px; padding: 1px 8px; margin-right: 6px; vertical-align: 3px; }
         .hs-lead { font-size: 11px; line-height: 1.5; }
         .hs-grid { grid-template-columns: repeat(5, 1fr); gap: 5px; }
-        .hs-card { border-radius: 10px; box-shadow: 0 6px 14px rgba(60, 10, 0, 0.25); }
+        .hs-card { border-radius: 0; box-shadow: 0 6px 14px rgba(60, 10, 0, 0.25); }
         .hs-art { height: 36px; overflow: hidden; position: relative; }
         .hs-art svg { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: auto; max-width: none; height: 100%; }
         .hs-body { padding: 5px 5px 7px; }
@@ -884,7 +884,7 @@
       @media (prefers-reduced-motion: reduce) { .hs-card { transition: none; } .hs-card:hover { transform: none; } }
 
       /* ---------- パークマップ（イラストマップ） ---------- */
-      .park-map-art { background: var(--card); border: 2px solid var(--gold); border-radius: 16px; box-shadow: var(--shadow); padding: 10px; margin-bottom: 22px; }
+      .park-map-art { background: var(--card); border: 2px solid var(--gold); border-radius: 0; box-shadow: var(--shadow); padding: 10px; margin-bottom: 22px; }
       .park-map-art svg { display: block; width: 100%; height: auto; }
       .map-hot { cursor: pointer; }
       .map-hot:hover { opacity: 0.86; }
@@ -914,7 +914,7 @@
       .lens-card .lens-ic { float: left; margin: 2px 12px 6px 0; width: 46px; height: 46px; }
       .lens-ic.sm { width: 22px; height: 22px; vertical-align: -6px; margin-right: 7px; }
       .lens-head .lh-name { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-      .lens-head .lens-ic { width: 46px; height: 46px; background: #fff; border-radius: 12px; padding: 5px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25); }
+      .lens-head .lens-ic { width: 46px; height: 46px; background: #fff; border-radius: 0; padding: 5px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25); }
       .type-lenses .tl-chip { display: inline-flex; align-items: center; gap: 8px; }
       .type-lenses .tl-chip .lens-ic { width: 24px; height: 24px; background: #fff; border-radius: 50%; padding: 2px; }
 
@@ -922,7 +922,7 @@
          エンタメ強化 ─ 遊び方3ステップ／サトルの吹き出し／体験予告／レア演出／コレクション
          ============================================================ */
       /* ---------- 遊び方は3つだけ ---------- */
-      .howto { border-radius: 16px; padding: 18px 20px 16px; margin-top: 22px; max-width: 860px; }
+      .howto { border-radius: 0; padding: 18px 20px 16px; margin-top: 22px; max-width: 860px; }
       .howto-title { font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 20px; margin: 0 0 12px; }
       .howto ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
       .howto li { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; line-height: 1.45; }
@@ -936,7 +936,7 @@
       /* ---------- サトルの吹き出し ---------- */
       .satoru-bubble { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 20px; }
       .satoru-bubble img { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--gold); flex: none; box-shadow: var(--shadow); }
-      .satoru-bubble .bubble { position: relative; flex: 1; background: var(--card); border: 1.5px solid var(--gold); border-radius: 14px; padding: 12px 16px; box-shadow: var(--shadow); }
+      .satoru-bubble .bubble { position: relative; flex: 1; background: var(--card); border: 1.5px solid var(--gold); border-radius: 0; padding: 12px 16px; box-shadow: var(--shadow); }
       .satoru-bubble .bubble::before { content: ""; position: absolute; left: -9px; top: 20px; width: 16px; height: 16px; background: var(--card); border-left: 1.5px solid var(--gold); border-bottom: 1.5px solid var(--gold); transform: rotate(45deg); }
       .satoru-bubble .bubble p { margin: 0; font-size: 14.5px; }
       .satoru-bubble .bubble .bubble-name { margin: 0 0 3px; font-size: 12.5px; font-weight: 900; letter-spacing: 0.08em; color: var(--pop-dark); }
@@ -944,10 +944,10 @@
       @media (max-width: 520px) { .satoru-bubble img { width: 46px; height: 46px; } }
 
       /* ---------- 体験予告 ---------- */
-      .attr-exp { background: var(--mid-bg); border-radius: 10px; padding: 10px 14px; font-weight: 700; font-size: 14.5px; margin: 0 0 10px; line-height: 1.55; }
-      .attr-exp span { display: inline-block; background: var(--gold); color: #14100a; font-size: 11.5px; font-weight: 900; border-radius: 4px; padding: 2px 9px; margin-right: 9px; vertical-align: 2px; letter-spacing: 0.06em; }
+      .attr-exp { background: var(--mid-bg); border-radius: 0; padding: 10px 14px; font-weight: 700; font-size: 14.5px; margin: 0 0 10px; line-height: 1.55; }
+      .attr-exp span { display: inline-block; background: var(--gold); color: #14100a; font-size: 11.5px; font-weight: 900; border-radius: 0; padding: 2px 9px; margin-right: 9px; vertical-align: 2px; letter-spacing: 0.06em; }
       .attr-jokes { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
-      .attr-jokes span { font-size: 12.5px; font-weight: 700; border: 1.5px dashed var(--line); border-radius: 999px; padding: 3px 12px; color: var(--ink-soft); }
+      .attr-jokes span { font-size: 12.5px; font-weight: 700; border: 1.5px dashed var(--line); border-radius: 0; padding: 3px 12px; color: var(--ink-soft); }
       .attr-joke-line { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
       .attr-head.thrill .attr-joke-line { color: #c9cede; }
       .attr-head.thrill .attr-exp { background: rgba(246, 173, 31, 0.16); color: #ffe1a8; }
@@ -959,10 +959,10 @@
       /* ---------- レアタイプ演出 ---------- */
       .type-card { position: relative; }
       .type-card.rare { border: 3px solid var(--gold); box-shadow: 0 0 0 4px rgba(246, 173, 31, 0.35), 0 24px 54px rgba(246, 173, 31, 0.35), var(--shadow); }
-      .rare-banner { background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark)); color: #14100a; font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 17px; letter-spacing: 0.12em; text-align: center; border-radius: 999px; padding: 8px 18px; margin: 0 auto 14px; max-width: 440px; animation: rarePulse 1.6s ease-in-out infinite; }
+      .rare-banner { background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark)); color: #14100a; font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 17px; letter-spacing: 0.12em; text-align: center; border-radius: 0; padding: 8px 18px; margin: 0 auto 14px; max-width: 440px; animation: rarePulse 1.6s ease-in-out infinite; }
       @keyframes rarePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
       .confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3; }
-      .confetti i { position: absolute; top: -18px; width: 9px; height: 14px; border-radius: 2px; opacity: 0.95; animation-name: confettiFall; animation-timing-function: linear; animation-fill-mode: forwards; }
+      .confetti i { position: absolute; top: -18px; width: 9px; height: 14px; border-radius: 0; opacity: 0.95; animation-name: confettiFall; animation-timing-function: linear; animation-fill-mode: forwards; }
       @keyframes confettiFall { to { transform: translateY(560px) rotate(560deg); opacity: 0.9; } }
       .type-card-foot { margin: 20px 0 0; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 12.5px; color: var(--ink-soft); letter-spacing: 0.06em; text-align: center; }
       @media (prefers-reduced-motion: reduce) {
@@ -971,12 +971,12 @@
       }
 
       /* ---------- コレクション ---------- */
-      .collection-card { background: var(--card); border: 2px solid var(--teal); border-radius: 16px; box-shadow: var(--shadow); padding: 22px 24px; margin-bottom: 26px; }
+      .collection-card { background: var(--card); border: 2px solid var(--teal); border-radius: 0; box-shadow: var(--shadow); padding: 22px 24px; margin-bottom: 26px; }
       .collection-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; justify-content: space-between; }
       .collection-head h3 { font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 21px; margin: 0; }
       .collection-progress { margin: 0; font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 17px; color: var(--pop-dark); }
-      .collection-bar { height: 14px; background: var(--card-2); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin: 14px 0 6px; }
-      .collection-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--teal), var(--gold)); border-radius: 999px; transition: width 0.6s ease; }
+      .collection-bar { height: 14px; background: var(--card-2); border: 1px solid var(--line); border-radius: 0; overflow: hidden; margin: 14px 0 6px; }
+      .collection-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--teal), var(--gold)); border-radius: 0; transition: width 0.6s ease; }
       .col-row { display: grid; grid-template-columns: 150px 1fr auto; gap: 12px; align-items: center; padding: 13px 0; border-bottom: 1px dashed var(--line); }
       .col-row:last-child { border-bottom: none; }
       .col-name { font-weight: 900; font-size: 15px; }
@@ -1074,13 +1074,13 @@
       .sec-head .no {
         display: inline-block; background: var(--navy); color: #fff;
         font-family: "Archivo", "Noto Sans JP", sans-serif; font-weight: 700;
-        letter-spacing: 0.18em; font-size: 11.5px; padding: 5px 15px; border-radius: 999px;
+        letter-spacing: 0.18em; font-size: 11.5px; padding: 5px 15px; border-radius: 0;
       }
       .sec-head h2 {
         font-family: "Noto Sans JP", sans-serif; font-weight: 900;
         font-size: clamp(26px, 4.4vw, 37px); letter-spacing: 0.01em; color: var(--navy); margin: 12px 0 8px;
       }
-      .rule { height: 5px; width: 76px; border-radius: 999px; background: linear-gradient(90deg, var(--navy), var(--blue), var(--rose)); margin-top: 14px; }
+      .rule { height: 5px; width: 76px; border-radius: 0; background: linear-gradient(90deg, var(--navy), var(--blue), var(--rose)); margin-top: 14px; }
       .panel > h3, .cta-panel h3, .satoru-body h3, .stamp-head h3, .collection-head h3 {
         font-family: "Noto Sans JP", sans-serif; font-weight: 900;
       }
@@ -1105,7 +1105,7 @@
       }
       .hero > *:not(.hero-poly) { position: relative; z-index: 1; }
       .hero-visual > svg {
-        border: 6px solid #fff; border-radius: 24px;
+        border: 6px solid #fff; border-radius: 0;
         box-shadow: 0 24px 48px rgba(28, 43, 74, 0.18);
         animation: heroBob 7s ease-in-out infinite alternate;
       }
@@ -1117,7 +1117,7 @@
       .hero-tag-en {
         display: inline-block; margin: 18px 0 0; background: var(--navy); color: #fff;
         font-family: "Archivo", sans-serif; font-weight: 700; font-size: 11.5px;
-        letter-spacing: 0.24em; padding: 5px 15px; border-radius: 999px;
+        letter-spacing: 0.24em; padding: 5px 15px; border-radius: 0;
       }
       .hero h1, .hero-caption h1 {
         font-family: "Noto Sans JP", sans-serif; font-weight: 900;
@@ -1141,7 +1141,7 @@
       }
       .hero .privacy-note, .hero-caption .privacy-note { color: var(--ink-soft); }
       .hero-satoru {
-        background: #fff; border: none; border-radius: 18px;
+        background: #fff; border: none; border-radius: 0;
         box-shadow: var(--shadow); max-width: 720px;
       }
       .hero-satoru img { border-color: var(--gold); }
@@ -1153,7 +1153,7 @@
       .hs-title { font-family: "Noto Sans JP", sans-serif; font-weight: 900; color: var(--navy); }
       .hs-title .hs-count { background: var(--navy); color: #fff; font-family: "Archivo", sans-serif; }
       .hs-lead { color: var(--ink-soft); }
-      .hs-card { border-radius: 18px; box-shadow: 0 12px 26px rgba(28, 43, 74, 0.14); }
+      .hs-card { border-radius: 0; box-shadow: 0 12px 26px rgba(28, 43, 74, 0.14); }
       .hs-card:hover { box-shadow: 0 18px 34px rgba(28, 43, 74, 0.18); }
       .hs-card:focus-visible { outline-color: var(--blue); }
       .hs-name { font-family: "Noto Sans JP", sans-serif; font-weight: 900; }
@@ -1161,7 +1161,7 @@
 
       /* ---------- ボタン：ピル型・濃紺→青グラデ＋右端の白丸矢印 ---------- */
       .btn {
-        border-radius: 999px; font-family: "Noto Sans JP", sans-serif; font-weight: 700;
+        border-radius: 0; font-family: "Noto Sans JP", sans-serif; font-weight: 700;
         transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
       }
       .btn-gold, .btn-navy {
@@ -1186,7 +1186,7 @@
       }
       .btn-ghost { background: #fff; border: 1.5px solid rgba(28, 43, 74, 0.28); color: var(--navy); }
       .btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
-      .btn-big { border-radius: 999px; }
+      .btn-big { border-radius: 0; }
 
       /* ---------- セクション背景：淡グラデーションが移ろう ---------- */
       section { padding: 64px 0 54px; }
@@ -1205,36 +1205,36 @@
 
       /* ---------- カード：白・境界線なし・柔らかい影 ---------- */
       .step, .lineup-card, .panel, .score-card, .axes-card, .column-card,
-      .guide-strip, .disclaimer { border: none; border-radius: 20px; box-shadow: var(--shadow); }
+      .guide-strip, .disclaimer { border: none; border-radius: 0; box-shadow: var(--shadow); }
       .step { border-top: 6px solid var(--blue); }
       .steps .step:nth-child(2) { border-top-color: var(--rose); }
       .steps .step:nth-child(3) { border-top-color: var(--tc-rebuild); }
       .lineup-card { border-top: 6px solid var(--gold); }
-      .attr-card { border: none; border-top: 6px solid var(--ink-soft); border-radius: 20px; }
-      .attr-head { border: none; border-radius: 20px; box-shadow: var(--shadow); }
-      .stamp-card { border: none; border-radius: 20px; }
-      .collection-card { border: none; border-radius: 20px; }
-      .park-map-art { background: #fff; border: 6px solid #fff; border-radius: 20px; box-shadow: var(--shadow); }
-      .bubble { border: none; border-radius: 18px; }
-      .privacy-box { border: none; border-radius: 16px; background: #fff; box-shadow: var(--shadow); }
-      .sim { border: none; border-radius: 16px; }
-      .action-card { border: none; border-radius: 20px; box-shadow: var(--shadow); }
-      .lens-card { border: none; border-radius: 16px; }
-      .satoru-card { border: none; border-radius: 20px; }
-      .type-card { border-radius: 22px; }
-      .howto { background: #fff; border-radius: 20px; box-shadow: var(--shadow); }
+      .attr-card { border: none; border-top: 6px solid var(--ink-soft); border-radius: 0; }
+      .attr-head { border: none; border-radius: 0; box-shadow: var(--shadow); }
+      .stamp-card { border: none; border-radius: 0; }
+      .collection-card { border: none; border-radius: 0; }
+      .park-map-art { background: #fff; border: 6px solid #fff; border-radius: 0; box-shadow: var(--shadow); }
+      .bubble { border: none; border-radius: 0; }
+      .privacy-box { border: none; border-radius: 0; background: #fff; box-shadow: var(--shadow); }
+      .sim { border: none; border-radius: 0; }
+      .action-card { border: none; border-radius: 0; box-shadow: var(--shadow); }
+      .lens-card { border: none; border-radius: 0; }
+      .satoru-card { border: none; border-radius: 0; }
+      .type-card { border-radius: 0; }
+      .howto { background: #fff; border-radius: 0; box-shadow: var(--shadow); }
       .park-head {
         background: linear-gradient(120deg, #16294d 0%, var(--blue) 110%);
-        border-bottom: none; border-radius: 20px;
+        border-bottom: none; border-radius: 0;
       }
-      .cta-panel { border-radius: 22px; border-bottom: none; background: linear-gradient(140deg, #1d3560 0%, var(--navy-deep) 80%); }
-      .verdict-band { border-radius: 20px; border-left: 6px solid var(--gold); background: linear-gradient(140deg, #1d3560, var(--navy-deep)); }
-      .lens-head { border-radius: 16px; background: linear-gradient(120deg, #1d3560, var(--navy-panel)); }
+      .cta-panel { border-radius: 0; border-bottom: none; background: linear-gradient(140deg, #1d3560 0%, var(--navy-deep) 80%); }
+      .verdict-band { border-radius: 0; border-left: 6px solid var(--gold); background: linear-gradient(140deg, #1d3560, var(--navy-deep)); }
+      .lens-head { border-radius: 0; background: linear-gradient(120deg, #1d3560, var(--navy-panel)); }
       footer { background: var(--navy-deep); }
       footer .series { border-top-color: rgba(255, 201, 77, 0.35); }
 
       /* ---------- フォーム ---------- */
-      .field input, .field select { border-radius: 12px; border: 1.5px solid var(--line); background: #fff; }
+      .field input, .field select { border-radius: 0; border: 1.5px solid var(--line); background: #fff; }
       .field input:focus, .field select:focus {
         outline: none; border-color: var(--blue);
         box-shadow: 0 0 0 4px rgba(36, 113, 163, 0.16);
@@ -1247,7 +1247,7 @@
       /* ---------- 8タイプ：タイプカラー＋横スクロール・ストリップ ---------- */
       .type-mini {
         --tc: #999; border: none; border-top: 7px solid var(--tc);
-        border-radius: 18px; box-shadow: var(--shadow); background: #fff;
+        border-radius: 0; box-shadow: var(--shadow); background: #fff;
       }
       .type-mini .tm-name { font-family: "Noto Sans JP", sans-serif; font-weight: 900; }
       .type-mini .tm-catch { color: var(--tc); }
@@ -1268,15 +1268,15 @@
       .types-grid.dragging { cursor: grabbing; scroll-snap-type: none; }
       .types-grid .type-mini { flex: 0 0 238px; scroll-snap-align: start; }
       .types-grid::-webkit-scrollbar { height: 8px; }
-      .types-grid::-webkit-scrollbar-thumb { background: rgba(28, 43, 74, 0.30); border-radius: 999px; }
-      .types-grid::-webkit-scrollbar-track { background: rgba(28, 43, 74, 0.07); border-radius: 999px; }
+      .types-grid::-webkit-scrollbar-thumb { background: rgba(28, 43, 74, 0.30); border-radius: 0; }
+      .types-grid::-webkit-scrollbar-track { background: rgba(28, 43, 74, 0.07); border-radius: 0; }
 
       /* ---------- フローティングCTA（右下） ---------- */
       .float-cta {
         position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 60;
         display: inline-flex; align-items: center; gap: 9px; text-decoration: none;
         background: linear-gradient(90deg, #16294d 0%, var(--blue) 100%); color: #fff;
-        font-weight: 900; font-size: 15.5px; padding: 13px 14px 13px 22px; border-radius: 999px;
+        font-weight: 900; font-size: 15.5px; padding: 13px 14px 13px 22px; border-radius: 0;
         box-shadow: 0 14px 32px rgba(22, 41, 77, 0.38);
         transition: transform 0.15s ease, box-shadow 0.15s ease;
       }
@@ -1305,7 +1305,7 @@
         .hero-caption h1 { font-size: clamp(29px, 8.6vw, 37px); line-height: 1.32; text-shadow: none; margin: 10px 0 6px; }
         .hero-caption .sub { font-size: 15px; text-shadow: none; }
         .hero-caption .btn-big { font-size: 16px; min-height: 54px; }
-        .hero-visual > svg { height: auto; border-width: 4px; border-radius: 18px; }
+        .hero-visual > svg { height: auto; border-width: 4px; border-radius: 0; }
         .types-grid .type-mini { flex-basis: 208px; }
         .float-cta { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); font-size: 14px; padding: 11px 12px 11px 18px; }
         section { padding: 48px 0 40px; }
@@ -1361,13 +1361,13 @@
       @media (max-width: 860px) { .types-grid { grid-template-columns: repeat(2, 1fr); } }
 
       /* 簡易チェック（クイック入口） */
-      .quick-card { background: #fff; border-radius: 20px; box-shadow: var(--shadow); padding: 24px; margin-bottom: 22px; }
+      .quick-card { background: #fff; border-radius: 0; box-shadow: var(--shadow); padding: 24px; margin-bottom: 22px; }
       .quick-title { font-weight: 900; font-size: 20px; color: var(--navy); margin: 0 0 8px; }
       .quick-lead { color: var(--ink-soft); margin: 0 0 16px; font-size: 14.5px; }
       .quick-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin-bottom: 18px; }
       @media (max-width: 640px) { .quick-fields { grid-template-columns: 1fr; } }
       .quick-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-      .quick-result { margin-top: 18px; background: var(--card-2); border-radius: 14px; padding: 16px 18px; }
+      .quick-result { margin-top: 18px; background: var(--card-2); border-radius: 0; padding: 16px 18px; }
       .quick-big { font-weight: 900; font-size: 19px; color: var(--navy); margin: 0 0 6px; }
       .quick-note { font-size: 13.5px; color: var(--ink-soft); margin: 6px 0 0; }
       .quick-warn { color: var(--bad); font-weight: 700; margin: 0; }
@@ -1379,14 +1379,14 @@
       .open-detail-row .fs-note { margin-top: 10px; }
 
       /* 結果ブリーフ：個人化の一行・A/B/C判定・収益構造の先出し・プロフィール */
-      .brief-card { background: #fff; border-radius: 20px; box-shadow: var(--shadow); padding: 24px; margin-bottom: 22px; }
+      .brief-card { background: #fff; border-radius: 0; box-shadow: var(--shadow); padding: 24px; margin-bottom: 22px; }
       .brief-line { font-weight: 900; font-size: clamp(17px, 2.6vw, 20px); color: var(--navy); margin: 0 0 16px; line-height: 1.6; }
-      .abc-box { border-radius: 14px; padding: 16px 18px; margin-bottom: 16px; background: var(--card-2); }
+      .abc-box { border-radius: 0; padding: 16px 18px; margin-bottom: 16px; background: var(--card-2); }
       .abc-box.abc-a { background: var(--good-bg); }
       .abc-box.abc-b { background: var(--mid-bg); }
       .abc-box.abc-c { background: var(--bad-bg); }
       .abc-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
-      .abc-badge { font-family: "Archivo", sans-serif; font-weight: 900; font-size: 13px; letter-spacing: 0.08em; background: var(--navy); color: #fff; border-radius: 999px; padding: 4px 14px; }
+      .abc-badge { font-family: "Archivo", sans-serif; font-weight: 900; font-size: 13px; letter-spacing: 0.08em; background: var(--navy); color: #fff; border-radius: 0; padding: 4px 14px; }
       .abc-box.abc-a .abc-badge { background: var(--good); }
       .abc-box.abc-b .abc-badge { background: var(--gold-dark); }
       .abc-box.abc-c .abc-badge { background: var(--bad); }
@@ -1396,9 +1396,9 @@
       .brief-disclosure { font-size: 13.5px; color: var(--ink-soft); margin: 0 0 10px; }
       .brief-nopressure { font-weight: 700; color: var(--navy); margin: 0 0 10px; }
       .brief-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-      .profile-card { display: flex; gap: 18px; background: #fff; border-radius: 20px; box-shadow: var(--shadow); padding: 22px; margin-top: 22px; }
+      .profile-card { display: flex; gap: 18px; background: #fff; border-radius: 0; box-shadow: var(--shadow); padding: 22px; margin-top: 22px; }
       .brief-card .profile-card { box-shadow: none; border: 1px solid var(--line); margin-top: 20px; }
-      .profile-photo { width: 108px; height: 162px; object-fit: cover; border-radius: 12px; flex: none; }
+      .profile-photo { width: 108px; height: 162px; object-fit: cover; border-radius: 0; flex: none; }
       .profile-role { font-size: 12.5px; font-weight: 700; color: var(--blue); margin: 0 0 2px; letter-spacing: 0.04em; }
       .profile-name { font-weight: 900; font-size: 20px; color: var(--navy); margin: 0 0 8px; }
       .profile-facts { margin: 0 0 8px; padding-left: 1.2em; font-size: 14px; }
@@ -1487,7 +1487,7 @@
       .type-mini .tm-catch { margin: 0 16px; }
 
       /* セクション間の写真バンド */
-      .photo-band { margin: 0 0 26px; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+      .photo-band { margin: 0 0 26px; border-radius: 0; overflow: hidden; box-shadow: var(--shadow); }
       .photo-band img { width: 100%; height: 250px; object-fit: cover; display: block; }
 
       @media (max-width: 640px) {
@@ -1501,7 +1501,7 @@
         .tm-photo { height: 72px; }
         .photo-band img { height: 150px; }
         /* フローティングCTA：右下ピルをやめ画面下の固定バーにし、本文末尾に余白を確保して被りを解消 */
-        .float-cta { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); justify-content: center; border-radius: 16px; padding: 13px 16px; font-size: 15px; }
+        .float-cta { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); justify-content: center; border-radius: 0; padding: 13px 16px; font-size: 15px; }
         body { padding-bottom: 84px; }
       }
 </style>
