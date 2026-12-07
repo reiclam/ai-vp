@@ -26,6 +26,7 @@
 - トップ（診断フォーム）：https://ai-vp.com/
 - 計算根拠（すべての算式・前提・限界）：https://ai-vp.com/basis/
 - 編集憲章・顧問サービス（約束、料金、やらないこと）：https://ai-vp.com/charter/
+- 更新記録（仮説・やったこと・結果。外れも全件公開）：https://ai-vp.com/updates/
 - 勝ち目診断（事業アイデアの勝ち目を3者のAIと藤井が判定）：https://ai-vp.com/kachime/
 
 ## 社長の疑問に答えるページ（Q&A、全48問。一覧：https://ai-vp.com/qa/）

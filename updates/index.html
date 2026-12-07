@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>更新記録 ─ 仮説・やったこと・結果（外れも全件）｜AI副社長パーク</title>
+<meta name="description" content="AI副社長パークが何を考え、何を変え、どうなったか。外れた仮説・未実施・失敗も隠さず、回転ごとに「仮説→やったこと→結果」で全件公開します。" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KF66MK5DKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KF66MK5DKL');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://ai-vp.com/updates/#webpage",
+      "url": "https://ai-vp.com/updates/",
+      "name": "更新記録 ─ 仮説・やったこと・結果（外れも全件）｜AI副社長パーク",
+      "description": "AI副社長パークの改善を、回転ごとに仮説・やったこと・結果で全件公開する記録。",
+      "inLanguage": "ja",
+      "dateModified": "2026-12-07"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "AI副社長パーク", "item": "https://ai-vp.com/"},
+        {"@type": "ListItem", "position": 2, "name": "更新記録", "item": "https://ai-vp.com/updates/"}
+      ]
+    }
+  ]
+}
+</script>
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AI副社長パーク" />
+<meta property="og:title" content="更新記録 ─ 仮説・やったこと・結果（外れも全件）｜AI副社長パーク" />
+<meta property="og:description" content="何を考え、何を変え、どうなったか。外れた仮説・未実施・失敗も隠さず、全件公開します。" />
+<meta property="og:url" content="https://ai-vp.com/updates/" />
+<meta property="og:image" content="https://ai-vp.com/assets/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="更新記録 ─ 仮説・やったこと・結果（外れも全件）｜AI副社長パーク" />
+<meta name="twitter:description" content="何を考え、何を変え、どうなったか。外れた仮説・未実施・失敗も隠さず、全件公開します。" />
+<meta name="twitter:image" content="https://ai-vp.com/assets/og-image.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink:#1f2330; --soft:#5a6070; --line:#e3e0d5; --gold:#b8862b; --paper:#faf8f2; }
+  * { box-sizing:border-box; border-radius:0; }
+  body { margin:0; font-family:"Noto Sans JP",sans-serif; color:var(--ink); background:#fff; line-height:1.8; }
+  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+  header.top { border-bottom:1px solid var(--line); }
+  header.top .wrap { display:flex; justify-content:space-between; align-items:center; padding-top:14px; padding-bottom:14px; }
+  .name { font-weight:900; letter-spacing:.04em; }
+  .back { color:var(--ink); text-decoration:none; font-weight:700; font-size:13px; border:1.5px solid var(--ink); padding:7px 14px; }
+  .hero { padding:56px 0 30px; }
+  .hero .tag { font-weight:900; font-size:12px; letter-spacing:.14em; color:var(--gold); }
+  .hero h1 { font-size:clamp(28px,6vw,44px); font-weight:900; line-height:1.3; margin:12px 0 14px; letter-spacing:-.01em; }
+  .hero p { margin:0; color:var(--soft); }
+  .tally { display:flex; flex-wrap:wrap; gap:0; border:1px solid var(--line); margin:26px 0 8px; }
+  .tally div { flex:1 1 140px; padding:14px 16px; border-right:1px solid var(--line); }
+  .tally div:last-child { border-right:0; }
+  .tally b { display:block; font-size:26px; font-weight:900; }
+  .tally span { font-size:12.5px; color:var(--soft); }
+  .rot { border-top:1px solid var(--line); padding:30px 0; }
+  .rot .meta { font-size:12.5px; color:var(--soft); font-weight:700; letter-spacing:.06em; }
+  .rot h2 { font-size:21px; font-weight:900; margin:4px 0 14px; line-height:1.45; }
+  .row { display:grid; grid-template-columns:96px 1fr; gap:6px 16px; margin:0 0 10px; font-size:15px; }
+  .row dt { font-weight:900; color:var(--gold); font-size:13px; padding-top:2px; }
+  .row dd { margin:0; }
+  .badge { display:inline-block; font-size:12px; font-weight:900; padding:2px 10px; border:1.5px solid var(--ink); margin-right:6px; }
+  .badge.miss { border-color:#a33; color:#a33; }
+  .badge.wait { border-color:var(--gold); color:var(--gold); }
+  .note { font-size:13px; color:var(--soft); }
+  .cta { background:var(--paper); border:1px solid var(--line); padding:26px; margin:20px 0 34px; text-align:center; }
+  .btn { display:inline-block; background:var(--gold); color:#fff; font-weight:900; text-decoration:none; padding:12px 24px; margin:4px; }
+  footer { background:#141a2e; color:#aab4cc; font-size:13px; padding:28px 0 36px; }
+  footer a { color:#e6c06a; }
+  footer p { margin:4px 0; }
+  @media (max-width:640px){ .row { grid-template-columns:1fr; } .tally div { border-right:0; border-bottom:1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="name">AI副社長パーク</div>
+  <a class="back" href="../">← パークトップへ</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="tag">UPDATES ─ 更新記録</span>
+  <h1>当たった改善も、外れた仮説も、全部ここに。</h1>
+  <p>「こうすれば見つけてもらえるはず」と考えて変え、結果がどうだったか。回転ごとに、仮説・やったこと・結果の順で書いています。最終更新：2026年12月7日。</p>
+  <div class="tally">
+    <div><b>5</b><span>記録した回転（R1〜R5）</span></div>
+    <div><b>0</b><span>「成果が出た」と確認できた回転</span></div>
+    <div><b>4</b><span>外れた・誤りだった・未達の記録</span></div>
+    <div><b>5</b><span>結果待ち（期限つき）</span></div>
+  </div>
+  <p class="note">数字は、このページの記録を数えたものです。AIの回答に出た数・訪問数などの成果は、各回転の中に書いています。</p>
+</div></div>
+
+<main><div class="wrap">
+
+<section class="rot">
+  <div class="meta">回転R5 ／ 2026年12月7日</div>
+  <h2>このページ（更新記録）を作った</h2>
+  <dl>
+  <div class="row"><dt>仮説</dt><dd>改善の中身と外れた結果まで見せれば、「本当に数字で動くサイトか」を社長が確かめやすくなり、信頼の土台になる。</dd></div>
+  <div class="row"><dt>やったこと</dt><dd>これまでの回転記録から、公開してよい範囲（何を考え、何を変え、どうなったか）だけを抜き出して、このページにまとめた。内部の作業メモはそのままは載せていません。今後は回転のたびに、このページの更新までを仕事に含めます。</dd></div>
+  <div class="row"><dt>結果</dt><dd><span class="badge wait">結果待ち</span>公開直後のため未確認。このページが読まれたか・相談につながったかは、訪問数の記録がたまる2週間後（12月21日）に見ます。</dd></div>
+  </dl>
+</section>
+
+<section class="rot">
+  <div class="meta">回転R4 ／ 2026年12月7日</div>
+  <h2>出典の追記が、AIの回答に効くかを見る</h2>
+  <dl>
+  <div class="row"><dt>仮説</dt><dd>「会社はいくらで売れるか」の問いでは、公的機関の資料が選ばれていた。当サイトの試算ページに「独自の目安であること」と公的資料への参照を明記すれば、根拠が伝わりやすくなる。</dd></div>
+  <div class="row"><dt>やったこと</dt><dd>/qa/company-value/ に「出典と位置づけ（確認日つき）」を追記。ただし、公的資料の本文は閲覧できなかったため、<strong>読めていない内容は事実として書かず</strong>、参照先と「独自の目安」の明示だけにとどめた。</dd></div>
+  <div class="row"><dt>結果</dt><dd><span class="badge wait">結果待ち</span>効果は12月21日の観測で確認します。なお、この回転で「質問ページの枠・カードに角の丸い部分が残っていて、サイトの採用デザイン基準（直角）と合っていない」ことが見つかり、直す対象になりました（次の回転で直します）。</dd></div>
+  </dl>
+</section>
+
+<section class="rot">
+  <div class="meta">回転R2・R3 ／ 2026年12月7日</div>
+  <h2>調べるだけの回転が2回続いた</h2>
+  <dl>
+  <div class="row"><dt>仮説</dt><dd>質問ページ50問のうち、抜けているものがあるはずだ。</dd></div>
+  <div class="row"><dt>やったこと</dt><dd>回転R2でマップと実在ページを突き合わせ「未対応が4問ほどある」と推定。回転R3でそれを確かめ直した。</dd></div>
+  <div class="row"><dt>結果</dt><dd><span class="badge miss">仮説は誤り</span>未対応のものは<strong>0問</strong>だった。マップの記録を先に読めば分かることを、本文から推定して数えていた。2回続けて「調査だけで公開した変更がない」状態になったため、次の回転は調査から入らず実装から入る、と工程を改めた。</dd></div>
+  </dl>
+</section>
+
+<section class="rot">
+  <div class="meta">回転R1 ／ 2026年12月7日</div>
+  <h2>質問ページへの入口を作る</h2>
+  <dl>
+  <div class="row"><dt>仮説</dt><dd>質問ページ約50本を作ったのに検索にもAIにも見つかっていない原因は、入口にある。トップページから質問ページへのリンクが0本で、AI向けの案内ファイルも古い住所を「公式」と案内していた。</dd></div>
+  <div class="row"><dt>やったこと</dt><dd>/qa/ に質問の一覧ページを新設（場面別）。トップページに「診断の前に、疑問から探す」の入口を追加。AI向けの案内ファイルを現在の住所に直し、全ページを掲載。</dd></div>
+  <div class="row"><dt>結果</dt><dd><span class="badge wait">結果待ち</span>入口の改善は本番で確認済み。成果の目標：12月21日までに、リンクつきで引用される回答が12問中1件以上、検索経由の訪問が1件以上。届かなければ「未達」として記録し、第三者からの言及と質問ページ自体の見直しへ進みます。</dd></div>
+  </dl>
+</section>
+
+<section class="rot">
+  <div class="meta">2026年12月7日</div>
+  <h2>検索エンジンへの登録</h2>
+  <dl>
+  <div class="row"><dt>仮説</dt><dd>検索結果に0件なのは、サイトの欠陥ではなく「まだ知られていない」から。</dd></div>
+  <div class="row"><dt>やったこと</dt><dd>Googleと Bing の管理ツールに登録し、サイトの地図（72ページ分）を送信。クローラー向けの案内ファイルも公開した。</dd></div>
+  <div class="row"><dt>結果</dt><dd><span class="badge wait">結果待ち</span>送信は成功。実際に登録されたページ数は、12月21日に確認します（現時点は未確認）。</dd></div>
+  </dl>
+</section>
+
+<section class="rot">
+  <div class="meta">2026年12月7日 ／ AIの回答の定点観測</div>
+  <h2>対話AIは、このサイトを見つけてくれるか</h2>
+  <dl>
+  <div class="row"><dt>仮説</dt><dd>質問ページと構造化データを公開し、サイトの住所を移したあとなら、AIの回答に出る機会が増える。</dd></div>
+  <div class="row"><dt>やったこと</dt><dd>同じ6問を、2つの対話AIに、質問ごとに新しい会話で聞いた（11月28日、12月4日、12月7日）。</dd></div>
+  <div class="row"><dt>結果</dt><dd><span class="badge miss">外れ</span>出現は12問中2件→3件→3件。しかも出た回答は、利用者の記憶を参照したもので、サイトを自力で発見した例は<strong>0件</strong>。お金に直結する4問（会社の値段・無料の計算サイト・資金が尽きるまで・銀行が見る点）では、どちらにも出ていない。リンクつきの引用は12問中0件。ページを増やすだけでは見つけてもらえない、が分かった事実です。</dd></div>
+  </dl>
+</section>
+
+<section class="rot">
+  <div class="meta">2026年11月28日〜12月7日 ／ 質問ページの増産</div>
+  <h2>社長の疑問に答えるページを、71ページまで増やした</h2>
+  <dl>
+  <div class="row"><dt>仮説</dt><dd>社長が実際に持つ疑問（雇うといくらかかるか、後継ぎがいない場合など）に、固有の数字と算式つきで答えるページを増やせば、検索とAIで見つけてもらえる。</dd></div>
+  <div class="row"><dt>やったこと</dt><dd>経営タイプ8・業種6・質問形48・視座2などを公開（合計72ページ）。各ページに計算例・出典・「推定／参考値」の区別・構造化データを付け、算式は計算根拠ページに先に追記してからページ化した。</dd></div>
+  <div class="row"><dt>結果</dt><dd><span class="badge miss">見つけてもらえる成果は未確認</span>制作は進んだが、上の定点観測のとおり、AIからの発見は0件。ページ数は成果として数えません。</dd></div>
+  </dl>
+</section>
+
+<section class="rot">
+  <div class="meta">2026年11月28日 ／ 見た目と個人情報</div>
+  <h2>デザイン刷新と「個人情報一切不要」</h2>
+  <dl>
+  <div class="row"><dt>仮説</dt><dd>写真を主役にし、会社名・氏名・メールの入力欄をなくせば、初めて来た社長が安心して使い始められる。</dd></div>
+  <div class="row"><dt>やったこと</dt><dd>3回のブラッシュアップで、外部の採点（100点満点）が48点→76点に上がった。会社名の入力欄を撤去し、「個人情報一切不要」を看板にした。人物写真は日本人の10代・20代に限る基準で入れ替え。</dd></div>
+  <div class="row"><dt>結果</dt><dd><span class="badge wait">採点は上昇／利用者の反応は未確認</span>採点は対話AIによるもの（作った側の自己評価ではない）。実際の利用者の反応は計測できていない（診断の完了イベントが0件）。</dd></div>
+  </dl>
+</section>
+
+<section class="rot">
+  <div class="meta">2026年12月7日 ／ 計測</div>
+  <h2>何がどこまで測れているか（現時点の事実）</h2>
+  <dl>
+  <div class="row"><dt>仮説</dt><dd>成果を測れなければ、改善が効いたか分からない。</dd></div>
+  <div class="row"><dt>やったこと</dt><dd>アクセス解析を読み出して基準値を取った。11月以降の訪問は<strong>26セッション</strong>（12月4日から。それ以前は記録なし）。検索経由は0。診断の完了数・相談予約は、イベント自体が0件で、「0件」ではなく「測れていない」と扱っている。</dd></div>
+  <div class="row"><dt>結果</dt><dd><span class="badge miss">未達</span>「役に立った」を利用者が確認する仕組みもまだ無く、助けた人数は代理指標しか無い。質問ページ48本には利用完了の計測も入っていない。次の回転で追加します。</dd></div>
+  </dl>
+</section>
+
+<section class="rot">
+  <div class="meta">まだやっていないこと（隠さず書きます）</div>
+  <h2>未実施・保留</h2>
+  <ul>
+    <li>質問ページ・トップの角の丸い部分を、採用デザイン基準（直角）に合わせる。</li>
+    <li>質問ページへの「判断の役に立ちましたか」ボタンの追加（計測の定義を決めてから）。</li>
+    <li>アクセス解析での自分のテストの除外（未設定のため、訪問数は実際より多い可能性があります）。</li>
+    <li>登録済みページ数の確認、AIの回答の再観測（12月21日）。</li>
+  </ul>
+</section>
+
+<div class="cta">
+  <p><strong>記録を読んだうえで、診断へどうぞ。</strong></p>
+  <p class="note">会社名も、名前も、メールアドレスも要りません。数字はブラウザの中だけで処理します。</p>
+  <a class="btn" href="../#form-sec">無料で診断してみる</a>
+  <a class="btn" href="../charter/" style="background:#fff;color:#1f2330;border:1.5px solid #1f2330">編集憲章を読む</a>
+</div>
+
+</div></main>
+
+<footer><div class="wrap">
+  <p><strong style="color:#fff">AI副社長パーク ─ 経営タイプ診断</strong></p>
+  <p>運営：レイクラム合同会社（経営顧問サービス）／ お問い合わせ：info@reiclam.com</p>
+  <p><a href="../qa/">社長の疑問48問</a> ／ <a href="../basis/">計算根拠</a> ／ <a href="../charter/">編集憲章・顧問サービス</a> ／ <a href="../updates/">更新記録</a></p>
+</div></footer>
+</body>
+</html>
