@@ -3,7 +3,6 @@
 > 決算書の数字を入力すると、8つの経営タイプ診断・会社の値段（企業価値の目安）・倒産耐久テストが無料で分かる、社長のための診断サイトです。運営はレイクラム合同会社（経営顧問サービス）。看板の言葉は「社長、その判断に、もう一人の副社長を。」です。
 
 正規URL：https://ai-vp.com/
-現在の公開URL：https://reiclam.github.io/ai-vp/
 
 ## このサイトでできること
 
@@ -29,13 +28,71 @@
 - 編集憲章・顧問サービス（約束、料金、やらないこと）：https://ai-vp.com/charter/
 - 勝ち目診断（事業アイデアの勝ち目を3者のAIと藤井が判定）：https://ai-vp.com/kachime/
 
-## 社長の疑問に答えるページ（Q&A）
+## 社長の疑問に答えるページ（Q&A、全48問。一覧：https://ai-vp.com/qa/）
 
-- うちの会社はいくらで売れる？ 会社の値段の計算方法：https://ai-vp.com/qa/company-value/
-- 売上が30%減ったら何ヶ月持つ？ 倒産耐久の計算方法：https://ai-vp.com/qa/how-long-survive/
-- 銀行は決算書のどこを見る？ 自己資本比率の目安：https://ai-vp.com/qa/bank-view/
-- 企業価値を無料で計算する方法：https://ai-vp.com/qa/free-valuation/
-- 経営タイプ診断とは？ 8つの経営タイプ：https://ai-vp.com/qa/keiei-type/
+### 会社はいくらで売れる？（会社の値段）
+- うちの会社は、いくらで売れる？：https://ai-vp.com/qa/company-value/
+- 企業価値を、無料で計算する方法は？：https://ai-vp.com/qa/free-valuation/
+- 「年買法」って何？ 何年分で計算するの？：https://ai-vp.com/qa/nenbai-method/
+- 赤字の会社でも、値段はつく？：https://ai-vp.com/qa/red-company-value/
+- 借金が多いと、会社の値段はどうなる？：https://ai-vp.com/qa/debt-and-value/
+- 会社の値段を上げるには、何をすればいい？：https://ai-vp.com/qa/value-up/
+- 会社を売る前に、まず何を準備すればいい？：https://ai-vp.com/qa/sell-preparation/
+
+### お金は何ヶ月持つ？（資金繰り・倒産耐久）
+- 売上が30%減ったら、何ヶ月持つ？：https://ai-vp.com/qa/how-long-survive/
+- 倒産耐久テストって何？ 何が分かるの？：https://ai-vp.com/qa/durability-test/
+- 現預金は、月商の何ヶ月分あれば安心？：https://ai-vp.com/qa/cash-months/
+- 流動資産と現預金、何が違うの？：https://ai-vp.com/qa/cash-vs-current-assets/
+- 黒字なのにお金がないのは、なぜ？：https://ai-vp.com/qa/black-ink-no-cash/
+- 資金繰りが厳しいとき、まず何から手を付ける？：https://ai-vp.com/qa/cashflow-first-steps/
+- 在庫を減らすと、現金はいくら増える？：https://ai-vp.com/qa/inventory-cash/
+- 赤字でも、借りられる？：https://ai-vp.com/qa/borrow-when-red/
+- 債務償還年数って何？ 何年以内ならいいの？：https://ai-vp.com/qa/debt-repayment-years/
+
+### 銀行は何を見る？（銀行の見方）
+- 銀行は決算書のどこを見る？：https://ai-vp.com/qa/bank-view/
+- 銀行に「格付け」を上げてもらうには、何をすればいい？：https://ai-vp.com/qa/bank-rating-up/
+- 流動比率は、何%あれば安全？：https://ai-vp.com/qa/current-ratio/
+- 借入依存度が高いと、何が問題なの？：https://ai-vp.com/qa/high-debt-dependence/
+
+### 人を雇う・給料を上げる前に（人件費・採用）
+- 社員1人を雇うには、いくら売上が必要？：https://ai-vp.com/qa/hire-one-person/
+- 社員を1人雇うと、給料以外にいくらかかる？：https://ai-vp.com/qa/hire-total-cost/
+- 人件費率は売上の何%が適正？：https://ai-vp.com/qa/labor-share/
+- 賞与を出すと会社の数字はどう変わる？：https://ai-vp.com/qa/bonus-impact/
+- パートから正社員にするとコストはいくら増える？：https://ai-vp.com/qa/part-to-fulltime-cost/
+- 人手不足と人件費高騰、どっちを先に解くべき？：https://ai-vp.com/qa/labor-shortage-vs-cost/
+
+### 値上げ・値引き・利益率（価格・利益）
+- 営業利益率は何%あれば、いい会社と言える？：https://ai-vp.com/qa/operating-margin-benchmark/
+- 粗利率と営業利益率、何が違うの？：https://ai-vp.com/qa/gross-vs-operating-margin/
+- 値上げすると、利益はいくら増える？：https://ai-vp.com/qa/price-increase/
+- 売上を増やすのと、利益率を上げるの、どっちが効く？：https://ai-vp.com/qa/sales-vs-margin/
+- 値引き販売は本当に損なの？ 数字で知りたい：https://ai-vp.com/qa/discount-loss/
+
+### 役員報酬・税金・退職金
+- 自分の役員報酬はいくらが適正？：https://ai-vp.com/qa/executive-pay/
+- 役員報酬を上げると会社の利益と税金はどうなる？：https://ai-vp.com/qa/executive-pay-up-impact/
+- 決算前に設備投資すると税金は下がる？：https://ai-vp.com/qa/capex-tax/
+- 法人税を払うくらいなら経費で使う方が得？：https://ai-vp.com/qa/tax-vs-spending/
+- 退職金の準備は会社の数字にどう出る？：https://ai-vp.com/qa/retirement-fund/
+
+### 継ぐ・売る・畳む（事業承継・M&A）
+- 後継ぎがいない会社はどうなる？ 選択肢を知りたい：https://ai-vp.com/qa/no-successor-options/
+- M&Aの仲介手数料はいくらかかる？：https://ai-vp.com/qa/ma-advisory-fee/
+- 親族に継がせると会社の値段は関係ある？：https://ai-vp.com/qa/family-succession-value/
+- 会社を畳む（廃業）場合と売る場合、どっちが手元に残る？：https://ai-vp.com/qa/close-vs-sell/
+- 事業承継で税金はどうなる？ 優遇制度はある？：https://ai-vp.com/qa/succession-tax/
+- 経営顧問は、月いくら？何をしてくれる？：https://ai-vp.com/qa/advisor-fee/
+
+### 自分の会社はどんなタイプ？（経営タイプ・同業比較）
+- 経営タイプ診断とは？：https://ai-vp.com/qa/keiei-type/
+- 「無借金の要塞王」ってどんな会社？ 判定条件は？：https://ai-vp.com/qa/fortress-conditions/
+- 自分の会社は、同業の中でどのくらいの位置？：https://ai-vp.com/qa/peer-position/
+- 経営タイプが「再建の志士」だったら、まず何をする？：https://ai-vp.com/qa/rebuild-first-move/
+- 上場企業と、自分の会社の数字を比べられる？：https://ai-vp.com/qa/listed-benchmark/
+- AIに決算書の数字を入れても大丈夫？：https://ai-vp.com/qa/ai-input-safety/
 
 ## 経営タイプの深掘りページ
 
@@ -43,6 +100,24 @@
 - 回転の魔術師：https://ai-vp.com/types/rotation/
 - 高収益の求道者：https://ai-vp.com/types/seeker/
 - 疾風の拡大王：https://ai-vp.com/types/storm/
+- 眠れる獅子：https://ai-vp.com/types/lion/
+- 一発逆転の挑戦者：https://ai-vp.com/types/challenger/
+- バランスの番長：https://ai-vp.com/types/balance/
+- 再建の志士：https://ai-vp.com/types/rebuild/
+
+## 業種別の診断ガイド
+
+- 製造業の診断ガイド：https://ai-vp.com/industry/manufacturing/
+- 卸売業の診断ガイド：https://ai-vp.com/industry/wholesale/
+- 小売業の診断ガイド：https://ai-vp.com/industry/retail/
+- 建設業の診断ガイド：https://ai-vp.com/industry/construction/
+- サービス業の診断ガイド：https://ai-vp.com/industry/service/
+- その他の診断ガイド：https://ai-vp.com/industry/other/
+
+## 視座
+
+- サトルの視座 ─ AI副社長は何を見るか：https://ai-vp.com/viewpoints/satoru/
+- 孫正義の視座 ─ 決算書のどこを見るか：https://ai-vp.com/viewpoints/son/
 
 ## 運営者
 
