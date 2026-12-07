@@ -596,7 +596,7 @@
       @keyframes diagSpin { to { transform: rotate(360deg); } }
       .diag-steps { list-style: none; margin: 0; padding: 0; }
       .diag-step { display: flex; gap: 12px; align-items: baseline; padding: 9px 2px; font-weight: 700; font-size: 15.5px; opacity: 0.32; transition: opacity 0.25s ease; }
-      .diag-step .ds-mark { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--card-2); border: 1.5px solid var(--line); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; transform: translateY(4px); }
+      .diag-step .ds-mark { flex: none; width: 24px; height: 24px; border-radius:0; background: var(--card-2); border: 1.5px solid var(--line); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; transform: translateY(4px); }
       .diag-step.active { opacity: 1; color: var(--pop-dark); }
       .diag-step.active .ds-mark { border-color: var(--pop); color: var(--pop); }
       .diag-step.done { opacity: 0.9; }
@@ -617,7 +617,7 @@
       .type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; text-align: left; margin-top: 24px; }
       .type-box { background: var(--card-2); border-radius: 0; padding: 16px 18px; }
       .type-box h4 { margin: 0 0 6px; font-size: 14px; font-weight: 900; letter-spacing: 0.05em; }
-      .type-box h4 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; }
+      .type-box h4 .dot { display: inline-block; width: 10px; height: 10px; border-radius:0; margin-right: 7px; }
       .type-box.strength h4 .dot { background: var(--teal); }
       .type-box.weak h4 .dot { background: var(--rose); }
       .type-box.lucky h4 .dot { background: var(--gold); }
@@ -917,7 +917,7 @@
       .lens-head .lh-name { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
       .lens-head .lens-ic { width: 46px; height: 46px; background: #fff; border-radius: 0; padding: 5px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25); }
       .type-lenses .tl-chip { display: inline-flex; align-items: center; gap: 8px; }
-      .type-lenses .tl-chip .lens-ic { width: 24px; height: 24px; background: #fff; border-radius: 50%; padding: 2px; }
+      .type-lenses .tl-chip .lens-ic { width: 24px; height: 24px; background: #fff; border-radius:0; padding: 2px; }
 
       /* ============================================================
          エンタメ強化 ─ 遊び方3ステップ／サトルの吹き出し／体験予告／レア演出／コレクション
@@ -927,7 +927,7 @@
       .howto-title { font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 20px; margin: 0 0 12px; }
       .howto ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
       .howto li { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; line-height: 1.45; }
-      .howto li b { flex: none; width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-size: 17px; }
+      .howto li b { flex: none; width: 34px; height: 34px; border-radius:0; display: inline-flex; align-items: center; justify-content: center; font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; font-size: 17px; }
       .hero-howto { background: rgba(20, 8, 2, 0.42); color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.4); margin: 20px 0 26px; max-width: none; }
       .hero-howto li b { background: var(--gold); color: #14100a; }
       .map-howto { background: var(--card); border: 2px solid var(--gold); box-shadow: var(--shadow); margin: 0 0 20px; max-width: none; }
@@ -1174,7 +1174,7 @@
         transform: translateY(-2px); box-shadow: 0 14px 30px rgba(22, 41, 77, 0.34);
       }
       .btn-gold::after, .btn-navy::after {
-        content: ""; flex: none; width: 34px; height: 34px; margin-left: 4px; border-radius: 50%;
+        content: ""; flex: none; width: 34px; height: 34px; margin-left: 4px; border-radius:0;
         background-color: #fff; background-repeat: no-repeat; background-position: center; background-size: 16px 16px;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h14M13 6l6 6-6 6' fill='none' stroke='%2316294d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
       }
@@ -1285,7 +1285,7 @@
       .float-cta .fc-en { font-family: "Archivo", sans-serif; font-weight: 700; font-size: 10px; letter-spacing: 0.22em; opacity: 0.85; }
       .float-cta .fc-arrow {
         display: inline-flex; align-items: center; justify-content: center; flex: none;
-        width: 32px; height: 32px; border-radius: 50%; background: #fff; color: #16294d;
+        width: 32px; height: 32px; border-radius:0; background: #fff; color: #16294d;
         font-size: 17px; font-weight: 900; line-height: 1;
       }
 
