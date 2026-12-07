@@ -1,0 +1,7 @@
+/* R13: 採用デザイン基準（白ベース・金1色・直角・平ら）への一括是正。16-3条。復元は各ページのこのlink行を外す。 */
+body{background:#fff !important}
+*:not(.hanko):not(.hanko-seal):not(.hanko-seal *){box-shadow:none !important;text-shadow:none !important}
+.park-head,.cta,.stamp-complete-banner{background:#262c3d !important;background-image:none !important}
+/* .hero は白文字の暗色版と淡色版が混在するため、全体では上書きしない（R13で白文字が読めなくなる不具合を検出し除外） */
+.btn,.btn-gold,.btn-navy{background:#e9a13b !important;background-image:none !important;color:#262c3d !important}
+.answer{background:#fff8e8 !important}
