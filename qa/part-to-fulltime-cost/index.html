@@ -109,6 +109,19 @@
       .hanko > span { display: block; font-size: 11.5px; letter-spacing: .03em; }
       @media (max-width: 640px) { .hanko { width: 50px; height: 50px; } .hanko > span { font-size: 10px; } }
     </style>
+<style>
+    .sim{border:2px solid var(--gold);background:#fff;padding:22px 24px;margin-bottom:20px}
+.sim h2{font-size:21px;font-weight:900;color:var(--navy);margin:0 0 6px}
+.sim .pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sim .pick button{font:inherit;font-weight:700;font-size:14px;padding:10px 14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:0;cursor:pointer;min-height:44px}
+.sim .pick button[aria-pressed=true]{background:var(--navy);color:#fff}
+.sim table td.big{font-size:17px;font-weight:900;white-space:nowrap}
+.sim details{margin-top:12px}.sim summary{cursor:pointer;font-weight:700;color:#8a6410}
+.sim .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.sim label{font-size:13px;display:block}.sim input{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:0}
+@media (max-width:640px){.sim .grid{grid-template-columns:1fr}}
+@media (max-width:640px){.sim table,.sim tbody,.sim tr,.sim td{display:block;width:100%}.sim table tr:has(th){display:none}.sim tbody tr{border-bottom:1px solid var(--line);padding:8px 0}.sim td{border:0;padding:2px 8px;text-align:left!important;white-space:normal!important}.sim td.big{font-size:18px}.sim td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:#666;font-weight:400}}
+</style>
   <link rel="stylesheet" href="../../assets/standard-r13.css" />
 </head>
   <body>
@@ -134,6 +147,58 @@
           <span class="a-label">答え</span>
           <p>例（時給1,200円・月80時間のパート → 月給24万円の正社員）では、増えるコストは<strong>月約18万円・年約216万円</strong>です。内訳は、給与の差額が月14.4万円と、正社員化で新たに生まれる社会保険料などの会社負担分（月給の約15%）が月約3.6万円です。時給と月給の差だけを見ると、年40万円以上読みがずれます。</p>
         </div>
+        <section class="sim" id="sim" aria-live="polite">
+          <h2>正社員の月給別に、年間でいくら増える？ タップ1回で</h2>
+          <p class="note" style="margin:0">現在のパートは月9.6万円（時給1,200円×80時間）・社会保険の加入なし、会社負担15%、粗利率30%の例で、正社員の月給だけを変えた4例です。入力しなくても答えが出ます。このページの中だけで計算し、送信・保存しません。</p>
+          <div class="pick" id="simPick">
+            <button type="button" data-s="20" aria-pressed="false">月給20万円</button>
+            <button type="button" data-s="24" aria-pressed="true">月給24万円</button>
+            <button type="button" data-s="30" aria-pressed="false">月給30万円</button>
+            <button type="button" data-s="40" aria-pressed="false">月給40万円</button>
+          </div>
+          <p class="note" id="simPre" style="margin:0 0 6px"></p>
+          <table><tr><th>給与の差額（年）</th><th>会社負担分（年）</th><th>年間の増加額</th><th>必要な追加売上（年）</th></tr><tbody id="simOut"></tbody></table>
+          <p class="note" style="margin:6px 0 0">増加額＝(正社員月給−パート月給)×12＋正社員月給×12×会社負担率。必要な追加売上＝増加額÷粗利率。会社負担率は料率・年齢・業種で変わる目安です。賞与・備品・教育期間などは含まない簡易試算です。</p>
+          <details><summary>自分の数字で計算する（任意）</summary>
+            <div class="grid">
+              <label>正社員の月給（万円）<input id="iM" type="number" inputmode="decimal" min="0" value="24"></label>
+              <label>パートの月給（万円）<input id="iP" type="number" inputmode="decimal" min="0" value="9.6"></label>
+              <label>会社負担率（%）<input id="iR" type="number" inputmode="decimal" min="0" value="15"></label>
+              <label>粗利率（%）<input id="iG" type="number" inputmode="decimal" min="0" value="30"></label>
+            </div>
+          </details>
+        </section>
+        <script>
+        (function(){
+          var P0=9.6,R0=15,G0=30;
+          var out=document.getElementById("simOut"),pre=document.getElementById("simPre");
+          function fmt(v){var a=Math.abs(v);if(a>0&&a<0.5)return v.toFixed(2);return Math.round(v).toLocaleString("ja-JP");}
+          function msg(t){out.innerHTML="<tr><td colspan=\"4\">"+t+"</td></tr>";}
+          function calc(M,P,R,G){
+            var d=(M-P)*12,add=M*12*R/100,tot=d+add;
+            var rev=G>0?fmt(tot/(G/100))+"万円（粗利率"+G+"%）":"粗利率が0%以下のため算出できません";
+            out.innerHTML="<tr><td class=\"num\" data-l=\"給与の差額（年）\">"+fmt(d)+"万円</td><td class=\"num\" data-l=\"会社負担分（年）\">"+fmt(add)+"万円</td><td class=\"num big\" data-l=\"年間の増加額\">"+fmt(tot)+"万円</td><td class=\"num\" data-l=\"必要な追加売上（年）\">"+rev+"</td></tr>";
+          }
+          function unpress(){[].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.setAttribute("aria-pressed","false");});}
+          function pick(m){
+            unpress();document.querySelector("#simPick button[data-s=\""+m+"\"]").setAttribute("aria-pressed","true");
+            pre.textContent="例：正社員の月給"+m+"万円・パート月"+P0+"万円・会社負担"+R0+"%・粗利率"+G0+"%";
+            document.getElementById("iM").value=m;document.getElementById("iP").value=P0;document.getElementById("iR").value=R0;document.getElementById("iG").value=G0;
+            calc(m,P0,R0,G0);
+          }
+          function free(){
+            var M=parseFloat(document.getElementById("iM").value),P=parseFloat(document.getElementById("iP").value),R=parseFloat(document.getElementById("iR").value),G=parseFloat(document.getElementById("iG").value);
+            if(!(M>=0&&M<=100000)||!(P>=0&&P<=100000)||!(R>=0&&R<=200)||!(G>=0&&G<=100)){msg("数字を確かめてください（月給は0〜10万（万円）、会社負担率は0〜200%、粗利率は0〜100%）");return;}
+            if(M<P){msg("正社員の月給がパートの月給より低いため、この試算の対象外です。");return;}
+            unpress();pre.textContent="入力した数字での試算（このページの中だけで計算）";
+            calc(M,P,R,G);
+          }
+          [].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.addEventListener("click",function(){pick(+b.getAttribute("data-s"));});});
+          ["iM","iP","iR","iG"].forEach(function(id){document.getElementById(id).addEventListener("input",free);});
+          pick(24);
+        })();
+        </script>
+
         <section class="card">
           <h2>差額の計算（例）</h2>
           <table>
