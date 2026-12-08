@@ -109,6 +109,19 @@
       .hanko > span { display: block; font-size: 11.5px; letter-spacing: .03em; }
       @media (max-width: 640px) { .hanko { width: 50px; height: 50px; } .hanko > span { font-size: 10px; } }
     </style>
+<style>
+    .sim{border:2px solid var(--gold);background:#fff;padding:22px 24px;margin-bottom:20px}
+.sim h2{font-size:21px;font-weight:900;color:var(--navy);margin:0 0 6px}
+.sim .pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sim .pick button{font:inherit;font-weight:700;font-size:14px;padding:10px 14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:0;cursor:pointer;min-height:44px}
+.sim .pick button[aria-pressed=true]{background:var(--navy);color:#fff}
+.sim table td.big{font-size:17px;font-weight:900;white-space:nowrap}
+.sim details{margin-top:12px}.sim summary{cursor:pointer;font-weight:700;color:#8a6410}
+.sim .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.sim label{font-size:13px;display:block}.sim input{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:0}
+@media (max-width:640px){.sim .grid{grid-template-columns:1fr}}
+@media (max-width:640px){.sim table,.sim tbody,.sim tr,.sim td{display:block;width:100%}.sim table tr:has(th){display:none}.sim tbody tr{border-bottom:1px solid var(--line);padding:8px 0}.sim td{border:0;padding:2px 8px;text-align:left!important;white-space:normal!important}.sim td.big{font-size:18px}.sim td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:#666;font-weight:400}}
+</style>
   <link rel="stylesheet" href="../../assets/standard-r13.css" />
 </head>
   <body>
@@ -134,6 +147,56 @@
           <span class="a-label">答え</span>
           <p>適正は<strong>粗利率によって変わります</strong>。物差しは労働分配率です。本来は人件費÷付加価値で計算しますが、手元の決算書で簡易に見るなら<strong>人件費÷粗利</strong>が使えます。売上2億円・人件費4,000万円（人件費率20%）でも、粗利率30%なら分配率は<strong>66.7%</strong>、粗利率50%なら<strong>40%</strong>と、意味がまったく違います。</p>
         </div>
+        <section class="sim" id="sim" aria-live="polite">
+          <h2>自社の粗利率だと、人件費の分配率は何%？ タップ1回で</h2>
+          <p class="note" style="margin:0">売上2億円・人件費4,000万円（人件費率20%）のまま、粗利率だけを変えた4例です。入力しなくても答えが出ます。このページの中だけで計算し、送信・保存しません。</p>
+          <div class="pick" id="simPick">
+            <button type="button" data-g="20" aria-pressed="false">粗利率20%</button>
+            <button type="button" data-g="30" aria-pressed="true">粗利率30%</button>
+            <button type="button" data-g="50" aria-pressed="false">粗利率50%</button>
+            <button type="button" data-g="70" aria-pressed="false">粗利率70%</button>
+          </div>
+          <p class="note" id="simPre" style="margin:0 0 6px"></p>
+          <table><tr><th>粗利</th><th>人件費の分配率</th><th>人件費以外に使える粗利</th></tr><tbody id="simOut"></tbody></table>
+          <p class="note" style="margin:6px 0 0">粗利＝売上×粗利率。分配率＝人件費÷粗利（簡易チェック）。残りの粗利＝粗利−人件費で、ここから人件費以外の販管費と利益をまかないます。分配率が100%以上なら、人件費だけで粗利を使い切っています。正式な労働分配率（付加価値ベース）とは異なる目安です。</p>
+          <details><summary>自分の数字で計算する（任意）</summary>
+            <div class="grid">
+              <label>売上（万円）<input id="iS" type="number" inputmode="decimal" min="0" value="20000"></label>
+              <label>人件費（万円）<input id="iL" type="number" inputmode="decimal" min="0" value="4000"></label>
+              <label>粗利率（%）<input id="iG" type="number" inputmode="decimal" min="0" value="30"></label>
+            </div>
+          </details>
+        </section>
+        <script>
+        (function(){
+          var S0=20000,L0=4000;
+          var out=document.getElementById("simOut"),pre=document.getElementById("simPre");
+          function fmt(v){var a=Math.abs(v);if(a>0&&a<0.5)return v.toFixed(2);return Math.round(v).toLocaleString("ja-JP");}
+          function msg(t){out.innerHTML="<tr><td colspan=\"3\">"+t+"</td></tr>";}
+          function calc(S,L,G){
+            var gp=S*G/100,rem=gp-L;
+            var sh=gp>0?(L/gp*100).toFixed(1)+"%":"算出できません（粗利が0以下）";
+            var r=rem>=0?fmt(rem)+"万円":"−"+fmt(-rem)+"万円（不足）";
+            out.innerHTML="<tr><td class=\"num\" data-l=\"粗利\">"+fmt(gp)+"万円</td><td class=\"num big\" data-l=\"人件費の分配率\">"+sh+"</td><td class=\"num\" data-l=\"人件費以外に使える粗利\">"+r+"</td></tr>";
+          }
+          function unpress(){[].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.setAttribute("aria-pressed","false");});}
+          function pick(g){
+            unpress();document.querySelector("#simPick button[data-g=\""+g+"\"]").setAttribute("aria-pressed","true");
+            pre.textContent="例：売上"+fmt(S0)+"万円・人件費"+fmt(L0)+"万円・粗利率"+g+"%";
+            document.getElementById("iS").value=S0;document.getElementById("iL").value=L0;document.getElementById("iG").value=g;
+            calc(S0,L0,g);
+          }
+          function free(){
+            var S=parseFloat(document.getElementById("iS").value),L=parseFloat(document.getElementById("iL").value),G=parseFloat(document.getElementById("iG").value);
+            if(!(S>=0&&S<=1e9)||!(L>=0&&L<=1e9)||!(G>=0&&G<=100)){msg("数字を確かめてください（売上・人件費は0以上の万円、粗利率は0〜100%）");return;}
+            unpress();pre.textContent="入力した数字での試算（このページの中だけで計算）";
+            calc(S,L,G);
+          }
+          [].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.addEventListener("click",function(){pick(+b.getAttribute("data-g"));});});
+          ["iS","iL","iG"].forEach(function(id){document.getElementById(id).addEventListener("input",free);});
+          pick(30);
+        })();
+        </script>
         <section class="card">
           <h2>同じ人件費率20%でも、粗利率で意味が変わる</h2>
           <div class="formula">簡易チェック ＝ 人件費 ÷ 粗利（粗利 ＝ 売上 × 粗利率）</div>
