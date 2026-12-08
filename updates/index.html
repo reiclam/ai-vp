@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head>
+<head><script>if(location.protocol==="http:"&&/(^|\.)ai-vp\.com$/.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash)</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>更新記録 ─ 仮説・やったこと・結果（外れも全件）｜AI副社長パーク</title>
@@ -102,15 +102,25 @@
   <h1>当たった改善も、外れた仮説も、全部ここに。</h1>
   <p>「こうすれば見つけてもらえるはず」と考えて変え、結果がどうだったか。回転ごとに、仮説・やったこと・結果の順で書いています。最終更新：2026年12月8日。</p>
   <div class="tally">
-    <div><b>55</b><span>記録した回転（R1〜R55）</span></div>
+    <div><b>56</b><span>記録した回転（R1〜R56）</span></div>
     <div><b>0</b><span>「成果が出た」と確認できた回転</span></div>
     <div><b>8</b><span>外れた・誤りだった・未達の記録</span></div>
-    <div><b>52</b><span>結果待ち（期限つき）</span></div>
+    <div><b>53</b><span>結果待ち（期限つき）</span></div>
   </div>
   <p class="note">数字は、このページの記録を数えたものです。AIの回答に出た数・訪問数などの成果は、各回転の中に書いています。</p>
 </div></div>
 
 <main><div class="wrap">
+
+<section class="rot">
+  <div class="meta">回転R56 ／ 2026年12月8日</div>
+  <h2>httpで開いても、自動で安全なhttpsに移るようにした（84ページ全部）</h2>
+  <dl>
+  <div class="row"><dt>仮説</dt><dd>前回、httpのままのアクセスがhttpsへ移らないと分かった。検索やAIが同じページを2つの住所で見てしまう原因になり得る。各ページ側で転送すれば、公開先の設定を待たずに解消できるはず。</dd></div>
+  <div class="row"><dt>やったこと</dt><dd>84ページすべてに、httpで開かれたらhttpsへ移す短い処理を入れた。診断の計算や入力には触れていない。</dd></div>
+  <div class="row"><dt>結果</dt><dd><span class="badge wait">結果待ち</span>公開後に実際のアクセスで確認します。検索への効果は、登録の反映を待って判断します。</dd></div>
+  </dl>
+</section>
 
 <section class="rot">
   <div class="meta">回転R55 ／ 2026年12月8日</div>
