@@ -110,6 +110,19 @@
       @media (max-width: 640px) { .hanko { width: 50px; height: 50px; } .hanko > span { font-size: 10px; } }
     </style>
   <link rel="stylesheet" href="../../assets/standard-r13.css" />
+<style>
+.sim{border:2px solid var(--gold);background:#fff;padding:22px 24px;margin-bottom:20px}
+.sim h2{font-size:21px;font-weight:900;color:var(--navy);margin:0 0 6px}
+.sim .pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sim .pick button{font:inherit;font-weight:700;font-size:14px;padding:10px 14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:0;cursor:pointer;min-height:44px}
+.sim .pick button[aria-pressed=true]{background:var(--navy);color:#fff}
+.sim table td.big{font-size:17px;font-weight:900;white-space:nowrap}
+.sim details{margin-top:12px}.sim summary{cursor:pointer;font-weight:700;color:#8a6410}
+.sim .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.sim label{font-size:13px;display:block}.sim input{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:0}
+@media (max-width:640px){.sim .grid{grid-template-columns:1fr}}
+@media (max-width:640px){.sim table,.sim tbody,.sim tr,.sim td{display:block;width:100%}.sim table tr:has(th){display:none}.sim tbody tr{border-bottom:1px solid var(--line);padding:8px 0}.sim td{border:0;padding:2px 8px;text-align:left!important;white-space:normal!important}.sim td.big{font-size:18px}}
+</style>
 </head>
   <body>
     <header class="park-head">
@@ -135,6 +148,59 @@
           <span class="a-label">答え</span>
           <p>債務償還年数は、<strong>借入金 ÷（営業利益 ＋ 減価償却費）</strong>で出します。今の稼ぐ力（キャッシュベース）で借入金を返し終えるまでの年数で、<strong>10年以内が目安</strong>と一般に言われます。たとえば借入金6,000万円、営業利益400万円＋減価償却費200万円＝600万円なら、ちょうど10年です。</p>
         </div>
+
+        <section class="sim" id="sim" aria-live="polite">
+          <h2>あなたの会社に近いのは？ タップ1回で、借入金を何年で返せるか</h2>
+          <p class="note" style="margin:0">下の3つは例の会社です。数字は入力しなくても答えが出ます。数字はこのページの中だけで計算し、送信・保存しません。</p>
+          <div class="pick" id="simPick">
+            <button type="button" data-s="0" aria-pressed="true">借入6,000万円・返済原資600万円</button>
+            <button type="button" data-s="1" aria-pressed="false">借入9,000万円・返済原資600万円</button>
+            <button type="button" data-s="2" aria-pressed="false">赤字でも：借入1,500万円・営業利益−200万円</button>
+          </div>
+          <p class="note" id="simPre" style="margin:0 0 6px"></p>
+          <table><tr><th>返済原資（営業利益＋減価償却費）</th><th>債務償還年数</th><th>目安（10年以内）</th></tr><tbody id="simOut"></tbody></table>
+          <p class="note" style="margin:6px 0 0">10年は「一般によく使われる見方」で、公的な基準値ではありません。銀行や業種によって見方は変わります。</p>
+          <details><summary>自分の数字で計算する（任意）</summary>
+            <div class="grid">
+              <label>借入金（万円）<input id="iB" type="number" inputmode="decimal" min="0" value="6000"></label>
+              <label>営業利益（万円／年・赤字は−）<input id="iP" type="number" inputmode="decimal" value="400"></label>
+              <label>減価償却費（万円／年）<input id="iD" type="number" inputmode="decimal" min="0" value="200"></label>
+            </div>
+          </details>
+        </section>
+        <script>
+        (function(){
+          var SC=[{b:6000,p:400,d:200},{b:9000,p:400,d:200},{b:1500,p:-200,d:500}];
+          var out=document.getElementById("simOut"),pre=document.getElementById("simPre");
+          function fmt(v){return Math.round(v).toLocaleString("ja-JP");}
+          function msg(t){out.innerHTML="<tr><td colspan=\"3\">"+t+"</td></tr>";}
+          function calc(B,P,D){
+            var g=P+D;
+            if(B===0){msg("借入金が0のときは、債務償還年数は計算の必要がありません（返済すべき借入がない状態です）");return;}
+            if(g<=0){msg("営業利益＋減価償却費が"+fmt(g)+"万円で、返済原資が出ていません。年数は計算できません。まず収支の立て直しが先になります");return;}
+            var y=B/g,t=y<0.1?"0.1年未満":y.toFixed(1)+"年";
+            var j=y<=10?"10年以内（目安の範囲）":"10年超（目安を超えています）";
+            out.innerHTML="<tr><td class=\"num\">"+fmt(g)+"万円（"+fmt(P)+"＋"+fmt(D)+"）</td><td class=\"num big\">"+t+"</td><td>"+j+"</td></tr>";
+          }
+          function unpress(){[].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.setAttribute("aria-pressed","false");});}
+          function pick(i){
+            var x=SC[i];unpress();
+            document.querySelector("#simPick button[data-s=\""+i+"\"]").setAttribute("aria-pressed","true");
+            pre.textContent="例：借入金"+fmt(x.b)+"万円・営業利益"+fmt(x.p)+"万円・減価償却費"+fmt(x.d)+"万円";
+            document.getElementById("iB").value=x.b;document.getElementById("iP").value=x.p;document.getElementById("iD").value=x.d;
+            calc(x.b,x.p,x.d);
+          }
+          function free(){
+            var B=parseFloat(document.getElementById("iB").value),P=parseFloat(document.getElementById("iP").value),D=parseFloat(document.getElementById("iD").value),LIM=10000000;
+            if(!(B>=0&&B<=LIM)||!(Math.abs(P)<=LIM)||!(D>=0&&D<=LIM)){msg("数字を確かめてください（借入金・減価償却費は0以上、営業利益は−1,000万〜1,000万（万円）の範囲）");return;}
+            unpress();pre.textContent="入力した数字での試算（このページの中だけで計算）";
+            calc(B,P,D);
+          }
+          [].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.addEventListener("click",function(){pick(+b.getAttribute("data-s"));});});
+          ["iB","iP","iD"].forEach(function(id){document.getElementById(id).addEventListener("input",free);});
+          pick(0);
+        })();
+        </script>
 
         <section class="card">
           <h2>なぜ「営業利益＋減価償却費」なのか</h2>
