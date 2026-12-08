@@ -109,7 +109,20 @@
       .hanko > span { display: block; font-size: 11.5px; letter-spacing: .03em; }
       @media (max-width: 640px) { .hanko { width: 50px; height: 50px; } .hanko > span { font-size: 10px; } }
     </style>
-  <link rel="stylesheet" href="../../assets/standard-r13.css" />
+  <style>
+              .sim{border:2px solid var(--gold);background:#fff;padding:22px 24px;margin-bottom:20px}
+      .sim h2{font-size:21px;font-weight:900;color:var(--navy);margin:0 0 6px}
+      .sim .pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+      .sim .pick button{font:inherit;font-weight:700;font-size:14px;padding:10px 14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:0;cursor:pointer;min-height:44px}
+      .sim .pick button[aria-pressed=true]{background:var(--navy);color:#fff}
+      .sim table td.big{font-size:17px;font-weight:900;white-space:nowrap}
+      .sim details{margin-top:12px}.sim summary{cursor:pointer;font-weight:700;color:#8a6410}
+      .sim .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+      .sim label{font-size:13px;display:block}.sim input{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:0}
+      @media (max-width:640px){.sim .grid{grid-template-columns:1fr}}
+      @media (max-width:640px){.sim table,.sim tbody,.sim tr,.sim td{display:block;width:100%}.sim table tr:has(th){display:none}.sim tbody tr{border-bottom:1px solid var(--line);padding:8px 0}.sim td{border:0;padding:2px 8px;text-align:left!important;white-space:normal!important}.sim td.big{font-size:18px}.sim td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:#666;font-weight:400}}
+    </style>
+<link rel="stylesheet" href="../../assets/standard-r13.css" />
 </head>
   <body>
     <header class="park-head">
@@ -134,7 +147,55 @@
           <span class="a-label">答え</span>
           <p>得ではありません。経費100万円を使うと税金は約30万円減りますが、<strong>お金は100万円出ていくため、手残りは約70万円減ります</strong>。逆に利益100万円を残せば、税金約30万円を払っても手元に<strong>約70万円</strong>が残ります。税金は「取られるお金」ではなく、残った利益の一部と見るのが数字の読み方です。</p>
         </div>
-        <section class="card">
+                <section class="sim" id="sim" aria-live="polite">
+          <h2>使う金額で、手残りはいくら変わる？ タップ1回で</h2>
+          <p class="note" style="margin:0">税率30%（仮置き）のまま、金額だけを変えた4例です。入力しなくても答えが出ます。このページの中だけで計算し、送信・保存しません。</p>
+          <div class="pick" id="simPick">
+            <button type="button" data-a="50" aria-pressed="false">50万円</button>
+            <button type="button" data-a="100" aria-pressed="true">100万円</button>
+            <button type="button" data-a="300" aria-pressed="false">300万円</button>
+            <button type="button" data-a="500" aria-pressed="false">500万円</button>
+          </div>
+          <p class="note" id="simPre" style="margin:0 0 6px"></p>
+          <table><tr><th>利益として残す場合の手元</th><th>経費で使うと減る税金</th><th>経費で使うと減る手残り</th></tr><tbody id="simOut"></tbody></table>
+          <p class="note" style="margin:6px 0 0">残す場合の手元＝金額×(1−税率)。経費で減る税金＝金額×税率。減る手残り＝金額−減る税金（経費で買った物・サービスの価値は含めない単純化）。税率30%は概算の仮置きで、実際は会社の規模・所得・自治体で変わります。推定・参考値で、将来の保証ではありません。</p>
+          <details><summary>自分の数字で計算する（任意）</summary>
+            <div class="grid">
+              <label>金額（万円）<input id="iA" type="number" inputmode="decimal" min="0" value="100"></label>
+              <label>税率（%）<input id="iT" type="number" inputmode="decimal" min="0" max="100" value="30"></label>
+            </div>
+          </details>
+        </section>
+        <script>
+        (function(){
+          var out=document.getElementById("simOut"),pre=document.getElementById("simPre");
+          var ids=["iA","iT"];
+          function fmt(v){return (Math.round(v*10)/10).toLocaleString("ja-JP");}
+          function msg(t){out.innerHTML="<tr><td colspan=\"3\">"+t+"</td></tr>";}
+          function calc(A,T){
+            if(!(A>0)){msg("金額が0のため、税金も手残りも変わりません。");return;}
+            var tax=A*T/100;
+            out.innerHTML="<tr><td class=\"num big\" data-l=\"利益として残す場合の手元\">約"+fmt(A-tax)+"万円</td><td class=\"num\" data-l=\"経費で使うと減る税金\">約"+fmt(tax)+"万円</td><td class=\"num\" data-l=\"経費で使うと減る手残り\">約"+fmt(A-tax)+"万円</td></tr>";
+          }
+          function unpress(){[].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.setAttribute("aria-pressed","false");});}
+          function pick(a){
+            unpress();document.querySelector("#simPick button[data-a=\""+a+"\"]").setAttribute("aria-pressed","true");
+            pre.textContent="例：金額"+fmt(a)+"万円・税率30%";
+            document.getElementById("iA").value=a;document.getElementById("iT").value=30;
+            calc(a,30);
+          }
+          function free(){
+            var v=ids.map(function(id){return parseFloat(document.getElementById(id).value);});
+            if(!(v[0]>=0&&v[0]<=1e9)||!(v[1]>=0&&v[1]<=100)){msg("数字を確かめてください（金額は0以上の万円、税率は0〜100%）");return;}
+            unpress();pre.textContent="入力した数字での試算（このページの中だけで計算）";
+            calc(v[0],v[1]);
+          }
+          [].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.addEventListener("click",function(){pick(+b.getAttribute("data-a"));});});
+          ids.forEach(function(id){document.getElementById(id).addEventListener("input",free);});
+          pick(100);
+        })();
+        </script>
+<section class="card">
           <h2>100万円で比べる（税率の目安 約30%と仮置き）</h2>
           <table>
             <tr><th>選び方</th><th>税金</th><th>手元に残るお金</th></tr>
