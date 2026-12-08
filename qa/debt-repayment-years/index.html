@@ -178,7 +178,7 @@
             var g=P+D;
             if(B===0){msg("借入金が0のときは、債務償還年数は計算の必要がありません（返済すべき借入がない状態です）");return;}
             if(g<=0){msg("営業利益＋減価償却費が"+fmt(g)+"万円で、返済原資が出ていません。年数は計算できません。まず収支の立て直しが先になります");return;}
-            var y=B/g,t=y<0.1?"0.1年未満":y.toFixed(1)+"年";
+            var y=B/g,t=y<0.1?"0.1年未満":(y>10&&y.toFixed(1)==="10.0"?y.toFixed(2):y.toFixed(1))+"年";
             var j=y<=10?"10年以内（目安の範囲）":"10年超（目安を超えています）";
             out.innerHTML="<tr><td class=\"num\">"+fmt(g)+"万円（"+fmt(P)+"＋"+fmt(D)+"）</td><td class=\"num big\">"+t+"</td><td>"+j+"</td></tr>";
           }
