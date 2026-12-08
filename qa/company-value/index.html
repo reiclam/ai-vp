@@ -110,6 +110,19 @@
       @media (max-width: 640px) { .hanko { width: 50px; height: 50px; } .hanko > span { font-size: 10px; } }
     </style>
 <link rel="stylesheet" href="../../assets/standard-r13.css" />
+<style>
+.sim{border:2px solid var(--gold);background:#fff;padding:22px 24px;margin-bottom:20px}
+.sim h2{font-size:21px;font-weight:900;color:var(--navy);margin:0 0 6px}
+.sim .pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sim .pick button{font:inherit;font-weight:700;font-size:14px;padding:10px 14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:0;cursor:pointer;min-height:44px}
+.sim .pick button[aria-pressed=true]{background:var(--navy);color:#fff}
+.sim table td.big{font-size:17px;font-weight:900;white-space:nowrap}
+.sim details{margin-top:12px}.sim summary{cursor:pointer;font-weight:700;color:#8a6410}
+.sim .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.sim label{font-size:13px;display:block}.sim input{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:0}
+@media (max-width:640px){.sim .grid{grid-template-columns:1fr}}
+@media (max-width:640px){.sim table,.sim tbody,.sim tr,.sim td{display:block;width:100%}.sim table tr:has(th){display:none}.sim tbody tr{border-bottom:1px solid var(--line);padding:8px 0}.sim td{border:0;padding:2px 8px;text-align:left!important;white-space:normal!important}.sim td.big{font-size:18px}}
+</style>
 </head>
   <body>
     <header class="park-head">
@@ -135,6 +148,63 @@
           <span class="a-label">答え</span>
           <p>会社の値段は、<strong>①自己資本（純資産）の金額</strong>と、<strong>②営業利益×業種倍率（4〜6倍）</strong>の2つを計算し、小さい方〜大きい方の「幅」で見ます。たとえば年商3億円・営業利益1,500万円・自己資本6,000万円の製造業なら、②は1,500万円×5倍＝7,500万円、①は6,000万円なので、<strong>値段の目安は6,000万円〜7,500万円</strong>です。</p>
         </div>
+        <section class="sim" id="sim" aria-live="polite">
+          <h2>あなたの会社に近いのは？ タップ1回で、会社の値段の目安</h2>
+          <p class="note" style="margin:0">下の3つは例の会社です。数字は入力しなくても答えが出ます。数字はこのページの中だけで計算し、送信・保存しません。</p>
+          <div class="pick" id="simPick">
+            <button type="button" data-s="0" aria-pressed="true">製造業（倍率5）</button>
+            <button type="button" data-s="1" aria-pressed="false">サービス業（倍率6）</button>
+            <button type="button" data-s="2" aria-pressed="false">小売業・赤字（倍率4）</button>
+          </div>
+          <p class="note" id="simPre" style="margin:0 0 6px"></p>
+          <table><tr><th>見方</th><th>計算</th><th>金額</th></tr><tbody id="simOut"></tbody></table>
+          <p class="note" style="margin:6px 0 0">簡易試算で、実際の売却価格を示すものではありません。算式と前提は<a href="../../basis/#value">計算根拠ページ</a>に公開しています。</p>
+          <details><summary>自分の数字で計算する（任意）</summary>
+            <div class="grid">
+              <label>営業利益（万円／年）<input id="iP" type="number" inputmode="decimal" value="1500"></label>
+              <label>自己資本（万円）<input id="iE" type="number" inputmode="decimal" value="6000"></label>
+              <label>倍率（業種の目安）<input id="iM" type="number" inputmode="decimal" min="1" max="10" step="0.5" value="5"></label>
+            </div>
+          </details>
+        </section>
+        <script>
+        (function(){
+          var SC=[{n:"製造業",p:1500,e:6000,m:5},{n:"サービス業",p:900,e:2000,m:6},{n:"小売業",p:-300,e:1500,m:4}];
+          var out=document.getElementById("simOut"),pre=document.getElementById("simPre");
+          function fmt(v){return Math.round(v).toLocaleString("ja-JP");}
+          function calc(P,E,M){
+            var a=E>0?fmt(E)+"万円":"純資産がマイナス（債務超過）のため、財産の見方では値が付きません";
+            var b=P>0?fmt(P*M)+"万円":"営業利益が0以下のため、収益の見方では値が付きません";
+            var rows="<tr><td>a 純資産ベース</td><td>自己資本 "+fmt(E)+"万円</td><td class=\"num big\">"+a+"</td></tr>"
+                    +"<tr><td>b 収益ベース</td><td>営業利益 "+fmt(P)+"万円 × "+M+"倍</td><td class=\"num big\">"+b+"</td></tr>";
+            var lo=[],r="";
+            if(E>0)lo.push(E);if(P>0)lo.push(P*M);
+            if(lo.length==2)r=fmt(Math.min(lo[0],lo[1]))+"万円〜"+fmt(Math.max(lo[0],lo[1]))+"万円";
+            else if(lo.length==1)r="片方の見方のみ："+fmt(lo[0])+"万円";
+            else r="目安は出せません（両方の見方で値が付かない）";
+            rows+="<tr><td>値段の幅</td><td>小さい方〜大きい方</td><td class=\"num big\">"+r+"</td></tr>";
+            out.innerHTML=rows;
+          }
+          function pick(i){
+            var x=SC[i];
+            [].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-s")==i));});
+            pre.textContent="例："+x.n+"／営業利益"+fmt(x.p)+"万円・自己資本"+fmt(x.e)+"万円・倍率"+x.m;
+            document.getElementById("iP").value=x.p;document.getElementById("iE").value=x.e;document.getElementById("iM").value=x.m;
+            calc(x.p,x.e,x.m);
+          }
+          function free(){
+            var P=parseFloat(document.getElementById("iP").value),E=parseFloat(document.getElementById("iE").value),M=parseFloat(document.getElementById("iM").value),LIM=10000000;
+            if(isNaN(P)||isNaN(E)||Math.abs(P)>LIM||Math.abs(E)>LIM||!(M>=1&&M<=10)){out.innerHTML="<tr><td colspan=\"3\">数字を確かめてください（営業利益・自己資本は±1,000万（万円）以内、倍率は1〜10）</td></tr>";return;}
+            [].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.setAttribute("aria-pressed","false");});
+            pre.textContent="入力した数字での試算（このページの中だけで計算）";
+            calc(P,E,M);
+          }
+          [].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.addEventListener("click",function(){pick(+b.getAttribute("data-s"));});});
+          ["iP","iE","iM"].forEach(function(id){document.getElementById(id).addEventListener("input",free);});
+          pick(0);
+        })();
+        </script>
+
 
         <section class="card">
           <h2>計算式 ─ 2つの見方を並べます</h2>

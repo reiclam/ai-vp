@@ -110,6 +110,18 @@
       @media (max-width: 640px) { .hanko { width: 50px; height: 50px; } .hanko > span { font-size: 10px; } }
     </style>
   <link rel="stylesheet" href="../../assets/standard-r13.css" />
+<style>
+.sim{border:2px solid var(--gold);background:#fff;padding:22px 24px;margin-bottom:20px}
+.sim h2{font-size:21px;font-weight:900;color:var(--navy);margin:0 0 6px}
+.sim .pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sim .pick button{font:inherit;font-weight:700;font-size:14px;padding:10px 14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:0;cursor:pointer;min-height:44px}
+.sim .pick button[aria-pressed=true]{background:var(--navy);color:#fff}
+.sim table td.big{font-size:17px;font-weight:900;white-space:nowrap}
+.sim details{margin-top:12px}.sim summary{cursor:pointer;font-weight:700;color:#8a6410}
+.sim .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.sim label{font-size:13px;display:block}.sim input{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:0}
+@media (max-width:640px){.sim .grid{grid-template-columns:1fr}}
+</style>
 </head>
   <body>
     <header class="park-head">
@@ -135,6 +147,55 @@
           <span class="a-label">答え</span>
           <p>目安は<strong>現預金 ÷（売上 ÷ 12）＝月商の何ヶ月分</strong>、で出します。たとえば現預金3,000万円・売上3億円（月商2,500万円）なら<strong>1.2ヶ月分</strong>です。ただし「何ヶ月分あるか」だけでは安心度は分かりません。売上が減った局面で実際に何ヶ月持つかは、利益と粗利率を入れた<strong>耐久月数</strong>で見ます。当サイトの倒産耐久テストでは、売上−30%で12ヶ月以上持てば「堅実」、24ヶ月以上なら「鉄壁」と判定しています。</p>
         </div>
+        <section class="sim" id="sim" aria-live="polite">
+          <h2>あなたの会社に近いのは？ タップ1回で、現預金は月商の何ヶ月分か</h2>
+          <p class="note" style="margin:0">下の3つは例の会社です。数字は入力しなくても答えが出ます。数字はこのページの中だけで計算し、送信・保存しません。</p>
+          <div class="pick" id="simPick">
+            <button type="button" data-s="0" aria-pressed="true">年商1億円・現預金1,500万円</button>
+            <button type="button" data-s="1" aria-pressed="false">年商3億円・現預金3,000万円</button>
+            <button type="button" data-s="2" aria-pressed="false">年商10億円・現預金3億円</button>
+          </div>
+          <p class="note" id="simPre" style="margin:0 0 6px"></p>
+          <table><tr><th>月商</th><th>月商の何ヶ月分</th><th>計算</th></tr><tbody id="simOut"></tbody></table>
+          <p class="note" style="margin:6px 0 0">「月商の何ヶ月分」は単純な割り算です。安心度は、粗利率と営業利益を入れた耐久月数で見ます（<a href="../how-long-survive/">売上が30%減ったら何ヶ月持つ？</a>）。</p>
+          <details><summary>自分の数字で計算する（任意）</summary>
+            <div class="grid">
+              <label>売上（万円／年）<input id="iS" type="number" inputmode="decimal" min="0" value="10000"></label>
+              <label>現預金（万円）<input id="iC" type="number" inputmode="decimal" min="0" value="1500"></label>
+            </div>
+          </details>
+        </section>
+        <script>
+        (function(){
+          var SC=[{s:10000,c:1500},{s:30000,c:3000},{s:100000,c:30000}];
+          var out=document.getElementById("simOut"),pre=document.getElementById("simPre");
+          function fmt(v){return Math.round(v).toLocaleString("ja-JP");}
+          function calc(S,C){
+            if(S<=0){out.innerHTML="<tr><td colspan=\"3\">売上が0のときは、月商の何ヶ月分かは計算できません</td></tr>";return;}
+            var mo=S/12,k=C/mo;
+            var t=C<=0?"0ヶ月分":(k<0.1?"0.1ヶ月分未満":k.toFixed(1)+"ヶ月分");
+            out.innerHTML="<tr><td class=\"num\">約"+fmt(mo)+"万円</td><td class=\"num big\">"+t+"</td><td>現預金"+fmt(C)+"万円 ÷ 月商"+fmt(mo)+"万円</td></tr>";
+          }
+          function pick(i){
+            var x=SC[i];
+            [].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-s")==i));});
+            pre.textContent="例：売上"+fmt(x.s)+"万円・現預金"+fmt(x.c)+"万円";
+            document.getElementById("iS").value=x.s;document.getElementById("iC").value=x.c;
+            calc(x.s,x.c);
+          }
+          function free(){
+            var S=parseFloat(document.getElementById("iS").value),C=parseFloat(document.getElementById("iC").value),LIM=10000000;
+            if(!(S>=0&&S<=LIM)||!(C>=0&&C<=LIM)){out.innerHTML="<tr><td colspan=\"3\">数字を確かめてください（売上・現預金は0以上1,000万（万円）以下）</td></tr>";return;}
+            [].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.setAttribute("aria-pressed","false");});
+            pre.textContent="入力した数字での試算（このページの中だけで計算）";
+            calc(S,C);
+          }
+          [].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.addEventListener("click",function(){pick(+b.getAttribute("data-s"));});});
+          ["iS","iC"].forEach(function(id){document.getElementById(id).addEventListener("input",free);});
+          pick(0);
+        })();
+        </script>
+
 
         <section class="card">
           <h2>計算例 ─ 月商の何ヶ月分か</h2>
