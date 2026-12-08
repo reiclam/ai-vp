@@ -97,6 +97,17 @@
       main a:not([class]), article a:not([class]), .hero a:not([class]) { color:#8a6410; text-decoration:underline; text-underline-offset:3px; }
       footer a { color:#ffc94d; }
       @media (max-width:640px){ section.card,.answer{padding:20px;} .park-head .wrap{padding-top:10px;padding-bottom:10px;} }
+          .sim{border:2px solid var(--gold);background:#fff;padding:22px 24px;margin-bottom:20px}
+      .sim h2{font-size:21px;font-weight:900;color:var(--navy);margin:0 0 6px}
+      .sim .pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+      .sim .pick button{font:inherit;font-weight:700;font-size:14px;padding:10px 14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:0;cursor:pointer;min-height:44px}
+      .sim .pick button[aria-pressed=true]{background:var(--navy);color:#fff}
+      .sim table td.big{font-size:17px;font-weight:900;white-space:nowrap}
+      .sim details{margin-top:12px}.sim summary{cursor:pointer;font-weight:700;color:#8a6410}
+      .sim .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+      .sim label{font-size:13px;display:block}.sim input{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:0}
+      @media (max-width:640px){.sim .grid{grid-template-columns:1fr}}
+      @media (max-width:640px){.sim table,.sim tbody,.sim tr,.sim td{display:block;width:100%}.sim table tr:has(th){display:none}.sim tbody tr{border-bottom:1px solid var(--line);padding:8px 0}.sim td{border:0;padding:2px 8px;text-align:left!important;white-space:normal!important}.sim td.big{font-size:18px}.sim td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:#666;font-weight:400}}
     </style>
 <style>
       .page-photo { height: 172px; overflow: hidden; }
@@ -134,6 +145,57 @@
           <span class="a-label">答え</span>
           <p>税金は下がりますが、<strong>下がる額は「その年に費用になる減価償却費 × 税率の目安」だけ</strong>です。300万円の設備を5年で償却する例では、費用は年60万円、税金の減少は年<strong>約18万円</strong>（税率の目安を約30%と仮置きした場合）が目安です。一方で現金は、購入した時点で300万円出ていきます。「税金を減らすための投資」は、投資自体に意味がある場合にだけ成り立ちます。</p>
         </div>
+        <section class="sim" id="sim" aria-live="polite">
+          <h2>耐用年数で、税金の減り方と現金はどう変わる？ タップ1回で</h2>
+          <p class="note" style="margin:0">設備300万円・税率の目安30%（仮置き）のまま、耐用年数だけを変えた4例です。入力しなくても答えが出ます。このページの中だけで計算し、送信・保存しません。</p>
+          <div class="pick" id="simPick">
+            <button type="button" data-y="3" aria-pressed="false">3年</button>
+            <button type="button" data-y="5" aria-pressed="true">5年</button>
+            <button type="button" data-y="8" aria-pressed="false">8年</button>
+            <button type="button" data-y="10" aria-pressed="false">10年</button>
+          </div>
+          <p class="note" id="simPre" style="margin:0 0 6px"></p>
+          <table><tr><th>年の費用（減価償却）</th><th>税金の減少（年）</th><th>税金の減少（耐用年数の合計）</th><th>購入時の現金支出のうち、税金で戻らない分</th></tr><tbody id="simOut"></tbody></table>
+          <p class="note" style="margin:6px 0 0">年の費用＝設備額÷耐用年数（定額法・期の途中の購入による按分は考慮しない単純化）。税金の減少＝年の費用×税率の目安。税金の減少の合計は、耐用年数が変わっても設備額×税率で同じです（変わるのは「何年で戻るか」）。税率は仮置きで、実際の耐用年数・償却方法・税率は税理士に確認してください。推定・参考値で、将来の保証ではありません。</p>
+          <details><summary>自分の数字で計算する（任意）</summary>
+            <div class="grid">
+              <label>設備の金額（万円）<input id="iP" type="number" inputmode="decimal" min="0" value="300"></label>
+              <label>耐用年数（年）<input id="iY" type="number" inputmode="decimal" min="0" value="5"></label>
+              <label>税率の目安（%）<input id="iT" type="number" inputmode="decimal" min="0" max="100" value="30"></label>
+            </div>
+          </details>
+        </section>
+        <script>
+        (function(){
+          var out=document.getElementById("simOut"),pre=document.getElementById("simPre");
+          var ids=["iP","iY","iT"];
+          function fmt(v){return Math.round(v).toLocaleString("ja-JP");}
+          function f1(v){return (Math.round(v*10)/10).toLocaleString("ja-JP",{minimumFractionDigits:1,maximumFractionDigits:1});}
+          function msg(t){out.innerHTML="<tr><td colspan=\"4\">"+t+"</td></tr>";}
+          function calc(P,Y,T){
+            if(!(P>0)){msg("設備の金額が0のため、費用も税金の減少も0です。");return;}
+            if(!(Y>0)){msg("耐用年数が0年以下のため、年の費用は算出できません。");return;}
+            var yr=P/Y,tx=yr*T/100,tot=P*T/100,rest=P-tot;
+            out.innerHTML="<tr><td class=\"num\" data-l=\"年の費用（減価償却）\">年"+f1(yr)+"万円</td><td class=\"num big\" data-l=\"税金の減少（年）\">年約"+f1(tx)+"万円</td><td class=\"num\" data-l=\"税金の減少の合計\">約"+f1(tot)+"万円</td><td class=\"num\" data-l=\"税金で戻らない分\">約"+fmt(rest)+"万円</td></tr>";
+          }
+          function unpress(){[].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.setAttribute("aria-pressed","false");});}
+          function pick(y){
+            unpress();document.querySelector("#simPick button[data-y=\""+y+"\"]").setAttribute("aria-pressed","true");
+            pre.textContent="例：設備300万円・税率の目安30%・耐用年数"+y+"年";
+            [300,y,30].forEach(function(x,i){document.getElementById(ids[i]).value=x;});
+            calc(300,y,30);
+          }
+          function free(){
+            var v=ids.map(function(id){return parseFloat(document.getElementById(id).value);});
+            if(!(v[0]>=0&&v[0]<=1e9)||!(v[1]>=0&&v[1]<=100)||!(v[2]>=0&&v[2]<=100)){msg("数字を確かめてください（金額は0以上の万円、年数は0〜100、税率は0〜100%）");return;}
+            unpress();pre.textContent="入力した数字での試算（このページの中だけで計算）";
+            calc(v[0],v[1],v[2]);
+          }
+          [].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.addEventListener("click",function(){pick(+b.getAttribute("data-y"));});});
+          ids.forEach(function(id){document.getElementById(id).addEventListener("input",free);});
+          pick(5);
+        })();
+        </script>
         <section class="card">
           <h2>300万円の設備で起きること（例）</h2>
           <table>
