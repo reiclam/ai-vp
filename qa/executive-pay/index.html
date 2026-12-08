@@ -97,6 +97,17 @@
       main a:not([class]), article a:not([class]), .hero a:not([class]) { color:#8a6410; text-decoration:underline; text-underline-offset:3px; }
       footer a { color:#ffc94d; }
       @media (max-width:640px){ section.card,.answer{padding:20px;} .park-head .wrap{padding-top:10px;padding-bottom:10px;} }
+          .sim{border:2px solid var(--gold);background:#fff;padding:22px 24px;margin-bottom:20px}
+      .sim h2{font-size:21px;font-weight:900;color:var(--navy);margin:0 0 6px}
+      .sim .pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+      .sim .pick button{font:inherit;font-weight:700;font-size:14px;padding:10px 14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:0;cursor:pointer;min-height:44px}
+      .sim .pick button[aria-pressed=true]{background:var(--navy);color:#fff}
+      .sim table td.big{font-size:17px;font-weight:900;white-space:nowrap}
+      .sim details{margin-top:12px}.sim summary{cursor:pointer;font-weight:700;color:#8a6410}
+      .sim .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+      .sim label{font-size:13px;display:block}.sim input{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:0}
+      @media (max-width:640px){.sim .grid{grid-template-columns:1fr}}
+      @media (max-width:640px){.sim table,.sim tbody,.sim tr,.sim td{display:block;width:100%}.sim table tr:has(th){display:none}.sim tbody tr{border-bottom:1px solid var(--line);padding:8px 0}.sim td{border:0;padding:2px 8px;text-align:left!important;white-space:normal!important}.sim td.big{font-size:18px}.sim td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:#666;font-weight:400}}
     </style>
 <style>
       .page-photo { height: 172px; overflow: hidden; }
@@ -134,6 +145,61 @@
           <span class="a-label">答え</span>
           <p>適正額という<strong>正解の金額はありません</strong>。判断は3つの物差しで見ます。<strong>①会社に残る利益（来期の投資と備え）②耐久月数（売上が落ちても持つ期間）③会社の値段（収益ベース）</strong>。たとえば役員報酬を年600万円上げると営業利益は600万円減り、製造業なら値段の収益ベースは<strong>3,000万円</strong>分下がります（倍率5倍）。その下がり方を受け入れられるかが判断です。</p>
         </div>
+        <section class="sim" id="sim" aria-live="polite">
+          <h2>報酬を上げる額で、利益・値段・耐久はどう変わる？ タップ1回で</h2>
+          <p class="note" style="margin:0">売上3億円・粗利率30%・営業利益1,800万円・現預金3,600万円・製造業（倍率5倍）のまま、役員報酬を上げる額だけを変えた4例です。入力しなくても答えが出ます。このページの中だけで計算し、送信・保存しません。</p>
+          <div class="pick" id="simPick">
+            <button type="button" data-u="200" aria-pressed="false">+200万円</button>
+            <button type="button" data-u="400" aria-pressed="false">+400万円</button>
+            <button type="button" data-u="600" aria-pressed="true">+600万円</button>
+            <button type="button" data-u="900" aria-pressed="false">+900万円</button>
+          </div>
+          <p class="note" id="simPre" style="margin:0 0 6px"></p>
+          <table><tr><th>営業利益</th><th>値段・収益ベース</th><th>耐久月数（売上30%減）</th></tr><tbody id="simOut"></tbody></table>
+          <p class="note" style="margin:6px 0 0">営業利益＝変更前の営業利益−上げる額。値段・収益ベース＝営業利益×倍率（営業利益が0以下なら0）。耐久月数＝現預金÷（売上×粗利率×30%÷12−営業利益÷12）。借入返済・税・社会保険は含みません。推定・参考値で、将来の保証ではありません。</p>
+          <details><summary>自分の数字で計算する（任意）</summary>
+            <div class="grid">
+              <label>売上（万円）<input id="iS" type="number" inputmode="decimal" min="0" value="30000"></label>
+              <label>粗利率（%）<input id="iG" type="number" inputmode="decimal" min="0" max="100" value="30"></label>
+              <label>営業利益（万円）<input id="iO" type="number" inputmode="decimal" value="1800"></label>
+              <label>現預金（万円）<input id="iC" type="number" inputmode="decimal" min="0" value="3600"></label>
+              <label>倍率（倍）<input id="iM" type="number" inputmode="decimal" min="0" value="5"></label>
+              <label>上げる額（万円）<input id="iU" type="number" inputmode="decimal" min="0" value="600"></label>
+            </div>
+          </details>
+        </section>
+        <script>
+        (function(){
+          var out=document.getElementById("simOut"),pre=document.getElementById("simPre");
+          var ids=["iS","iG","iO","iC","iM","iU"];
+          function fmt(v){return Math.round(v).toLocaleString("ja-JP");}
+          function f1(v){return (Math.round(v*10)/10).toLocaleString("ja-JP",{minimumFractionDigits:1,maximumFractionDigits:1});}
+          function msg(t){out.innerHTML="<tr><td colspan=\"3\">"+t+"</td></tr>";}
+          function calc(S,G,O,C,M,U){
+            var op=O-U,val=op>0?op*M:0,def=(S*G/100*0.3-op)/12,dur;
+            if(def<=0)dur="赤字にならない（耐久月数は算出対象外）";
+            else if(!(C>0))dur="現預金が0のため、耐久は0か月";
+            else dur="約"+f1(C/def)+"か月";
+            out.innerHTML="<tr><td class=\"num\" data-l=\"営業利益\">"+fmt(op)+"万円</td><td class=\"num big\" data-l=\"値段・収益ベース\">"+(op>0?fmt(val)+"万円":"0万円（営業利益が0以下）")+"</td><td class=\"num\" data-l=\"耐久月数（売上30%減）\">"+dur+"</td></tr>";
+          }
+          function unpress(){[].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.setAttribute("aria-pressed","false");});}
+          function pick(u){
+            unpress();document.querySelector("#simPick button[data-u=\""+u+"\"]").setAttribute("aria-pressed","true");
+            pre.textContent="例：役員報酬を年"+u+"万円上げた場合";
+            [30000,30,1800,3600,5,u].forEach(function(x,i){document.getElementById(ids[i]).value=x;});
+            calc(30000,30,1800,3600,5,u);
+          }
+          function free(){
+            var v=ids.map(function(id){return parseFloat(document.getElementById(id).value);});
+            if(v.some(function(x){return !isFinite(x);})||v[0]<0||v[0]>1e9||v[1]<0||v[1]>100||Math.abs(v[2])>1e9||v[3]<0||v[3]>1e9||v[4]<0||v[4]>100||v[5]<0||v[5]>1e9){msg("数字を確かめてください（金額は万円、粗利率は0〜100%、倍率は0〜100）");return;}
+            unpress();pre.textContent="入力した数字での試算（このページの中だけで計算）";
+            calc.apply(null,v);
+          }
+          [].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.addEventListener("click",function(){pick(+b.getAttribute("data-u"));});});
+          ids.forEach(function(id){document.getElementById(id).addEventListener("input",free);});
+          pick(600);
+        })();
+        </script>
         <section class="card">
           <h2>物差し1〜3で見る（数字例）</h2>
           <p>前提：売上3億円・営業利益1,800万円・現預金3,600万円・粗利率30%・製造業の会社が、役員報酬を1,200万円から1,800万円へ上げる場合。</p>
