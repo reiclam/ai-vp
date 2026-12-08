@@ -97,6 +97,19 @@
       main a:not([class]), article a:not([class]), .hero a:not([class]) { color:#8a6410; text-decoration:underline; text-underline-offset:3px; }
       footer a { color:#ffc94d; }
       @media (max-width:640px){ section.card,.answer{padding:20px;} .park-head .wrap{padding-top:10px;padding-bottom:10px;} }
+    
+
+    .sim{border:2px solid var(--gold);background:#fff;padding:22px 24px;margin-bottom:20px}
+.sim h2{font-size:21px;font-weight:900;color:var(--navy);margin:0 0 6px}
+.sim .pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sim .pick button{font:inherit;font-weight:700;font-size:14px;padding:10px 14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:0;cursor:pointer;min-height:44px}
+.sim .pick button[aria-pressed=true]{background:var(--navy);color:#fff}
+.sim table td.big{font-size:17px;font-weight:900;white-space:nowrap}
+.sim details{margin-top:12px}.sim summary{cursor:pointer;font-weight:700;color:#8a6410}
+.sim .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.sim label{font-size:13px;display:block}.sim input{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:0}
+@media (max-width:640px){.sim .grid{grid-template-columns:1fr}}
+@media (max-width:640px){.sim table,.sim tbody,.sim tr,.sim td{display:block;width:100%}.sim table tr:has(th){display:none}.sim tbody tr{border-bottom:1px solid var(--line);padding:8px 0}.sim td{border:0;padding:2px 8px;text-align:left!important;white-space:normal!important}.sim td.big{font-size:18px}.sim td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:#666;font-weight:400}}
     </style>
 <style>
       .page-photo { height: 172px; overflow: hidden; }
@@ -134,6 +147,56 @@
           <span class="a-label">答え</span>
           <p>社員1人の年間総コストは、<strong>給与・賞与の合計＋会社負担分</strong>です。月給30万円・賞与2ヶ月分の例では、給与・賞与は年420万円、会社負担分はその<strong>約15%＝約63万円</strong>、合計は<strong>約483万円</strong>になります。給料だけを見て採用を決めると、年間で60万円以上読みがずれます。</p>
         </div>
+
+        <section class="sim" id="sim" aria-live="polite">
+          <h2>月給別に、1人の年間総コストはいくら？ タップ1回で</h2>
+          <p class="note" style="margin:0">賞与2ヶ月分・会社負担15%の例で、月給だけを変えた4例です。数字は入力しなくても答えが出ます。このページの中だけで計算し、送信・保存しません。</p>
+          <div class="pick" id="simPick">
+            <button type="button" data-s="20" aria-pressed="false">月給20万円</button>
+            <button type="button" data-s="30" aria-pressed="true">月給30万円</button>
+            <button type="button" data-s="40" aria-pressed="false">月給40万円</button>
+            <button type="button" data-s="60" aria-pressed="false">月給60万円</button>
+          </div>
+          <p class="note" id="simPre" style="margin:0 0 6px"></p>
+          <table><tr><th>給与・賞与（年）</th><th>会社負担分（年）</th><th>年間総コスト</th></tr><tbody id="simOut"></tbody></table>
+          <p class="note" style="margin:6px 0 0">年間総コスト＝月給×(12＋賞与月数)×(1＋会社負担率)。会社負担率は料率・年齢・業種で変わる目安です。備品・教育期間などは含まない簡易試算です。</p>
+          <details><summary>自分の数字で計算する（任意）</summary>
+            <div class="grid">
+              <label>月給（万円）<input id="iM" type="number" inputmode="decimal" min="0" value="30"></label>
+              <label>賞与（月給の何ヶ月分）<input id="iB" type="number" inputmode="decimal" min="0" value="2"></label>
+              <label>会社負担率（%）<input id="iR" type="number" inputmode="decimal" min="0" value="15"></label>
+            </div>
+          </details>
+        </section>
+        <script>
+        (function(){
+          var B0=2,R0=15;
+          var out=document.getElementById("simOut"),pre=document.getElementById("simPre");
+          function fmt(v){return Math.round(v).toLocaleString("ja-JP");}
+          function msg(t){out.innerHTML="<tr><td colspan=\"3\">"+t+"</td></tr>";}
+          function calc(M,B,R){
+            var pay=M*(12+B),add=pay*R/100,cost=pay+add;
+            out.innerHTML="<tr><td class=\"num\" data-l=\"給与・賞与（年）\">"+fmt(pay)+"万円</td><td class=\"num\" data-l=\"会社負担分（年）\">"+fmt(add)+"万円</td><td class=\"num big\" data-l=\"年間総コスト\">"+fmt(cost)+"万円</td></tr>";
+          }
+          function unpress(){[].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.setAttribute("aria-pressed","false");});}
+          function pick(m){
+            unpress();document.querySelector("#simPick button[data-s=\""+m+"\"]").setAttribute("aria-pressed","true");
+            pre.textContent="例：月給"+m+"万円・賞与"+B0+"ヶ月分・会社負担"+R0+"%";
+            document.getElementById("iM").value=m;document.getElementById("iB").value=B0;document.getElementById("iR").value=R0;
+            calc(m,B0,R0);
+          }
+          function free(){
+            var M=parseFloat(document.getElementById("iM").value),B=parseFloat(document.getElementById("iB").value),R=parseFloat(document.getElementById("iR").value);
+            if(!(M>=0&&M<=100000)||!(B>=0&&B<=100)||!(R>=0&&R<=200)){msg("数字を確かめてください（月給は0〜10万（万円）、賞与は0〜100ヶ月、会社負担率は0〜200%）");return;}
+            unpress();pre.textContent="入力した数字での試算（このページの中だけで計算）";
+            calc(M,B,R);
+          }
+          [].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.addEventListener("click",function(){pick(+b.getAttribute("data-s"));});});
+          ["iM","iB","iR"].forEach(function(id){document.getElementById(id).addEventListener("input",free);});
+          pick(30);
+        })();
+        </script>
+
         <section class="card">
           <h2>会社負担分の内訳（月給30万円の例）</h2>
           <table>
