@@ -97,6 +97,17 @@
       main a:not([class]), article a:not([class]), .hero a:not([class]) { color:#8a6410; text-decoration:underline; text-underline-offset:3px; }
       footer a { color:#ffc94d; }
       @media (max-width:640px){ section.card,.answer{padding:20px;} .park-head .wrap{padding-top:10px;padding-bottom:10px;} }
+    .sim{border:2px solid var(--gold);background:#fff;padding:22px 24px;margin-bottom:20px}
+.sim h2{font-size:21px;font-weight:900;color:var(--navy);margin:0 0 6px}
+.sim .pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sim .pick button{font:inherit;font-weight:700;font-size:14px;padding:10px 14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:0;cursor:pointer;min-height:44px}
+.sim .pick button[aria-pressed=true]{background:var(--navy);color:#fff}
+.sim table td.big{font-size:17px;font-weight:900;white-space:nowrap}
+.sim details{margin-top:12px}.sim summary{cursor:pointer;font-weight:700;color:#8a6410}
+.sim .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.sim label{font-size:13px;display:block}.sim input{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:0}
+@media (max-width:640px){.sim .grid{grid-template-columns:1fr}}
+@media (max-width:640px){.sim table,.sim tbody,.sim tr,.sim td{display:block;width:100%}.sim table tr:has(th){display:none}.sim tbody tr{border-bottom:1px solid var(--line);padding:8px 0}.sim td{border:0;padding:2px 8px;text-align:left!important;white-space:normal!important}.sim td.big{font-size:18px}.sim td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:#666;font-weight:400}}
     </style>
   <style>
       .page-photo { height: 172px; overflow: hidden; }
@@ -135,6 +146,60 @@
           <span class="a-label">答え</span>
           <p>計算式は、<strong>必要売上 ＝ 年間人件費総額 ÷ 粗利率</strong>です。たとえば月給30万円の人を雇うと、賞与と社会保険料などの会社負担を合わせて、年間総コストは約500万円（前提つきの例示です）。粗利率30%の会社なら、500万円 ÷ 30% ＝ <strong>約1,667万円</strong>の売上が増えて初めて、その人の人件費を粗利でまかなえます。</p>
         </div>
+
+        <section class="sim" id="sim" aria-live="polite">
+          <h2>1人雇うのに、いくら売上が必要？ タップ1回で</h2>
+          <p class="note" style="margin:0">月給30万円・賞与2ヶ月分・会社負担15%（年間総コスト約483万円）の例で、自社の粗利率だけを変えた4例です。数字は入力しなくても答えが出ます。このページの中だけで計算し、送信・保存しません。</p>
+          <div class="pick" id="simPick">
+            <button type="button" data-s="20" aria-pressed="false">粗利率20%</button>
+            <button type="button" data-s="30" aria-pressed="true">粗利率30%</button>
+            <button type="button" data-s="50" aria-pressed="false">粗利率50%</button>
+            <button type="button" data-s="70" aria-pressed="false">粗利率70%</button>
+          </div>
+          <p class="note" id="simPre" style="margin:0 0 6px"></p>
+          <table><tr><th>年間総コスト</th><th>必要な売上</th><th>人件費の何倍か</th></tr><tbody id="simOut"></tbody></table>
+          <p class="note" style="margin:6px 0 0">年間総コスト＝月給×(12＋賞与月数)×(1＋会社負担率)。必要売上＝年間総コスト÷粗利率。備品・教育期間中の生産性などは含まない簡易試算です。下の解説は総コストを約500万円に丸めた例のため、ここでの粗利率30%の約1,610万円（483万円÷30%）とは丸めの分だけ差があります。</p>
+          <details><summary>自分の数字で計算する（任意）</summary>
+            <div class="grid">
+              <label>月給（万円）<input id="iM" type="number" inputmode="decimal" min="0" value="30"></label>
+              <label>賞与（月給の何ヶ月分）<input id="iB" type="number" inputmode="decimal" min="0" value="2"></label>
+              <label>会社負担率（%）<input id="iR" type="number" inputmode="decimal" min="0" value="15"></label>
+              <label>粗利率（%）<input id="iG" type="number" inputmode="decimal" min="0" value="30"></label>
+            </div>
+          </details>
+        </section>
+        <script>
+        (function(){
+          var M0=30,B0=2,R0=15;
+          var out=document.getElementById("simOut"),pre=document.getElementById("simPre");
+          function fmt(v){return Math.round(v).toLocaleString("ja-JP");}
+          function msg(t){out.innerHTML="<tr><td colspan=\"3\">"+t+"</td></tr>";}
+          function calc(M,B,R,G){
+            var cost=M*(12+B)*(1+R/100);
+            if(!(G>0)){out.innerHTML="<tr><td class=\"num big\" data-l=\"年間総コスト\">"+fmt(cost)+"万円</td><td data-l=\"必要な売上\">粗利率が0%以下では、売上を増やしても人件費をまかなえません</td><td data-l=\"人件費の何倍か\">─</td></tr>";return;}
+            var need=cost/(G/100);
+            var x=need/(M*12);
+            var xs=M>0?"月給の年額の約"+x.toFixed(1)+"倍":"─";
+            out.innerHTML="<tr><td class=\"num big\" data-l=\"年間総コスト\">"+fmt(cost)+"万円</td><td class=\"num big\" data-l=\"必要な売上\">"+fmt(need)+"万円</td><td data-l=\"人件費の何倍か\">"+xs+"（総コストの約"+(100/G).toFixed(1)+"倍）</td></tr>";
+          }
+          function unpress(){[].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.setAttribute("aria-pressed","false");});}
+          function pick(g){
+            unpress();document.querySelector("#simPick button[data-s=\""+g+"\"]").setAttribute("aria-pressed","true");
+            pre.textContent="例：月給"+M0+"万円・賞与"+B0+"ヶ月分・会社負担"+R0+"%・粗利率"+g+"%";
+            document.getElementById("iM").value=M0;document.getElementById("iB").value=B0;document.getElementById("iR").value=R0;document.getElementById("iG").value=g;
+            calc(M0,B0,R0,g);
+          }
+          function free(){
+            var M=parseFloat(document.getElementById("iM").value),B=parseFloat(document.getElementById("iB").value),R=parseFloat(document.getElementById("iR").value),G=parseFloat(document.getElementById("iG").value);
+            if(!(M>=0&&M<=100000)||!(B>=0&&B<=100)||!(R>=0&&R<=200)||!(G>=-1000&&G<=100)){msg("数字を確かめてください（月給は0〜10万（万円）、賞与は0〜100ヶ月、会社負担率は0〜200%、粗利率は100%以下）");return;}
+            unpress();pre.textContent="入力した数字での試算（このページの中だけで計算）";
+            calc(M,B,R,G);
+          }
+          [].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.addEventListener("click",function(){pick(+b.getAttribute("data-s"));});});
+          ["iM","iB","iR","iG"].forEach(function(id){document.getElementById(id).addEventListener("input",free);});
+          pick(30);
+        })();
+        </script>
 
         <section class="card">
           <h2>算式と前提</h2>
