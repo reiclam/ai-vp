@@ -97,6 +97,17 @@
       main a:not([class]), article a:not([class]), .hero a:not([class]) { color:#8a6410; text-decoration:underline; text-underline-offset:3px; }
       footer a { color:#ffc94d; }
       @media (max-width:640px){ section.card,.answer{padding:20px;} .park-head .wrap{padding-top:10px;padding-bottom:10px;} }
+    .sim{border:2px solid var(--gold);background:#fff;padding:22px 24px;margin-bottom:20px}
+.sim h2{font-size:21px;font-weight:900;color:var(--navy);margin:0 0 6px}
+.sim .pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sim .pick button{font:inherit;font-weight:700;font-size:14px;padding:10px 14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:0;cursor:pointer;min-height:44px}
+.sim .pick button[aria-pressed=true]{background:var(--navy);color:#fff}
+.sim table td.big{font-size:17px;font-weight:900;white-space:nowrap}
+.sim details{margin-top:12px}.sim summary{cursor:pointer;font-weight:700;color:#8a6410}
+.sim .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.sim label{font-size:13px;display:block}.sim input{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:0}
+@media (max-width:640px){.sim .grid{grid-template-columns:1fr}}
+@media (max-width:640px){.sim table,.sim tbody,.sim tr,.sim td{display:block;width:100%}.sim table tr:has(th){display:none}.sim tbody tr{border-bottom:1px solid var(--line);padding:8px 0}.sim td{border:0;padding:2px 8px;text-align:left!important;white-space:normal!important}.sim td.big{font-size:18px}.sim td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:#666;font-weight:400}}
     </style>
   <style>
       .page-photo { height: 172px; overflow: hidden; }
@@ -135,6 +146,62 @@
           <span class="a-label">答え</span>
           <p>売上1億円の会社が5%値上げして、売れる数量が変わらなければ、増収分は<strong>500万円</strong>。値上げ分には原価がかからないため、この500万円はほぼそのまま利益の増加になります。数量が3%減った場合は、原価率60%なら利益は<strong>約365万円</strong>の増加です。売上が少し減っても利益が増える場合があるのは、減った数量分の原価も一緒に減るからです。</p>
         </div>
+
+        <section class="sim" id="sim" aria-live="polite">
+          <h2>値上げして数量が減ると、利益はいくら変わる？ タップ1回で</h2>
+          <p class="note" style="margin:0">売上1億円・原価率60%・値上げ5%の例で、売れる数量の減り方だけを変えた4例です。数字は入力しなくても答えが出ます。このページの中だけで計算し、送信・保存しません。</p>
+          <div class="pick" id="simPick">
+            <button type="button" data-s="0" aria-pressed="true">数量そのまま</button>
+            <button type="button" data-s="3" aria-pressed="false">数量3%減</button>
+            <button type="button" data-s="8" aria-pressed="false">数量8%減</button>
+            <button type="button" data-s="12" aria-pressed="false">数量12%減</button>
+          </div>
+          <p class="note" id="simPre" style="margin:0 0 6px"></p>
+          <table><tr><th>値上げ後の売上</th><th>粗利の増減</th><th>値上げは得か</th></tr><tbody id="simOut"></tbody></table>
+          <p class="note" style="margin:6px 0 0">粗利の増減＝売上×(1−数量減)×(1＋値上げ率−原価率)−売上×(1−原価率)。売上に連動する費用・他の費用の変化は含まない簡易試算です。</p>
+          <details><summary>自分の数字で計算する（任意）</summary>
+            <div class="grid">
+              <label>売上（万円）<input id="iS" type="number" inputmode="decimal" min="0" value="10000"></label>
+              <label>値上げ率（%）<input id="iP" type="number" inputmode="decimal" value="5"></label>
+              <label>原価率（%）<input id="iC" type="number" inputmode="decimal" min="0" value="60"></label>
+              <label>数量の減少（%）<input id="iD" type="number" inputmode="decimal" min="0" value="3"></label>
+            </div>
+          </details>
+        </section>
+        <script>
+        (function(){
+          var S0=10000,P0=5,C0=60;
+          var out=document.getElementById("simOut"),pre=document.getElementById("simPre");
+          function fmt(v){return Math.round(v).toLocaleString("ja-JP");}
+          function msg(t){out.innerHTML="<tr><td colspan=\"3\">"+t+"</td></tr>";}
+          function calc(S,P,C,D){
+            var p=P/100,c=C/100,d=D/100,ns=S*(1+p)*(1-d),g=S*(1-d)*(1+p-c)-S*(1-c);
+            var gs=(g>=0?"＋":"−")+(Math.abs(g)>0&&Math.abs(g)<1?Math.abs(g).toFixed(2):fmt(Math.abs(g)))+"万円";
+            var j;
+            if(g>0)j="得（粗利が増える）";else if(g<0)j="損（粗利が減る）";else j="変わらない";
+            var m=1+p-c,be=m>0&&c<1?(1-(1-c)/m)*100:null;
+            if(be!==null&&be>0)j+="。粗利が増えるのは数量の減りが約"+be.toFixed(1)+"%まで";
+            else if(be!==null)j+="。この条件では値上げで粗利は増えません";
+            out.innerHTML="<tr><td class=\"num big\" data-l=\"値上げ後の売上\">"+fmt(ns)+"万円</td><td class=\"num big\" data-l=\"粗利の増減\">"+gs+"</td><td data-l=\"値上げは得か\">"+j+"</td></tr>";
+          }
+          function unpress(){[].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.setAttribute("aria-pressed","false");});}
+          function pick(i){
+            unpress();document.querySelector("#simPick button[data-s=\""+i+"\"]").setAttribute("aria-pressed","true");
+            pre.textContent="例：売上"+fmt(S0)+"万円・値上げ"+P0+"%・原価率"+C0+"%・数量"+(i?i+"%減":"そのまま");
+            document.getElementById("iS").value=S0;document.getElementById("iP").value=P0;document.getElementById("iC").value=C0;document.getElementById("iD").value=i;
+            calc(S0,P0,C0,i);
+          }
+          function free(){
+            var S=parseFloat(document.getElementById("iS").value),P=parseFloat(document.getElementById("iP").value),C=parseFloat(document.getElementById("iC").value),D=parseFloat(document.getElementById("iD").value),LIM=10000000;
+            if(!(S>=0&&S<=LIM)||!(P>=-100&&P<=1000)||!(C>=0&&C<=1000)||!(D>=0&&D<=100)){msg("数字を確かめてください（売上は0以上1,000万（万円）以下、値上げ率は−100〜1,000%、原価率は0〜1,000%、数量の減少は0〜100%）");return;}
+            unpress();pre.textContent="入力した数字での試算（このページの中だけで計算）";
+            calc(S,P,C,D);
+          }
+          [].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.addEventListener("click",function(){pick(+b.getAttribute("data-s"));});});
+          ["iS","iP","iC","iD"].forEach(function(id){document.getElementById(id).addEventListener("input",free);});
+          pick(0);
+        })();
+        </script>
 
         <section class="card">
           <h2>なぜ値上げ分が、利益に直結するのか</h2>
