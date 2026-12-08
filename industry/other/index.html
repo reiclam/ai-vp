@@ -25,7 +25,9 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-KF66MK5DKL');
+  try{if(location.search.indexOf('internal=1')>-1)localStorage.setItem('aivp_internal','1');if(location.search.indexOf('internal=0')>-1)localStorage.removeItem('aivp_internal');}catch(e){}
+  var __aivpInt=false;try{__aivpInt=localStorage.getItem('aivp_internal')==='1';}catch(e){}
+  gtag('config', 'G-KF66MK5DKL', __aivpInt?{traffic_type:'internal'}:{});
   var _helpedFired = {};
   function fireHelped(actionType){ if (_helpedFired[actionType]) return; _helpedFired[actionType] = true; gtag('event', 'helped_action', { site: 'ai-fukushacho-park', action_type: actionType }); }
   gtag('event', 'industry_page_viewed', { industry_key: 'other' });

@@ -10,7 +10,9 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-KF66MK5DKL');
+  try{if(location.search.indexOf('internal=1')>-1)localStorage.setItem('aivp_internal','1');if(location.search.indexOf('internal=0')>-1)localStorage.removeItem('aivp_internal');}catch(e){}
+  var __aivpInt=false;try{__aivpInt=localStorage.getItem('aivp_internal')==='1';}catch(e){}
+  gtag('config', 'G-KF66MK5DKL', __aivpInt?{traffic_type:'internal'}:{});
 </script>
 <script type="application/ld+json">
 {
@@ -100,15 +102,25 @@
   <h1>当たった改善も、外れた仮説も、全部ここに。</h1>
   <p>「こうすれば見つけてもらえるはず」と考えて変え、結果がどうだったか。回転ごとに、仮説・やったこと・結果の順で書いています。最終更新：2026年12月8日。</p>
   <div class="tally">
-    <div><b>45</b><span>記録した回転（R1〜R45）</span></div>
+    <div><b>46</b><span>記録した回転（R1〜R46）</span></div>
     <div><b>0</b><span>「成果が出た」と確認できた回転</span></div>
     <div><b>6</b><span>外れた・誤りだった・未達の記録</span></div>
-    <div><b>43</b><span>結果待ち（期限つき）</span></div>
+    <div><b>44</b><span>結果待ち（期限つき）</span></div>
   </div>
   <p class="note">数字は、このページの記録を数えたものです。AIの回答に出た数・訪問数などの成果は、各回転の中に書いています。</p>
 </div></div>
 
 <main><div class="wrap">
+
+<section class="rot">
+  <div class="meta">回転R46 ／ 2026年12月8日</div>
+  <h2>制作側のアクセスに印を付ける仕組みを入れた</h2>
+  <dl>
+  <div class="row"><dt>仮説</dt><dd>訪問数34には、制作側の確認アクセスが混ざっている。全ページに「制作側の印」を付けられるようにすれば、本当の訪問数を切り分けられる。</dd></div>
+  <div class="row"><dt>やったこと</dt><dd>公開84ページすべてに、制作側の端末だけが印を付ける仕組みを追加した。訪問者の情報は何も集めず、印の有無だけをアクセス解析に伝える。手元の確認では、印あり・なし・解除の3通りが想定どおり動いた。</dd></div>
+  <div class="row"><dt>結果</dt><dd><span class="badge wait">判定待ち</span>印は付けられるようになったが、解析画面で印のついたアクセスを除外する設定は、まだ行っていない（設定に必要な権限の確認が先）。それまで訪問数は「制作側のテストを含む可能性がある数字」のままです。</dd></div>
+  </dl>
+</section>
 
 <section class="rot">
   <div class="meta">回転R45 ／ 2026年12月8日</div>
