@@ -110,6 +110,19 @@
       @media (max-width: 640px) { .hanko { width: 50px; height: 50px; } .hanko > span { font-size: 10px; } }
     </style>
   <link rel="stylesheet" href="../../assets/standard-r13.css" />
+<style>
+.sim{border:2px solid var(--gold);background:#fff;padding:22px 24px;margin-bottom:20px}
+.sim h2{font-size:21px;font-weight:900;color:var(--navy);margin:0 0 6px}
+.sim .pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sim .pick button{font:inherit;font-weight:700;font-size:14px;padding:10px 14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:0;cursor:pointer;min-height:44px}
+.sim .pick button[aria-pressed=true]{background:var(--navy);color:#fff}
+.sim table td.big{font-size:17px;font-weight:900;white-space:nowrap}
+.sim details{margin-top:12px}.sim summary{cursor:pointer;font-weight:700;color:#8a6410}
+.sim .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.sim label{font-size:13px;display:block}.sim input{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:0}
+@media (max-width:640px){.sim .grid{grid-template-columns:1fr}}
+@media (max-width:640px){.sim table,.sim tbody,.sim tr,.sim td{display:block;width:100%}.sim table tr:has(th){display:none}.sim tbody tr{border-bottom:1px solid var(--line);padding:8px 0}.sim td{border:0;padding:2px 8px;text-align:left!important;white-space:normal!important}.sim td.big{font-size:18px}.sim td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:#666;font-weight:400}}
+</style>
 </head>
   <body>
     <header class="park-head">
@@ -135,6 +148,57 @@
           <span class="a-label">答え</span>
           <p>借金が多いと、<strong>純資産ベース（＝自己資本）の値段は小さくなります</strong>。自己資本は「総資産 − 負債」なので、借入金が増えた分だけ自己資本が薄くなるためです。一方、<strong>収益ベース（営業利益×業種倍率）は借金の額では変わりません</strong>。当サイトでは2方式を並べて幅で出すため、借金の多い会社では純資産ベースが下がり、幅の下限が下がります。</p>
         </div>
+
+        <section class="sim" id="sim" aria-live="polite">
+          <h2>借金が増えると、自己資本はいくら減る？ タップ1回で</h2>
+          <p class="note" style="margin:0">総資産3億円・その他の負債6,000万円は同じで、借入金だけを変えた3例です。数字は入力しなくても答えが出ます。このページの中だけで計算し、送信・保存しません。</p>
+          <div class="pick" id="simPick">
+            <button type="button" data-s="0" aria-pressed="true">借入3,000万円</button>
+            <button type="button" data-s="1" aria-pressed="false">借入9,000万円</button>
+            <button type="button" data-s="2" aria-pressed="false">借入1億8,000万円</button>
+          </div>
+          <p class="note" id="simPre" style="margin:0 0 6px"></p>
+          <table><tr><th>自己資本（純資産ベース）</th><th>借入依存度</th><th>経営タイプの目安（40%以上）</th></tr><tbody id="simOut"></tbody></table>
+          <p class="note" style="margin:6px 0 0">自己資本＝総資産−負債。借入依存度＝借入金÷総資産。含み損益・簿外債務を含まない簡易試算です。</p>
+          <details><summary>自分の数字で計算する（任意）</summary>
+            <div class="grid">
+              <label>総資産（万円）<input id="iA" type="number" inputmode="decimal" min="0" value="30000"></label>
+              <label>借入金（万円）<input id="iB" type="number" inputmode="decimal" min="0" value="9000"></label>
+              <label>その他の負債（万円）<input id="iO" type="number" inputmode="decimal" min="0" value="6000"></label>
+            </div>
+          </details>
+        </section>
+        <script>
+        (function(){
+          var SC=[3000,9000,18000],A0=30000,O0=6000;
+          var out=document.getElementById("simOut"),pre=document.getElementById("simPre");
+          function fmt(v){return Math.round(v).toLocaleString("ja-JP");}
+          function msg(t){out.innerHTML="<tr><td colspan=\"3\">"+t+"</td></tr>";}
+          function calc(A,B,O){
+            if(A===0){msg("総資産が0のときは、借入依存度は計算できません");return;}
+            var e=A-B-O,r=B/A*100,rt=((r<40&&r.toFixed(1)==="40.0")?r.toFixed(3):r.toFixed(1))+"%";
+            var j=r>=40?"40%以上（「一発逆転の挑戦者」の条件の1つに当たります）":"40%未満";
+            var es=e<0?"債務超過（"+fmt(e)+"万円）":fmt(e)+"万円";
+            out.innerHTML="<tr><td class=\"num big\" data-l=\"自己資本（純資産ベース）\">"+es+"</td><td class=\"num big\" data-l=\"借入依存度\">"+rt+"</td><td data-l=\"経営タイプの目安\">"+j+"</td></tr>";
+          }
+          function unpress(){[].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.setAttribute("aria-pressed","false");});}
+          function pick(i){
+            unpress();document.querySelector("#simPick button[data-s=\""+i+"\"]").setAttribute("aria-pressed","true");
+            pre.textContent="例：総資産"+fmt(A0)+"万円・借入金"+fmt(SC[i])+"万円・その他の負債"+fmt(O0)+"万円";
+            document.getElementById("iA").value=A0;document.getElementById("iB").value=SC[i];document.getElementById("iO").value=O0;
+            calc(A0,SC[i],O0);
+          }
+          function free(){
+            var A=parseFloat(document.getElementById("iA").value),B=parseFloat(document.getElementById("iB").value),O=parseFloat(document.getElementById("iO").value),LIM=10000000;
+            if(!(A>=0&&A<=LIM)||!(B>=0&&B<=LIM)||!(O>=0&&O<=LIM)){msg("数字を確かめてください（0以上、1,000万（万円）以下の範囲）");return;}
+            unpress();pre.textContent="入力した数字での試算（このページの中だけで計算）";
+            calc(A,B,O);
+          }
+          [].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.addEventListener("click",function(){pick(+b.getAttribute("data-s"));});});
+          ["iA","iB","iO"].forEach(function(id){document.getElementById(id).addEventListener("input",free);});
+          pick(0);
+        })();
+        </script>
 
         <section class="card">
           <h2>具体例 ─ 総資産3億円、借入金だけが違う2社</h2>
