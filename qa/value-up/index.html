@@ -109,7 +109,20 @@
       .hanko > span { display: block; font-size: 11.5px; letter-spacing: .03em; }
       @media (max-width: 640px) { .hanko { width: 50px; height: 50px; } .hanko > span { font-size: 10px; } }
     </style>
-  <link rel="stylesheet" href="../../assets/standard-r13.css" />
+  <style>
+              .sim{border:2px solid var(--gold);background:#fff;padding:22px 24px;margin-bottom:20px}
+      .sim h2{font-size:21px;font-weight:900;color:var(--navy);margin:0 0 6px}
+      .sim .pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+      .sim .pick button{font:inherit;font-weight:700;font-size:14px;padding:10px 14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:0;cursor:pointer;min-height:44px}
+      .sim .pick button[aria-pressed=true]{background:var(--navy);color:#fff}
+      .sim table td.big{font-size:17px;font-weight:900;white-space:nowrap}
+      .sim details{margin-top:12px}.sim summary{cursor:pointer;font-weight:700;color:#8a6410}
+      .sim .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+      .sim label{font-size:13px;display:block}.sim input{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:0}
+      @media (max-width:640px){.sim .grid{grid-template-columns:1fr}}
+      @media (max-width:640px){.sim table,.sim tbody,.sim tr,.sim td{display:block;width:100%}.sim table tr:has(th){display:none}.sim tbody tr{border-bottom:1px solid var(--line);padding:8px 0}.sim td{border:0;padding:2px 8px;text-align:left!important;white-space:normal!important}.sim td.big{font-size:18px}.sim td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:#666;font-weight:400}}
+    </style>
+<link rel="stylesheet" href="../../assets/standard-r13.css" />
 </head>
   <body>
     <header class="park-head">
@@ -136,7 +149,56 @@
           <p>会社の値段を上げる順番は、<strong>①営業利益率を上げる ②利益を自己資本に積む ③借入依存度を下げる</strong>、です。理由は値段の決まり方にあります。収益ベースは<strong>営業利益×業種倍率</strong>なので、売上3億円・製造業（倍率5倍）では利益率1ポイントの改善＝営業利益300万円増が、そのまま<strong>値段1,500万円分</strong>になります。純資産ベースは自己資本そのものなので、利益を内部に残すほど上がります。</p>
         </div>
 
-        <section class="card">
+                <section class="sim" id="sim" aria-live="polite">
+          <h2>利益率を上げると、会社の値段はいくら動く？ タップ1回で</h2>
+          <p class="note" style="margin:0">売上3億円・製造業（倍率5倍）のまま、利益率の改善幅だけを変えた4例です。入力しなくても答えが出ます。このページの中だけで計算し、送信・保存しません。</p>
+          <div class="pick" id="simPick">
+            <button type="button" data-a="0.5" aria-pressed="false">+0.5ポイント</button>
+            <button type="button" data-a="1" aria-pressed="true">+1ポイント</button>
+            <button type="button" data-a="2" aria-pressed="false">+2ポイント</button>
+            <button type="button" data-a="3" aria-pressed="false">+3ポイント</button>
+          </div>
+          <p class="note" id="simPre" style="margin:0 0 6px"></p>
+          <table><tr><th>営業利益の増え方</th><th>収益ベースの値段の増え方</th><th>純資産ベースへの効き方</th></tr><tbody id="simOut"></tbody></table>
+          <p class="note" style="margin:6px 0 0">営業利益の増加＝売上×改善ポイント÷100。値段の増加＝営業利益の増加×業種倍率（収益ベース）。売上と費用の他の項目は変わらない単純化です。利益が自己資本に残る分だけ純資産ベースも上がりますが、残る額は税金・配当で変わります。倍率5倍は例示で、実際の値段は資産の実態・利益の継続性・買い手の事情で変わります。推定・参考値で、将来の保証ではありません。</p>
+          <details><summary>自分の数字で計算する（任意）</summary>
+            <div class="grid">
+              <label>売上（万円）<input id="iS" type="number" inputmode="decimal" min="0" value="30000"></label>
+              <label>倍率（倍）<input id="iM" type="number" inputmode="decimal" min="0" value="5"></label>
+              <label>改善幅（ポイント）<input id="iP" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="1"></label>
+            </div>
+          </details>
+        </section>
+        <script>
+        (function(){
+          var out=document.getElementById("simOut"),pre=document.getElementById("simPre");
+          var ids=["iS","iM","iP"];
+          function fmt(v){return (Math.round(v*10)/10).toLocaleString("ja-JP");}
+          function msg(t){out.innerHTML="<tr><td colspan=\"3\">"+t+"</td></tr>";}
+          function calc(S,M,P){
+            if(!(S>0)||!(P>0)||!(M>0)){msg("売上・倍率・改善幅のどれかが0のため、値段は動きません。");return;}
+            var d=S*P/100;
+            out.innerHTML="<tr><td class=\"num\" data-l=\"営業利益の増え方\">約+"+fmt(d)+"万円</td><td class=\"num big\" data-l=\"収益ベースの値段の増え方\">約+"+fmt(d*M)+"万円</td><td class=\"num\" data-l=\"純資産ベースへの効き方\">残した利益の分だけ上がる</td></tr>";
+          }
+          function unpress(){[].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.setAttribute("aria-pressed","false");});}
+          function pick(a){
+            unpress();document.querySelector("#simPick button[data-a=\""+a+"\"]").setAttribute("aria-pressed","true");
+            pre.textContent="例：売上3億円・倍率5倍・利益率+"+a+"ポイント";
+            document.getElementById("iS").value=30000;document.getElementById("iM").value=5;document.getElementById("iP").value=a;
+            calc(30000,5,a);
+          }
+          function free(){
+            var v=ids.map(function(id){return parseFloat(document.getElementById(id).value);});
+            if(!(v[0]>=0&&v[0]<=1e9)||!(v[1]>=0&&v[1]<=100)||!(v[2]>=0&&v[2]<=100)){msg("数字を確かめてください（売上は0以上の万円、倍率は0〜100、改善幅は0〜100ポイント）");return;}
+            unpress();pre.textContent="入力した数字での試算（このページの中だけで計算）";
+            calc(v[0],v[1],v[2]);
+          }
+          [].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.addEventListener("click",function(){pick(b.getAttribute("data-a"));});});
+          ids.forEach(function(id){document.getElementById(id).addEventListener("input",free);});
+          pick("1");
+        })();
+        </script>
+<section class="card">
           <h2>値段の2方式から逆算する</h2>
           <div class="formula">純資産ベース ＝ 自己資本 ／ 収益ベース ＝ 営業利益 × 業種倍率（<a href="../../basis/#value">計算根拠</a>）</div>
           <table>
