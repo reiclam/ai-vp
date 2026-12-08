@@ -29,11 +29,12 @@
 - 更新記録（仮説・やったこと・結果。外れも全件公開）：https://ai-vp.com/updates/
 - 勝ち目診断（事業アイデアの勝ち目を3者のAIと藤井が判定）：https://ai-vp.com/kachime/
 
-## 社長の疑問に答えるページ（Q&A、全48問。一覧：https://ai-vp.com/qa/）
+## 社長の疑問に答えるページ（Q&A、全49問。一覧：https://ai-vp.com/qa/）
 
 ### 会社はいくらで売れる？（会社の値段）
 - うちの会社は、いくらで売れる？：https://ai-vp.com/qa/company-value/
 - 企業価値を、無料で計算する方法は？：https://ai-vp.com/qa/free-valuation/
+- 無料の経営診断ツールを、比べると？：https://ai-vp.com/qa/free-diagnosis-tools/
 - 「年買法」って何？ 何年分で計算するの？：https://ai-vp.com/qa/nenbai-method/
 - 赤字の会社でも、値段はつく？：https://ai-vp.com/qa/red-company-value/
 - 借金が多いと、会社の値段はどうなる？：https://ai-vp.com/qa/debt-and-value/
