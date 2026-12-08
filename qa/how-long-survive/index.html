@@ -110,6 +110,18 @@
       @media (max-width: 640px) { .hanko { width: 50px; height: 50px; } .hanko > span { font-size: 10px; } }
     </style>
 <link rel="stylesheet" href="../../assets/standard-r13.css" />
+<style>
+.sim{border:2px solid var(--gold);background:#fff;padding:22px 24px;margin-bottom:20px}
+.sim h2{font-size:21px;font-weight:900;color:var(--navy);margin:0 0 6px}
+.sim .pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sim .pick button{font:inherit;font-weight:700;font-size:14px;padding:10px 14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:0;cursor:pointer;min-height:44px}
+.sim .pick button[aria-pressed=true]{background:var(--navy);color:#fff}
+.sim table td.big{font-size:17px;font-weight:900;white-space:nowrap}
+.sim details{margin-top:12px}.sim summary{cursor:pointer;font-weight:700;color:#8a6410}
+.sim .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.sim label{font-size:13px;display:block}.sim input{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:0}
+@media (max-width:640px){.sim .grid{grid-template-columns:1fr}}
+</style>
 </head>
   <body>
     <header class="park-head">
@@ -136,6 +148,62 @@
           <p>持つ月数は、<strong>現預金 ÷ 1ヶ月あたりの赤字額</strong>で計算します。月の赤字額は「売上×30%×粗利率÷12 − 営業利益÷12」です。たとえば売上6,000万円・粗利率70%・営業利益600万円・現預金800万円の会社なら、月の赤字額は55万円、<strong>持つ月数は約14.5ヶ月</strong>です。</p>
         </div>
 
+        <section class="sim" id="sim" aria-live="polite">
+          <h2>あなたの会社に近いのは？ タップ1回で、売上が減ったときの持つ月数</h2>
+          <p class="note" style="margin:0">下の3つは例の会社です。数字は入力しなくても答えが出ます。数字はこのページの中だけで計算し、送信・保存しません。</p>
+          <div class="pick" id="simPick">
+            <button type="button" data-s="0" aria-pressed="true">サービス業（粗利率70%）</button>
+            <button type="button" data-s="1" aria-pressed="false">小売・飲食（粗利率35%）</button>
+            <button type="button" data-s="2" aria-pressed="false">製造・卸（粗利率22%）</button>
+          </div>
+          <p class="note" id="simPre" style="margin:0 0 6px"></p>
+          <table><tr><th>売上の下落</th><th>月の収支</th><th>持つ月数</th></tr><tbody id="simOut"></tbody></table>
+          <p class="note" style="margin:6px 0 0">同じ売上・同じ現預金でも、粗利率が違うと持つ月数が大きく変わります。簡易試算で、借入返済・設備投資は含みません（前提は下の節に記載）。</p>
+          <details><summary>自分の数字で計算する（任意）</summary>
+            <div class="grid">
+              <label>売上（万円／年）<input id="iS" type="number" inputmode="decimal" min="0" value="6000"></label>
+              <label>粗利率（%）<input id="iG" type="number" inputmode="decimal" min="0" max="100" value="70"></label>
+              <label>営業利益（万円／年）<input id="iP" type="number" inputmode="decimal" value="600"></label>
+              <label>現預金（万円）<input id="iC" type="number" inputmode="decimal" min="0" value="800"></label>
+            </div>
+          </details>
+        </section>
+        <script>
+        (function(){
+          var SC=[{n:"サービス業",s:6000,g:70,p:600,c:800},{n:"小売・飲食",s:6000,g:35,p:300,c:800},{n:"製造・卸",s:6000,g:22,p:240,c:800}];
+          var out=document.getElementById("simOut"),pre=document.getElementById("simPre");
+          function fmt(v){return Math.round(v).toLocaleString("ja-JP");}
+          function calc(S,G,P,C){
+            var rows="";
+            [10,30,50].forEach(function(d){
+              var m=P/12-(S*d/100*G/100/12);
+              var t,r;
+              if(m>=0){t="黒字維持";r="月"+fmt(m)+"万円の黒字";}
+              else if(C<=0){t="0ヶ月";r="月"+fmt(-m)+"万円の赤字";}
+              else{t="約"+(C/-m).toFixed(1)+"ヶ月";r="月"+fmt(-m)+"万円の赤字";}
+              rows+="<tr><td>−"+d+"%</td><td>"+r+"</td><td class=\"num big\">"+t+"</td></tr>";
+            });
+            out.innerHTML=rows;
+          }
+          function pick(i){
+            var x=SC[i];
+            [].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-s")==i));});
+            pre.textContent="例："+x.n+"／売上"+fmt(x.s)+"万円・粗利率"+x.g+"%・営業利益"+fmt(x.p)+"万円・現預金"+fmt(x.c)+"万円";
+            document.getElementById("iS").value=x.s;document.getElementById("iG").value=x.g;document.getElementById("iP").value=x.p;document.getElementById("iC").value=x.c;
+            calc(x.s,x.g,x.p,x.c);
+          }
+          function free(){
+            var S=parseFloat(document.getElementById("iS").value),G=parseFloat(document.getElementById("iG").value),P=parseFloat(document.getElementById("iP").value),C=parseFloat(document.getElementById("iC").value);
+            if(!(S>=0)||!(G>=0&&G<=100)||isNaN(P)||!(C>=0)){out.innerHTML="<tr><td colspan=\"3\">数字を確かめてください（売上・現預金は0以上、粗利率は0〜100）</td></tr>";return;}
+            [].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.setAttribute("aria-pressed","false");});
+            pre.textContent="入力した数字での試算（このページの中だけで計算）";
+            calc(S,G,P,C);
+          }
+          [].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.addEventListener("click",function(){pick(+b.getAttribute("data-s"));});});
+          ["iS","iG","iP","iC"].forEach(function(id){document.getElementById(id).addEventListener("input",free);});
+          pick(0);
+        })();
+        </script>
         <section class="card">
           <h2>計算式 ─ なぜ「粗利率」がカギなのか</h2>
           <div class="formula">月次収支 ＝ 営業利益 ÷ 12 −（売上 × 下落率 × 粗利率 ÷ 12）</div>
