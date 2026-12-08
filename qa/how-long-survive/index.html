@@ -180,7 +180,7 @@
               var t,r;
               if(m>=0){t="黒字維持";r="月"+fmt(m)+"万円の黒字";}
               else if(C<=0){t="0ヶ月";r="月"+fmt(-m)+"万円の赤字";}
-              else{t="約"+(C/-m).toFixed(1)+"ヶ月";r="月"+fmt(-m)+"万円の赤字";}
+              else{var mo=C/-m;t=mo<0.1?"0.1ヶ月未満":"約"+mo.toFixed(1)+"ヶ月";r="月"+fmt(-m)+"万円の赤字";}
               rows+="<tr><td>−"+d+"%</td><td>"+r+"</td><td class=\"num big\">"+t+"</td></tr>";
             });
             out.innerHTML=rows;
@@ -194,7 +194,7 @@
           }
           function free(){
             var S=parseFloat(document.getElementById("iS").value),G=parseFloat(document.getElementById("iG").value),P=parseFloat(document.getElementById("iP").value),C=parseFloat(document.getElementById("iC").value);
-            if(!(S>=0)||!(G>=0&&G<=100)||isNaN(P)||!(C>=0)){out.innerHTML="<tr><td colspan=\"3\">数字を確かめてください（売上・現預金は0以上、粗利率は0〜100）</td></tr>";return;}
+            var LIM=10000000;if(!(S>=0&&S<=LIM)||!(G>=0&&G<=100)||isNaN(P)||Math.abs(P)>LIM||!(C>=0&&C<=LIM)){out.innerHTML="<tr><td colspan=\"3\">数字を確かめてください（売上・現預金は0以上1,000万（万円）以下、営業利益はその範囲内、粗利率は0〜100）</td></tr>";return;}
             [].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.setAttribute("aria-pressed","false");});
             pre.textContent="入力した数字での試算（このページの中だけで計算）";
             calc(S,G,P,C);
