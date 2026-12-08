@@ -109,6 +109,20 @@
       .hanko > span { display: block; font-size: 11.5px; letter-spacing: .03em; }
       @media (max-width: 640px) { .hanko { width: 50px; height: 50px; } .hanko > span { font-size: 10px; } }
     </style>
+<style>
+.sim{border:2px solid var(--gold);background:#fff;padding:22px 24px;margin-bottom:20px}
+.sim h2{font-size:21px;font-weight:900;color:var(--navy);margin:0 0 6px}
+.sim .pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sim .pick button{font:inherit;font-weight:700;font-size:14px;padding:10px 14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:0;cursor:pointer;min-height:44px}
+.sim .pick button[aria-pressed=true]{background:var(--navy);color:#fff}
+.sim table td.big{font-size:17px;font-weight:900;white-space:nowrap}
+.sim details{margin-top:12px}.sim summary{cursor:pointer;font-weight:700;color:#8a6410}
+.sim .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.sim label{font-size:13px;display:block}.sim input{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:0}
+@media (max-width:640px){.sim .grid{grid-template-columns:1fr}}
+@media (max-width:640px){.sim table,.sim tbody,.sim tr,.sim td{display:block;width:100%}.sim table tr:has(th){display:none}.sim tbody tr{border-bottom:1px solid var(--line);padding:8px 0}.sim td{border:0;padding:2px 8px;text-align:left!important;white-space:normal!important}.sim td.big{font-size:18px}.sim td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:#666;font-weight:400}}
+</style>
+
   <link rel="stylesheet" href="../../assets/standard-r13.css" />
 </head>
   <body>
@@ -134,6 +148,65 @@
           <span class="a-label">答え</span>
           <p>賞与300万円を出すと、<strong>営業利益はその分減り、現預金もその分減ります</strong>。売上2億4,000万円・営業利益900万円の会社なら、営業利益は<strong>600万円</strong>になり、会社の値段の収益ベースは業種倍率の分だけ動きます（製造業・倍率5倍なら<strong>1,500万円</strong>分）。ただし賞与は1回の支出で、翌期の利益が自動的に減るわけではありません。</p>
         </div>
+        <section class="sim" id="sim" aria-live="polite">
+          <h2>賞与をいくら出すと、4つの数字はどう動く？ タップ1回で</h2>
+          <p class="note" style="margin:0">売上2億4,000万円・粗利率35%・営業利益900万円・現預金2,400万円・製造業（倍率5倍）のまま、賞与額だけを変えた4例です。入力しなくても答えが出ます。このページの中だけで計算し、送信・保存しません。</p>
+          <div class="pick" id="simPick">
+            <button type="button" data-b="100" aria-pressed="false">賞与100万円</button>
+            <button type="button" data-b="300" aria-pressed="true">賞与300万円</button>
+            <button type="button" data-b="500" aria-pressed="false">賞与500万円</button>
+            <button type="button" data-b="900" aria-pressed="false">賞与900万円</button>
+          </div>
+          <p class="note" id="simPre" style="margin:0 0 6px"></p>
+          <table><tr><th>営業利益</th><th>現預金</th><th>値段・収益ベース</th><th>耐久月数</th></tr><tbody id="simOut"></tbody></table>
+          <p class="note" style="margin:6px 0 0">営業利益＝賞与前の営業利益−賞与。現預金＝賞与前の現預金−賞与。値段・収益ベース＝営業利益×業種倍率（簡易試算）。耐久月数＝現預金÷売上30%減の月次赤字（月次赤字＝売上×30%×粗利率÷12−営業利益÷12）。社会保険料の会社負担は含みません。推定・参考値で、将来の保証ではありません。</p>
+          <details><summary>自分の数字で計算する（任意）</summary>
+            <div class="grid">
+              <label>売上（万円）<input id="iS" type="number" inputmode="decimal" min="0" value="24000"></label>
+              <label>粗利率（%）<input id="iG" type="number" inputmode="decimal" min="0" value="35"></label>
+              <label>賞与前の営業利益（万円）<input id="iO" type="number" inputmode="decimal" value="900"></label>
+              <label>賞与前の現預金（万円）<input id="iC" type="number" inputmode="decimal" min="0" value="2400"></label>
+              <label>業種倍率（倍）<input id="iM" type="number" inputmode="decimal" min="0" value="5"></label>
+              <label>賞与（万円）<input id="iB" type="number" inputmode="decimal" min="0" value="300"></label>
+            </div>
+          </details>
+        </section>
+        <script>
+        (function(){
+          var out=document.getElementById("simOut"),pre=document.getElementById("simPre");
+          var ids=["iS","iG","iO","iC","iM","iB"];
+          function fmt(v){return Math.round(v).toLocaleString("ja-JP");}
+          function msg(t){out.innerHTML="<tr><td colspan=\"4\">"+t+"</td></tr>";}
+          function dur(S,G,O,C){
+            if(C<=0)return "現預金が尽きています（0か月）";
+            var d=S*0.3*G/100/12-O/12;
+            if(d<=0)return "売上30%減でも赤字にならない計算";
+            var m=C/d;return m>=1000?"1,000か月超":"約"+m.toFixed(1)+"か月";
+          }
+          function calc(S,G,O,C,M,B){
+            var o=O-B,c=C-B;
+            var v=o>0?fmt(o*M)+"万円":"0以下（営業赤字）";
+            out.innerHTML="<tr><td class=\"num\" data-l=\"営業利益\">"+fmt(o)+"万円（−"+fmt(B)+"万円）</td><td class=\"num\" data-l=\"現預金\">"+fmt(c)+"万円"+(c<0?"（不足）":"")+"</td><td class=\"num\" data-l=\"値段・収益ベース\">"+v+"</td><td class=\"num big\" data-l=\"耐久月数\">"+dur(S,G,o,c)+"</td></tr>";
+          }
+          function unpress(){[].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.setAttribute("aria-pressed","false");});}
+          function pick(b){
+            unpress();document.querySelector("#simPick button[data-b=\""+b+"\"]").setAttribute("aria-pressed","true");
+            pre.textContent="例：売上2億4,000万円・粗利率35%・営業利益900万円・現預金2,400万円・倍率5倍・賞与"+fmt(b)+"万円";
+            [24000,35,900,2400,5,b].forEach(function(x,i){document.getElementById(ids[i]).value=x;});
+            calc(24000,35,900,2400,5,b);
+          }
+          function free(){
+            var v=ids.map(function(id){return parseFloat(document.getElementById(id).value);});
+            var S=v[0],G=v[1],O=v[2],C=v[3],M=v[4],B=v[5];
+            if(!(S>=0&&S<=1e9)||!(G>=0&&G<=100)||!(O>=-1e9&&O<=1e9)||!(C>=0&&C<=1e9)||!(M>=0&&M<=100)||!(B>=0&&B<=1e9)){msg("数字を確かめてください（売上・現預金・賞与は0以上の万円、粗利率は0〜100%、倍率は0〜100）");return;}
+            unpress();pre.textContent="入力した数字での試算（このページの中だけで計算）";
+            calc(S,G,O,C,M,B);
+          }
+          [].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.addEventListener("click",function(){pick(+b.getAttribute("data-b"));});});
+          ids.forEach(function(id){document.getElementById(id).addEventListener("input",free);});
+          pick(300);
+        })();
+        </script>
         <section class="card">
           <h2>賞与300万円で動く4つの数字</h2>
           <table>
