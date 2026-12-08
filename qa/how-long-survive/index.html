@@ -173,6 +173,7 @@
           var SC=[{n:"サービス業",s:6000,g:70,p:600,c:800},{n:"小売・飲食",s:6000,g:35,p:300,c:800},{n:"製造・卸",s:6000,g:22,p:240,c:800}];
           var out=document.getElementById("simOut"),pre=document.getElementById("simPre");
           function fmt(v){return Math.round(v).toLocaleString("ja-JP");}
+          function mfmt(mo){var s=mo.toFixed(1);[6,12,24].forEach(function(th){if(mo<th&&s===th.toFixed(1))s=(Math.floor(mo*100)/100).toFixed(2);});return s;}
           function calc(S,G,P,C){
             var rows="";
             [10,30,50].forEach(function(d){
@@ -180,7 +181,7 @@
               var t,r;
               if(m>=0){t="黒字維持";r="月"+fmt(m)+"万円の黒字";}
               else if(C<=0){t="0ヶ月";r="月"+fmt(-m)+"万円の赤字";}
-              else{var mo=C/-m;t=mo<0.1?"0.1ヶ月未満":"約"+mo.toFixed(1)+"ヶ月";r="月"+fmt(-m)+"万円の赤字";}
+              else{var mo=C/-m;t=mo<0.1?"0.1ヶ月未満":"約"+mfmt(mo)+"ヶ月";r="月"+fmt(-m)+"万円の赤字";}
               rows+="<tr><td>−"+d+"%</td><td>"+r+"</td><td class=\"num big\">"+t+"</td></tr>";
             });
             out.innerHTML=rows;
