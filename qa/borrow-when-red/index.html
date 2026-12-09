@@ -109,6 +109,19 @@
       .hanko > span { display: block; font-size: 11.5px; letter-spacing: .03em; }
       @media (max-width: 640px) { .hanko { width: 50px; height: 50px; } .hanko > span { font-size: 10px; } }
     </style>
+  <style>
+              .sim{border:2px solid var(--gold);background:#fff;padding:22px 24px;margin-bottom:20px}
+      .sim h2{font-size:21px;font-weight:900;color:var(--navy);margin:0 0 6px}
+      .sim .pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+      .sim .pick button{font:inherit;font-weight:700;font-size:14px;padding:10px 14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:0;cursor:pointer;min-height:44px}
+      .sim .pick button[aria-pressed=true]{background:var(--navy);color:#fff}
+      .sim table td.big{font-size:17px;font-weight:900;white-space:nowrap}
+      .sim details{margin-top:12px}.sim summary{cursor:pointer;font-weight:700;color:#8a6410}
+      .sim .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+      .sim label{font-size:13px;display:block}.sim input{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:0}
+      @media (max-width:640px){.sim .grid{grid-template-columns:1fr}}
+      @media (max-width:640px){.sim table,.sim tbody,.sim tr,.sim td{display:block;width:100%}.sim table tr:has(th){display:none}.sim tbody tr{border-bottom:1px solid var(--line);padding:8px 0}.sim td{border:0;padding:2px 8px;text-align:left!important;white-space:normal!important}.sim td.big{font-size:18px}.sim td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:#666;font-weight:400}}
+    </style>
 <link rel="stylesheet" href="../../assets/standard-r13.css" />
 </head>
   <body>
@@ -135,6 +148,57 @@
           <span class="a-label">答え</span>
           <p>赤字でも、融資を受けられる場合はあります。銀行は赤字かどうかだけでなく、<strong>現預金の厚み（売上が減っても何ヶ月持つか）、赤字の理由が一時的なものかどうか、返済原資の見通し</strong>を見ています。たとえば、売上が30%減っても12ヶ月以上持つ会社と、数ヶ月で現預金が尽きる会社では、同じ赤字でも見られ方は変わります。ただし、これは一般的な見方の解説であり、<strong>融資の可否を保証するものではありません</strong>。</p>
         </div>
+                <section class="sim" id="sim" aria-live="polite">
+          <h2>借入金の額で、債務償還年数はどう変わる？ タップ1回で</h2>
+          <p class="note" style="margin:0">営業利益−200万円（赤字）・減価償却費500万円のまま、借入金だけを変えた4例です。入力しなくても答えが出ます。このページの中だけで計算し、送信・保存しません。</p>
+          <div class="pick" id="simPick">
+            <button type="button" data-a="500" aria-pressed="false">借入500万円</button>
+            <button type="button" data-a="1500" aria-pressed="true">借入1,500万円</button>
+            <button type="button" data-a="3000" aria-pressed="false">借入3,000万円</button>
+            <button type="button" data-a="6000" aria-pressed="false">借入6,000万円</button>
+          </div>
+          <p class="note" id="simPre" style="margin:0 0 6px"></p>
+          <table><tr><th>返済原資（営業利益＋減価償却費）</th><th>債務償還年数</th><th>目安10年との比較</th></tr><tbody id="simOut"></tbody></table>
+          <p class="note" style="margin:6px 0 0">債務償還年数＝借入金÷(営業利益＋減価償却費)。10年以内は一般に言われる目安で、銀行ごとの基準ではありません。赤字の理由や現預金の厚みなど、他の要素で見られ方は変わります。推定・参考値で、融資の可否や将来を保証するものではありません。</p>
+          <details><summary>自分の数字で計算する（任意）</summary>
+            <div class="grid">
+              <label>営業利益（万円・赤字はマイナス）<input id="iP" type="number" inputmode="decimal" value="-200"></label>
+              <label>減価償却費（万円）<input id="iD" type="number" inputmode="decimal" min="0" value="500"></label>
+              <label>借入金（万円）<input id="iL" type="number" inputmode="decimal" min="0" value="1500"></label>
+            </div>
+          </details>
+        </section>
+        <script>
+        (function(){
+          var out=document.getElementById("simOut"),pre=document.getElementById("simPre");
+          var ids=["iP","iD","iL"];
+          function fmt(v){return (Math.round(v*10)/10).toLocaleString("ja-JP");}
+          function msg(t){out.innerHTML="<tr><td colspan=\"3\">"+t+"</td></tr>";}
+          function calc(P,D,L){
+            var cf=P+D;
+            if(L===0){msg("借入金が0のため、償還年数は0年です。");return;}
+            if(!(cf>0)){msg("返済原資（営業利益＋減価償却費）が"+fmt(cf)+"万円で、プラスにならないため、償還年数は算出できません。");return;}
+            var y=L/cf;
+            out.innerHTML="<tr><td class=\"num\" data-l=\"返済原資（営業利益＋減価償却費）\">約"+fmt(cf)+"万円／年</td><td class=\"num big\" data-l=\"債務償還年数\">約"+fmt(y)+"年</td><td class=\"num\" data-l=\"目安10年との比較\">"+(y<=10?"目安の10年以内":"目安の10年を超える")+"</td></tr>";
+          }
+          function unpress(){[].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.setAttribute("aria-pressed","false");});}
+          function pick(a){
+            unpress();document.querySelector("#simPick button[data-a=\""+a+"\"]").setAttribute("aria-pressed","true");
+            pre.textContent="例：営業利益−200万円・減価償却費500万円・借入金"+fmt(a)+"万円";
+            document.getElementById("iP").value=-200;document.getElementById("iD").value=500;document.getElementById("iL").value=a;
+            calc(-200,500,a);
+          }
+          function free(){
+            var v=ids.map(function(id){return parseFloat(document.getElementById(id).value);});
+            if(!(v[0]>=-1e9&&v[0]<=1e9)||!(v[1]>=0&&v[1]<=1e9)||!(v[2]>=0&&v[2]<=1e9)){msg("数字を確かめてください（減価償却費・借入金は0以上の万円）");return;}
+            unpress();pre.textContent="入力した数字での試算（このページの中だけで計算）";
+            calc(v[0],v[1],v[2]);
+          }
+          [].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.addEventListener("click",function(){pick(+b.getAttribute("data-a"));});});
+          ids.forEach(function(id){document.getElementById(id).addEventListener("input",free);});
+          pick(1500);
+        })();
+        </script>
 
         <section class="card">
           <h2>銀行が見ている3つのこと</h2>
