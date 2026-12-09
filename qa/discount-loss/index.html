@@ -109,7 +109,20 @@
       .hanko > span { display: block; font-size: 11.5px; letter-spacing: .03em; }
       @media (max-width: 640px) { .hanko { width: 50px; height: 50px; } .hanko > span { font-size: 10px; } }
     </style>
-  <link rel="stylesheet" href="../../assets/standard-r13.css" />
+    <style>
+              .sim{border:2px solid var(--gold);background:#fff;padding:22px 24px;margin-bottom:20px}
+      .sim h2{font-size:21px;font-weight:900;color:var(--navy);margin:0 0 6px}
+      .sim .pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+      .sim .pick button{font:inherit;font-weight:700;font-size:14px;padding:10px 14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:0;cursor:pointer;min-height:44px}
+      .sim .pick button[aria-pressed=true]{background:var(--navy);color:#fff}
+      .sim table td.big{font-size:17px;font-weight:900;white-space:nowrap}
+      .sim details{margin-top:12px}.sim summary{cursor:pointer;font-weight:700;color:#8a6410}
+      .sim .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+      .sim label{font-size:13px;display:block}.sim input{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:0}
+      @media (max-width:640px){.sim .grid{grid-template-columns:1fr}}
+      @media (max-width:640px){.sim table,.sim tbody,.sim tr,.sim td{display:block;width:100%}.sim table tr:has(th){display:none}.sim tbody tr{border-bottom:1px solid var(--line);padding:8px 0}.sim td{border:0;padding:2px 8px;text-align:left!important;white-space:normal!important}.sim td.big{font-size:18px}.sim td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:#666;font-weight:400}}
+    </style>
+<link rel="stylesheet" href="../../assets/standard-r13.css" />
 </head>
   <body>
     <header class="park-head">
@@ -134,6 +147,54 @@
           <span class="a-label">答え</span>
           <p>損かどうかは、<strong>値引きで減る粗利を、増える数量で取り戻せるか</strong>で決まります。粗利率30%の商品を10%値引くと、1個あたりの粗利は30から20に減るため、粗利の合計を保つには数量が<strong>1.5倍（+50%）</strong>必要です。数量が2〜3割しか増えない値引きなら、数字の上では損になります。</p>
         </div>
+        <section class="sim" id="sim" aria-live="polite">
+          <h2>値引き率で、必要な数量はどう変わる？ タップ1回で</h2>
+          <p class="note" style="margin:0">単価100・原価70（粗利率30%）のまま、値引き率だけを変えた4例です。入力しなくても答えが出ます。このページの中だけで計算し、送信・保存しません。</p>
+          <div class="pick" id="simPick">
+            <button type="button" data-a="5" aria-pressed="false">5%値引き</button>
+            <button type="button" data-a="10" aria-pressed="true">10%値引き</button>
+            <button type="button" data-a="15" aria-pressed="false">15%値引き</button>
+            <button type="button" data-a="20" aria-pressed="false">20%値引き</button>
+          </div>
+          <p class="note" id="simPre" style="margin:0 0 6px"></p>
+          <table><tr><th>1個あたりの粗利</th><th>粗利を保つ数量</th><th>数量の増加</th></tr><tbody id="simOut"></tbody></table>
+          <p class="note" style="margin:6px 0 0">必要数量の倍率＝値引き前の粗利÷値引き後の粗利。値引きで実際に数量が増えるかは商品や時期で違い、ここでは保証しません。推定・参考値です。</p>
+          <details><summary>自分の数字で計算する（任意）</summary>
+            <div class="grid">
+              <label>粗利率（%）<input id="iM" type="number" inputmode="decimal" min="0" max="100" value="30"></label>
+              <label>値引き率（%）<input id="iR" type="number" inputmode="decimal" min="0" max="100" value="10"></label>
+            </div>
+          </details>
+        </section>
+        <script>
+        (function(){
+          var out=document.getElementById("simOut"),pre=document.getElementById("simPre");
+          function fmt(v){return (Math.round(v*10)/10).toLocaleString("ja-JP");}
+          function msg(t){out.innerHTML="<tr><td colspan=\"3\">"+t+"</td></tr>";}
+          function calc(m,r){
+            var after=m-r;
+            if(after<=0){msg("値引き後の1個あたり粗利が"+fmt(after)+"になり、プラスにならないため、どれだけ数量を増やしても粗利を保てません。");return;}
+            var k=m/after;
+            out.innerHTML="<tr><td class=\"num\" data-l=\"1個あたりの粗利\">"+fmt(m)+"→"+fmt(after)+"</td><td class=\"num big\" data-l=\"粗利を保つ数量\">約"+fmt(k)+"倍</td><td class=\"num\" data-l=\"数量の増加\">約+"+fmt((k-1)*100)+"%</td></tr>";
+          }
+          function unpress(){[].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.setAttribute("aria-pressed","false");});}
+          function pick(a){
+            unpress();document.querySelector("#simPick button[data-a=\""+a+"\"]").setAttribute("aria-pressed","true");
+            pre.textContent="例：単価100・原価70（粗利率30%）・値引き"+a+"%";
+            document.getElementById("iM").value=30;document.getElementById("iR").value=a;
+            calc(30,a);
+          }
+          function free(){
+            var m=parseFloat(document.getElementById("iM").value),r=parseFloat(document.getElementById("iR").value);
+            if(!(m>0&&m<=100)||!(r>=0&&r<=100)){msg("数字を確かめてください（粗利率は0より大きく100以下、値引き率は0〜100）");return;}
+            unpress();pre.textContent="入力した数字での試算（単価100として、このページの中だけで計算）";
+            calc(m,r);
+          }
+          [].forEach.call(document.querySelectorAll("#simPick button"),function(b){b.addEventListener("click",function(){pick(+b.getAttribute("data-a"));});});
+          ["iM","iR"].forEach(function(id){document.getElementById(id).addEventListener("input",free);});
+          pick(10);
+        })();
+        </script>
         <section class="card">
           <h2>値引き率と、必要な数量の増加（粗利率30%の例）</h2>
           <table>
