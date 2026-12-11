@@ -2665,6 +2665,17 @@
           <ol class="q-list" id="r-questions"></ol>
         </div>
 
+        <div class="panel" id="helpful-panel">
+          <h3>この診断は、判断の役に立ちましたか</h3>
+          <p class="panel-sub">任意です。押した内容だけを集計し、入力した数字や会社の情報は送られません。</p>
+          <div id="helpful-btns">
+            <button type="button" class="btn btn-ghost" data-helpful="decided">判断できた</button>
+            <button type="button" class="btn btn-ghost" data-helpful="useful">役に立った</button>
+            <button type="button" class="btn btn-ghost" data-helpful="not_yet">まだ分からない</button>
+          </div>
+          <p id="helpful-thanks" hidden>ありがとうございます。今後の改善に使います。</p>
+        </div>
+
         <div class="cta-panel" id="consult">
           <h3 id="consult-title">この診断結果を持って、壁打ちしませんか</h3>
           <p id="consult-lead">
@@ -2944,6 +2955,7 @@
       }
 
       function analyze() {
+        trackEvent("diagnosis_started");
         var industryKey = $("in-industry").value;
         var bench = BENCH[industryKey];
         var d = {
@@ -4212,6 +4224,13 @@ e.preventDefault();
 analyze();
 });
 $("btn-download").addEventListener("click", downloadReport);
+Array.prototype.forEach.call(document.querySelectorAll("#helpful-btns button"), function (b) {
+b.addEventListener("click", function () {
+trackEvent("helpful_confirmed", { answer: b.getAttribute("data-helpful") });
+$("helpful-btns").hidden = true;
+$("helpful-thanks").hidden = false;
+});
+});
 ["r-exec-pay", "r-exec-years"].forEach(function (id) {
 var el = $(id);
 if (el) el.addEventListener("input", renderRetirement);
