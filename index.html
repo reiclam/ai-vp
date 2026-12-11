@@ -4113,6 +4113,7 @@ lastReport = { d: d, strengths: strengths, weaknesses: weaknesses, bank: bank, a
 var res = $("result");
 res.classList.add("show");
 document.body.classList.add("in-park");
+trackReport("diagnosis");
 showView("map");
 res.scrollIntoView({ behavior: "smooth", block: "start"});
 }
