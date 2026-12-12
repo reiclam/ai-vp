@@ -1576,6 +1576,11 @@ h1,h2,h3,h4{color:var(--ink)}
 .qa-entry a{text-decoration:underline;text-decoration-color:#F0A832}
 .btn-ghost,.btn-ghost *{color:var(--ink) !important}
 .abc-box,.abc-box.abc-a,.abc-box.abc-b,.abc-box.abc-c{background:#121722 !important;border-left:4px solid #F0A830;color:#E8E6E1}.abc-box.abc-a{border-left-color:#3FB37F}.abc-box.abc-c{border-left-color:#E0483D}.abc-title,.abc-text,.abc-criteria{color:#E8E6E1 !important}.abc-criteria{color:#B9B6AE !important}
+/* R144 夜化の残り：空スタンプ円の白浮き、SP固定CTAバーと音ボタンの重なり */
+:root,body{--card-2:#1A2030}
+.stamp-circle{background:#1A2030 !important;border-color:#3a4252 !important}
+.stamp-slot.got .stamp-circle{background:#F0A832 !important;border-color:#F0A832 !important;color:#131313 !important}
+@media (max-width:640px){#vpSound{bottom:calc(76px + env(safe-area-inset-bottom)) !important}}
 </style>
 </head>
   <body>
