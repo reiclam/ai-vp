@@ -1540,6 +1540,7 @@
 .park-head,.stamp-complete-banner,.float-cta{background:#05070A !important}
 .btn-navy,.btn-gold{background:#F0A832 !important;color:#131313 !important}
 *{border-radius:0 !important}
+.diag-step.done .ds-mark{color:#131313 !important}
 .diag-step.active{color:#F0A832 !important}
 .diag-step.active .ds-mark{border-color:#F0A832 !important;color:#F0A832 !important}
 .stamp,.hero-stamp,.stamp-circle,.hero-satoru img{border-radius:50% !important}
@@ -1553,7 +1554,7 @@
 @keyframes vpOpenFade{to{opacity:0;visibility:hidden}}
 #vpSound{position:fixed;left:12px;bottom:12px;z-index:60;background:#12161E;color:#9AA3AF;border:1px solid #262C36;font-size:11px;letter-spacing:.12em;min-height:32px;padding:0 10px;cursor:pointer}
 /* R137 下半分の夜化：変数上書き＋直書き白の置換（色のみ・ロジック無変更） */
-:root,body{--navy:#E9E6DC;--navy-deep:#05070A;--navy-panel:#1A2030;--bg:#0B0E13;--card:#141922;--ink:#E9E6DC;--ink-soft:#A3ABB9;--line:#262C36;--gold-dark:#F0A832;--mid:#F0A832;--mid-bg:#2a2210;--good-bg:#123324;--bad-bg:#3d1a14;--shadow:0 10px 30px rgba(0,0,0,.5);color-scheme:dark}
+:root,body{--navy:#E9E6DC;--navy-deep:#05070A;--navy-panel:#1A2030;--bg:#0B0E13;--pop:#ff6a52;--pop-dark:#ff8a70;--card:#141922;--ink:#E9E6DC;--ink-soft:#A3ABB9;--line:#262C36;--gold-dark:#F0A832;--mid:#F0A832;--mid-bg:#2a2210;--good-bg:#123324;--bad-bg:#3d1a14;--shadow:0 10px 30px rgba(0,0,0,.5);color-scheme:dark}
 html,body{background:#0B0E13 !important;color:var(--ink)}
 .hs-card,.privacy-box,.howto,.quick-card,.brief-card,.profile-card,.park-map-art,.field input,.field select,.btn-ghost,.qa-entry,.hero-showcase,#satoru-sec .sec-head .no{background:var(--card) !important;color:var(--ink) !important;border-color:var(--line) !important}
 .hs-title,.hs-lead,.hs-card *{color:inherit}
@@ -1578,9 +1579,17 @@ h1,h2,h3,h4{color:var(--ink)}
 .abc-box,.abc-box.abc-a,.abc-box.abc-b,.abc-box.abc-c{background:#121722 !important;border-left:4px solid #F0A830;color:#E8E6E1}.abc-box.abc-a{border-left-color:#3FB37F}.abc-box.abc-c{border-left-color:#E0483D}.abc-title,.abc-text,.abc-criteria{color:#E8E6E1 !important}.abc-criteria{color:#B9B6AE !important}
 /* R144 夜化の残り：空スタンプ円の白浮き、SP固定CTAバーと音ボタンの重なり */
 :root,body{--card-2:#1A2030}
+/* R148 文字色の --good/--bad が明版の暗い緑・赤のまま残る不具合（夜背景で2.3〜3.6）。文字は明るい色、白文字バッジの地は従来の濃色を維持 */
+:root,body{--good:#5cc78c;--bad:#f0937f}
+.dur-rank-badge.r-kenjitsu,.abc-box.abc-a .abc-badge{background:#237a4b !important}
+.dur-rank-badge.r-kiken,.abc-box.abc-c .abc-badge{background:#b03a2e !important}
 .stamp-circle{background:#1A2030 !important;border-color:#3a4252 !important}
 .stamp-slot.got .stamp-circle{background:#F0A832 !important;border-color:#F0A832 !important;color:#131313 !important}
 @media (max-width:640px){#vpSound{bottom:calc(76px + env(safe-area-inset-bottom)) !important}}
+/* R151 結果画面のハンコ押印アニメ（表示時に1回・動き低減設定では無効・ロジック無変更） */
+@keyframes vpResultPress{0%{opacity:0;transform:rotate(-8deg) scale(2.2)}55%{opacity:1;transform:rotate(-8deg) scale(.92)}75%{transform:rotate(-8deg) scale(1.03)}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
+#result .hanko{animation:vpResultPress .55s cubic-bezier(.2,.8,.3,1) .25s both}
+@media (prefers-reduced-motion:reduce){#result .hanko{animation:none}}
 </style>
 </head>
   <body>
@@ -5008,9 +5017,23 @@ Array.prototype.forEach.call(document.querySelectorAll("#lens-switch button"), f
         oo.connect(gg).connect(AC.destination);oo.start(t+.2);oo.stop(t+1.55)});
     }catch(e){}
   };
-  // 音は本人の最初のタップに合わせて1回だけ（自動再生制限に従う）
-  window.addEventListener("pointerdown",function(){if(played)return;played=true;window.vpSting()},{once:true});
   var op=document.getElementById("vpOpening"),seen=false;
+  // 音は本人のタップに合わせて鳴らす（自動再生制限に従う）。規定第7項：③開幕表示中のタップ ②診断開始ボタン ①結果のハンコ押印
+  window.addEventListener("pointerdown",function(e){
+    if(played)return;
+    var opening=op&&op.style.display!=="none";
+    var start=e.target&&e.target.closest&&e.target.closest("#analyze-form button[type=submit]");
+    if(opening||start){played=true;window.vpSting()}
+  });
+  var res=document.getElementById("result");
+  if(res&&window.MutationObserver){
+    var was=res.classList.contains("show");
+    new MutationObserver(function(){
+      var now=res.classList.contains("show");
+      if(now&&!was){setTimeout(window.vpSting,500)}  // ハンコが着地する瞬間（押印アニメ0.25s+0.55s×0.55）に合わせる
+      was=now;
+    }).observe(res,{attributes:true,attributeFilter:["class"]});
+  }
   try{seen=sessionStorage.getItem("vpOpened")==="1";sessionStorage.setItem("vpOpened","1")}catch(e){}
   if(seen){op.style.display="none"}
   else{op.addEventListener("click",function(){op.style.display="none"});setTimeout(function(){op.style.display="none"},3600)}
