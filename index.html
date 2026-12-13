@@ -1531,13 +1531,73 @@
 .hs-lead{color:#4a5568 !important}
 </style>
 <link rel="stylesheet" href="assets/standard-r13.css" />
+<style id="c4-night">
+/* 案4「夜の副社長室」段階1（R136）。診断ロジックには触れない：色・背景・演出のみ。 */
+.hero{background:#0B0E13 !important}
+.hero-photo img{filter:none}
+.hero h1 .kb-accent,.hero-diag-title .hc-blue{color:#F0A832 !important}
+.hero-diag-title .hc-pink,.hero-diag-title .hc-orange,.hero-diag-title .hc-green,.hero-diag-title .hc-purple{color:inherit !important}
+.park-head,.stamp-complete-banner,.float-cta{background:#05070A !important}
+.btn-navy,.btn-gold{background:#F0A832 !important;color:#131313 !important}
+*{border-radius:0 !important}
+.diag-step.done .ds-mark{color:#131313 !important}
+.diag-step.active{color:#F0A832 !important}
+.diag-step.active .ds-mark{border-color:#F0A832 !important;color:#F0A832 !important}
+.stamp,.hero-stamp,.stamp-circle,.hero-satoru img{border-radius:50% !important}
+#vpOpening{position:fixed;inset:0;background:#05070A;z-index:9999;display:flex;align-items:center;justify-content:center;animation:vpOpenFade .8s ease 2.55s forwards}
+#vpOpening .glow{position:absolute;right:-8%;top:6%;width:52%;height:70%;background:radial-gradient(closest-side,rgba(240,168,50,.32),rgba(240,168,50,0));animation:vpOpenGlow 2.6s ease forwards}
+#vpOpening .vstamp{position:relative;width:168px;height:168px;border:4px solid #E0483D;border-radius:50% !important;color:#E0483D;display:flex;align-items:center;justify-content:center;text-align:center;font-family:"Noto Serif JP",serif;font-weight:700;font-size:23px;line-height:1.5;opacity:0;transform:rotate(-8deg) scale(2.6);animation:vpOpenPress 2.6s cubic-bezier(.2,.9,.3,1) forwards}
+#vpOpening .word{position:absolute;left:0;right:0;top:calc(50% + 122px);text-align:center;font-size:12px;letter-spacing:.52em;color:#E9E6DC;opacity:0;animation:vpOpenWord 2.6s ease forwards}
+@keyframes vpOpenGlow{0%{opacity:0}35%{opacity:1}100%{opacity:.55}}
+@keyframes vpOpenPress{0%{opacity:0;transform:rotate(-8deg) scale(2.6)}26%{opacity:0}38%{opacity:1;transform:rotate(-8deg) scale(.94)}44%{transform:rotate(-8deg) scale(1)}88%{opacity:1}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
+@keyframes vpOpenWord{0%,46%{opacity:0}62%{opacity:1}100%{opacity:1}}
+@keyframes vpOpenFade{to{opacity:0;visibility:hidden}}
+#vpSound{position:fixed;left:12px;bottom:12px;z-index:60;background:#12161E;color:#9AA3AF;border:1px solid #262C36;font-size:11px;letter-spacing:.12em;min-height:32px;padding:0 10px;cursor:pointer}
+/* R137 下半分の夜化：変数上書き＋直書き白の置換（色のみ・ロジック無変更） */
+:root,body{--navy:#E9E6DC;--navy-deep:#05070A;--navy-panel:#1A2030;--bg:#0B0E13;--pop:#ff6a52;--pop-dark:#ff8a70;--card:#141922;--ink:#E9E6DC;--ink-soft:#A3ABB9;--line:#262C36;--gold-dark:#F0A832;--mid:#F0A832;--mid-bg:#2a2210;--good-bg:#123324;--bad-bg:#3d1a14;--shadow:0 10px 30px rgba(0,0,0,.5);color-scheme:dark}
+html,body{background:#0B0E13 !important;color:var(--ink)}
+.hs-card,.privacy-box,.howto,.quick-card,.brief-card,.profile-card,.park-map-art,.field input,.field select,.btn-ghost,.qa-entry,.hero-showcase,#satoru-sec .sec-head .no{background:var(--card) !important;color:var(--ink) !important;border-color:var(--line) !important}
+.hs-title,.hs-lead,.hs-card *{color:inherit}
+.hs-lead{color:var(--ink-soft) !important}
+.hero-showcase{background:transparent !important}
+section,main,.wrap{background-color:transparent}
+h1,h2,h3,h4{color:var(--ink)}
+.btn-ghost{color:var(--ink) !important}
+#lineup-sec,#steps-sec,#types-sec,#form-sec,#result,#column-sec{background:#0B0E13 !important}
+.verdict-band,.prio,.lens-switch button.sel,.lens-head,.bench-profile,.type-lenses .tl-chip,.detail-divider span,.attr-head .attr-area,.hs-title .hs-count,.abc-badge,.hero .kicker,.sec-head .no{background:#1F2633 !important;color:#F0A832 !important;border-color:#262C36 !important}
+.hero-site,.hs-title,.hero .lead strong,.hero-promise,.sec-head h2,.sec-head p{color:var(--ink) !important}
+.hs-card{color:var(--ink) !important}
+.type-mini,.tm-body,[class*="card"],[class*="panel"]{color:var(--ink)}
+.type-mini,.type-mini .tm-body,.type-mini>div,.tm-name{background:var(--card) !important}
+.hero-eyebrow,.hero .tag,.hero [class*="chip"],.hero [class*="badge"],.hero [class*="kicker"],.hero [class*="eyebrow"]{background:#1F2633 !important;color:#F0A832 !important}
+.hero-diag-title,.hero h1{color:#F4F1E8 !important}
+.satoru-body .from{background:#1F2633 !important;color:var(--ink) !important}
+.satoru-body p,.satoru-body li{color:var(--ink)}
+.qa-entry p,.qa-entry a{color:var(--ink) !important}
+.qa-entry a{text-decoration:underline;text-decoration-color:#F0A832}
+.btn-ghost,.btn-ghost *{color:var(--ink) !important}
+.abc-box,.abc-box.abc-a,.abc-box.abc-b,.abc-box.abc-c{background:#121722 !important;border-left:4px solid #F0A830;color:#E8E6E1}.abc-box.abc-a{border-left-color:#3FB37F}.abc-box.abc-c{border-left-color:#E0483D}.abc-title,.abc-text,.abc-criteria{color:#E8E6E1 !important}.abc-criteria{color:#B9B6AE !important}
+/* R144 夜化の残り：空スタンプ円の白浮き、SP固定CTAバーと音ボタンの重なり */
+:root,body{--card-2:#1A2030}
+/* R148 文字色の --good/--bad が明版の暗い緑・赤のまま残る不具合（夜背景で2.3〜3.6）。文字は明るい色、白文字バッジの地は従来の濃色を維持 */
+:root,body{--good:#5cc78c;--bad:#f0937f}
+.dur-rank-badge.r-kenjitsu,.abc-box.abc-a .abc-badge{background:#237a4b !important}
+.dur-rank-badge.r-kiken,.abc-box.abc-c .abc-badge{background:#b03a2e !important}
+.stamp-circle{background:#1A2030 !important;border-color:#3a4252 !important}
+.stamp-slot.got .stamp-circle{background:#F0A832 !important;border-color:#F0A832 !important;color:#131313 !important}
+@media (max-width:640px){#vpSound{bottom:calc(76px + env(safe-area-inset-bottom)) !important}}
+/* R151 結果画面のハンコ押印アニメ（表示時に1回・動き低減設定では無効・ロジック無変更） */
+@keyframes vpResultPress{0%{opacity:0;transform:rotate(-8deg) scale(2.2)}55%{opacity:1;transform:rotate(-8deg) scale(.92)}75%{transform:rotate(-8deg) scale(1.03)}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
+#result .hanko{animation:vpResultPress .55s cubic-bezier(.2,.8,.3,1) .25s both}
+@media (prefers-reduced-motion:reduce){#result .hanko{animation:none}}
+</style>
 </head>
   <body>
     <!-- ================= HERO（全面キービジュアル） ================= -->
     <header class="hero">
       <div class="hero-poly" aria-hidden="true"></div>
       <div class="hero-visual">
-        <div class="hero-photo" aria-hidden="true"><img src="assets/photos/hero.jpg" alt="" fetchpriority="high" /></div>
+        <div class="hero-photo" aria-hidden="true"><img src="assets/photos/hero-night.webp" alt="" fetchpriority="high" /></div>
         <div class="hanko-seal" role="img" aria-label="個人情報一切不要"><span>個人情報</span><span>一切不要</span></div>
         <svg viewBox="0 0 1440 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="決算テーマパーク「AI副社長パーク」の全景イラスト。中央にメインタワーと入園ゲート、左に値段の館、右に耐久コースターと未来の館が並ぶ">
           <defs>
@@ -4934,5 +4994,50 @@ Array.prototype.forEach.call(document.querySelectorAll("#lens-switch button"), f
       }
     })();
     </script>
-  </body>
+  <div id="vpOpening" aria-hidden="true"><div class="glow"></div><div class="vstamp">個人情報<br>一切不要</div><div class="word">AI副社長パーク</div></div>
+<button id="vpSound" type="button" aria-pressed="true">SOUND ON</button>
+<script>
+(function(){
+  var on=true,played=false,AC=null;
+  try{on=localStorage.getItem("vpSound")!=="off"}catch(e){}
+  var b=document.getElementById("vpSound");
+  function lab(){b.textContent=on?"SOUND ON":"SOUND OFF";b.setAttribute("aria-pressed",on)}
+  lab();
+  b.addEventListener("click",function(e){e.stopPropagation();on=!on;try{localStorage.setItem("vpSound",on?"on":"off")}catch(x){}lab()});
+  window.vpSting=function(){
+    if(!on)return;
+    try{
+      AC=AC||new (window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime;
+      var o=AC.createOscillator(),g=AC.createGain();o.type="sine";
+      o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(42,t+.26);
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.8,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.47);
+      o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.5);
+      [196,294].forEach(function(f,i){var oo=AC.createOscillator(),gg=AC.createGain();oo.type="triangle";oo.frequency.value=f*(i?1.003:1);
+        gg.gain.setValueAtTime(.0001,t+.2);gg.gain.exponentialRampToValueAtTime(i?.12:.16,t+.57);gg.gain.exponentialRampToValueAtTime(.0001,t+1.5);
+        oo.connect(gg).connect(AC.destination);oo.start(t+.2);oo.stop(t+1.55)});
+    }catch(e){}
+  };
+  var op=document.getElementById("vpOpening"),seen=false;
+  // 音は本人のタップに合わせて鳴らす（自動再生制限に従う）。規定第7項：③開幕表示中のタップ ②診断開始ボタン ①結果のハンコ押印
+  window.addEventListener("pointerdown",function(e){
+    if(played)return;
+    var opening=op&&op.style.display!=="none";
+    var start=e.target&&e.target.closest&&e.target.closest("#analyze-form button[type=submit]");
+    if(opening||start){played=true;window.vpSting()}
+  });
+  var res=document.getElementById("result");
+  if(res&&window.MutationObserver){
+    var was=res.classList.contains("show");
+    new MutationObserver(function(){
+      var now=res.classList.contains("show");
+      if(now&&!was){setTimeout(window.vpSting,500)}  // ハンコが着地する瞬間（押印アニメ0.25s+0.55s×0.55）に合わせる
+      was=now;
+    }).observe(res,{attributes:true,attributeFilter:["class"]});
+  }
+  try{seen=sessionStorage.getItem("vpOpened")==="1";sessionStorage.setItem("vpOpened","1")}catch(e){}
+  if(seen){op.style.display="none"}
+  else{op.addEventListener("click",function(){op.style.display="none"});setTimeout(function(){op.style.display="none"},3600)}
+})();
+</script>
+</body>
 </html>
