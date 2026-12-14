@@ -105,6 +105,12 @@
 - その会社、私ならいくらで買う？：売り手の値段7,500万円から社長依存1,000万円と設備投資500万円を引くと買い手の提示は6,000万円になる組み立ての例：https://ai-vp.com/succession/buyer-price/
 - 会社を売る前の家族会議シミュレーター：手残り約4,500万〜6,000万円（税金は含まない）は生活費年600万円なら約7.5〜10年分：https://ai-vp.com/succession/family-meeting-sim/
 - 70歳の自分から届いた手紙：退職金の不足3,500万円は残り5年なら年700万円、残り3年なら年約1,167万円、残り10年なら年350万円：https://ai-vp.com/succession/letter-from-70/
+- 社長の妻のための事業承継相談室：会社の借入2,000万円・値段7,500万円なら返済後の手残りは5,500万円。個人保証が外れるかを先に確認：https://ai-vp.com/succession/wife-room/
+- 父さん、会社を継がなくてもいいですか？：株を15年で買い取ると年500万円、会社員なら年収600万円×10年＝6,000万円を並べて比べる：https://ai-vp.com/succession/son-or-sell/
+- 会社を売ったら、わが家はいくらで暮らせる？：手残り5,000万円・生活費年480万円・年金年200万円なら不足年280万円で約17.9年：https://ai-vp.com/succession/home-after-sale/
+- 家族会議キット・事業承継編：会社の値段・借入・個人保証・手残り・生活費の5つの数字を持ち寄る：https://ai-vp.com/succession/family-meeting-kit/
+- 社長の第二の人生図鑑（第1集：お金の型8つ）：手残り5,000万円は年180万円の型で約27.8年、年960万円の型で約5.2年：https://ai-vp.com/succession/second-life-zukan/
+- 引退後の人生EXPO：住まい・食・健康・趣味・家族の5ブース合計で年480万円（月40万円）の例：https://ai-vp.com/succession/retire-expo/
 - M&A版・契約書の健康診断：料率5%でも最低手数料1,500万円が効くと値段7,500万円では実質20%。分母が株式価値か移動総資産かで手数料は250万円違う例：https://ai-vp.com/succession/contract-check/
 - 後継ぎがいない会社はどうなる？ 選択肢を知りたい：https://ai-vp.com/qa/no-successor-options/
 - M&Aの仲介手数料はいくらかかる？：https://ai-vp.com/qa/ma-advisory-fee/
