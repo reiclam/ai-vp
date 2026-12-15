@@ -1,7 +1,48 @@
-/* R13: 採用デザイン基準（白ベース・金1色・直角・平ら）への一括是正。16-3条。復元は各ページのこのlink行を外す。 */
-body{background:#fff !important}
-*:not(.hanko):not(.hanko-seal):not(.hanko-seal *){box-shadow:none !important;text-shadow:none !important}
-.park-head,.cta,.stamp-complete-banner{background:#262c3d !important;background-image:none !important}
-/* .hero は白文字の暗色版と淡色版が混在するため、全体では上書きしない（R13で白文字が読めなくなる不具合を検出し除外） */
-.btn,.btn-gold,.btn-navy{background:#e9a13b !important;background-image:none !important;color:#262c3d !important}
-.answer{background:#fff8e8 !important}
+/* N2: 世界観N2「まず、会社の値段だけ。」の全ページ統一（2026-12-16）。
+   白ベース・余白・アクセントは赤 #C8102E の1色だけ・角丸なし（ハンコの円は例外）。
+   旧R13（白＋金）の後継。復元はこのファイルの差し戻しで行う。 */
+:root{
+  --navy:#16181D !important; --navy-deep:#16181D !important; --navy-panel:#FFFFFF !important;
+  --blue:#C8102E !important; --gold:#C8102E !important; --gold-dark:#A50D26 !important; --gold-bright:#C8102E !important;
+  --pop:#C8102E !important; --pop-dark:#A50D26 !important; --teal:#C8102E !important; --rose:#C8102E !important;
+  --paper:#FAFAF7 !important; --bg:#FFFFFF !important; --card:#FFFFFF !important; --card-2:#FAFAF7 !important;
+  --ink:#16181D !important; --ink-soft:#5A6070 !important; --soft:#5A6070 !important; --line:#E4E2D8 !important;
+  --mid:#C8102E !important; --mid-bg:#FAFAF7 !important; --good-bg:#FAFAF7 !important; --bad-bg:#FAFAF7 !important;
+  --wash:#FAFAF7 !important; --red:#C8102E !important; --shadow:none !important;
+  --tc:#C8102E !important; --tc-fortress:#C8102E !important; --tc-rotation:#16181D !important;
+  --tc-seeker:#C8102E !important; --tc-storm:#16181D !important; --tc-lion:#C8102E !important;
+  --tc-challenger:#16181D !important; --tc-balance:#C8102E !important; --tc-rebuild:#16181D !important;
+  color-scheme:light !important;
+}
+html,body{background:#FFFFFF !important;color:#16181D !important}
+*:not(.hanko):not(.hanko-seal):not(.hanko *):not(.hanko-seal *):not(.stamp):not(.stamp-circle):not(.hero-stamp){
+  border-radius:0 !important; box-shadow:none !important; text-shadow:none !important;
+}
+/* 暗色バンド・ヘッダーは白地＋赤の下線へ */
+.park-head,.site-head,.page-head,.stamp-complete-banner,.cta{
+  background:#FFFFFF !important; background-image:none !important; color:#16181D !important;
+  border-bottom:3px solid #C8102E !important;
+}
+.park-head *,.site-head *,.page-head *,.cta *{color:#16181D !important}
+.park-head a,.site-head a,.page-head a{color:#C8102E !important}
+/* ボタンは赤1色 */
+.btn,.btn-gold,.btn-navy,.btn-primary,.cta-btn,.button{
+  background:#C8102E !important; background-image:none !important; color:#FFFFFF !important; border:1px solid #C8102E !important;
+}
+.btn-ghost,.btn-sub,.btn-outline{background:#FFFFFF !important; color:#16181D !important; border:1px solid #16181D !important}
+a{color:#C8102E}
+.answer{background:#FAFAF7 !important; border-left:4px solid #C8102E !important; border-color:#C8102E !important}
+img{border-radius:0 !important}
+/* 下層ページ共通部品の色統一（グラデーション・暗色フッター・金ラベル等） */
+.hero{background:#FFFFFF !important; background-image:none !important}
+.area,.a-label{background:#C8102E !important; color:#FFFFFF !important}
+.catch{color:#C8102E !important}
+.back{color:#16181D !important; border-color:#16181D !important}
+.park-name small{color:#5A6070 !important}
+footer{background:#FAFAF7 !important; background-image:none !important; color:#5A6070 !important; border-top:1px solid #E4E2D8 !important}
+footer *{color:#5A6070 !important}
+footer .f-name{color:#16181D !important}
+footer a{color:#C8102E !important}
+th,.formula{background:#FAFAF7 !important; color:#16181D !important}
+.cta p,.cta .t{color:#16181D !important}
+.btn.ghost{background:#FFFFFF !important; color:#16181D !important; border:1px solid #16181D !important}

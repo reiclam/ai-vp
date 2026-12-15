@@ -142,6 +142,7 @@
 - 会社を畳む（廃業）場合と売る場合、どっちが手元に残る？：https://ai-vp.com/qa/close-vs-sell/
 - 事業承継で税金はどうなる？ 優遇制度はある？：https://ai-vp.com/qa/succession-tax/
 - 経営顧問は、月いくら？何をしてくれる？：https://ai-vp.com/qa/advisor-fee/
+- 今は顧問を頼まなくていい会社とは？「まだ早い」の判断基準：https://ai-vp.com/qa/not-yet/
 
 ### 自分の会社はどんなタイプ？（経営タイプ・同業比較）
 - 経営タイプ診断とは？：https://ai-vp.com/qa/keiei-type/
