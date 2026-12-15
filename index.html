@@ -1606,6 +1606,10 @@ h1,h2,h3,h4{color:var(--ink)}
 .hero-tag-en{color:#C8102E!important;letter-spacing:.28em;font-weight:700}
 .hero h1,.hero-kanban{color:#16181D!important;font-size:clamp(38px,6.4vw,64px)!important;line-height:1.18!important;letter-spacing:.01em}
 .hero h1 .kb-accent{color:#16181D!important;border-bottom:6px solid #C8102E}
+
+/* R171: SP見出しの孤立改行と固定ボタンの重なりを解消（入力・計算には触れない） */
+@media (max-width:480px){.hero h1,.hero-kanban{font-size:30px!important;letter-spacing:0!important}}
+@media (max-width:640px){.float-cta{opacity:0;pointer-events:none;transition:opacity .2s}.float-cta.is-on{opacity:1;pointer-events:auto}}
 .hero-promise{color:#16181D!important;font-size:17px!important;line-height:1.9}
 .hero-diag-title{color:#3C4048!important;font-size:16px!important;line-height:1.9}
 .hero .sub{color:#3C4048!important}
@@ -5071,5 +5075,6 @@ Array.prototype.forEach.call(document.querySelectorAll("#lens-switch button"), f
   else{op.addEventListener("click",function(){op.style.display="none"});setTimeout(function(){op.style.display="none"},3600)}
 })();
 </script>
+<script>(function(){var f=document.querySelector('.float-cta');if(!f)return;function u(){f.classList.toggle('is-on',window.scrollY>window.innerHeight*0.9)}window.addEventListener('scroll',u,{passive:true});u()})();</script>
 </body>
 </html>
