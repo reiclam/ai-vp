@@ -1843,6 +1843,76 @@ h1,h2,h3,h4{color:#16181D}
       </div>
     </header>
 
+    <!-- ================= 問いの棚（社長が困る瞬間） ================= -->
+    <style>
+      #questions-sec { background: #0B0E13; color: #E9E6DC; padding: 44px 0 40px; border-top: 1px solid #262C36; }
+      #questions-sec .qs-head { margin-bottom: 22px; }
+      #questions-sec .qs-no { color: #F0A832; font-size: 12px; letter-spacing: 0.22em; font-weight: 700; margin: 0 0 8px; }
+      #questions-sec h2 { font-size: clamp(22px, 3.4vw, 32px); margin: 0 0 8px; font-weight: 800; letter-spacing: 0.01em; }
+      #questions-sec .qs-lead { color: #9AA3AF; margin: 0; font-size: 14.5px; }
+      #questions-sec .qs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+      #questions-sec .qs-card { background: #12161E; border: 1px solid #262C36; padding: 16px 16px 12px; }
+      #questions-sec .qs-moment { color: #F0A832; font-weight: 700; font-size: 14px; margin: 0 0 10px; }
+      #questions-sec .qs-card a { display: block; color: #E9E6DC; text-decoration: none; font-size: 14.5px; line-height: 1.5; padding: 7px 0; border-top: 1px solid #262C36; }
+      #questions-sec .qs-card a:hover { color: #F0A832; }
+      #questions-sec .qs-all { margin: 18px 0 0; }
+      #questions-sec .qs-all a { color: #F0A832; font-weight: 700; text-decoration: none; font-size: 15px; }
+      @media (max-width: 900px) { #questions-sec .qs-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 560px) { #questions-sec .qs-grid { grid-template-columns: 1fr; } #questions-sec { padding: 34px 0 30px; } }
+    </style>
+    <section id="questions-sec" aria-label="社長が困る瞬間から選ぶ質問">
+      <div class="wrap">
+        <div class="qs-head">
+          <p class="qs-no">QUESTIONS FIRST</p>
+          <h2>いま、どの瞬間ですか。</h2>
+          <p class="qs-lead">数字を入れる前に、まず自分の問いから。社長が困る瞬間ごとに、答えのページを用意しています。</p>
+        </div>
+        <div class="qs-grid">
+          <div class="qs-card">
+            <p class="qs-moment">決算書を受け取ったとき</p>
+            <a href="qa/company-value/">うちの会社はいくらで売れる？</a>
+            <a href="qa/bank-view/">銀行は決算書のどこを見る？</a>
+          </div>
+          <div class="qs-card">
+            <p class="qs-moment">売上・利益が落ちたとき</p>
+            <a href="qa/how-long-survive/">売上が30%減ったら何ヶ月持つ？</a>
+            <a href="qa/black-ink-no-cash/">黒字なのにお金がないのはなぜ？</a>
+          </div>
+          <div class="qs-card">
+            <p class="qs-moment">社員を採用するとき</p>
+            <a href="qa/hire-total-cost/">社員を1人雇うと、給料以外にいくらかかる？</a>
+            <a href="qa/hire-one-person/">あと1人雇っても大丈夫？</a>
+          </div>
+          <div class="qs-card">
+            <p class="qs-moment">資金繰りが苦しいとき</p>
+            <a href="qa/cashflow-first-steps/">資金繰りが厳しいとき、まず何から？</a>
+            <a href="qa/cash-months/">現預金は月商の何ヶ月分あればいい？</a>
+          </div>
+          <div class="qs-card">
+            <p class="qs-moment">銀行との面談前</p>
+            <a href="qa/bank-view/">自己資本比率は何%あればいい？</a>
+            <a href="qa/bank-rating-up/">銀行の格付けを上げるには？</a>
+          </div>
+          <div class="qs-card">
+            <p class="qs-moment">値上げを検討するとき</p>
+            <a href="qa/price-increase/">値上げすると、利益はいくら増える？</a>
+            <a href="qa/discount-loss/">値引き販売は本当に損？</a>
+          </div>
+          <div class="qs-card">
+            <p class="qs-moment">会社の将来を考えたとき</p>
+            <a href="qa/keiei-type/">経営タイプ診断とは？ 8つのタイプ</a>
+            <a href="qa/value-up/">会社の値段を上げるには？</a>
+          </div>
+          <div class="qs-card">
+            <p class="qs-moment">後継者を検討するとき</p>
+            <a href="qa/no-successor-options/">後継ぎがいない会社の選択肢は？</a>
+            <a href="qa/close-vs-sell/">売る・継がせる・畳む、どれが残る？</a>
+          </div>
+        </div>
+        <p class="qs-all"><a href="qa/">社長の疑問、全52問の一覧へ →</a></p>
+      </div>
+    </section>
+
     <!-- ================= LINEUP ================= -->
     <section id="lineup-sec">
       <div class="wrap">
