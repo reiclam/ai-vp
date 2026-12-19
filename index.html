@@ -1644,7 +1644,7 @@ html,body{background:#FFFFFF !important;color:#16181D !important}
 .btn-navy,.btn-gold{background:#C8102E !important;color:#FFFFFF !important}
 .diag-step.active{color:#C8102E !important}.diag-step.active .ds-mark{border-color:#C8102E !important;color:#C8102E !important}
 .diag-step.done .ds-mark{color:#FFFFFF !important;background:#C8102E !important}
-.stamp-circle{background:#FFFFFF !important;border-color:#E4E2D8 !important;color:#16181D !important}
+.stamp-circle{background:#FFFFFF !important;border-color:#E4E2D8 !important;color:transparent !important}
 .stamp-slot.got .stamp-circle{background:#C8102E !important;border-color:#C8102E !important;color:#FFFFFF !important}
 .dur-rank-badge.r-kenjitsu,.abc-box.abc-a .abc-badge,.dur-rank-badge.r-kiken,.abc-box.abc-c .abc-badge{background:#C8102E !important;color:#FFFFFF !important}
 .hero-eyebrow,.hero .tag,.hero [class*="chip"],.hero [class*="badge"],.hero [class*="kicker"],.hero [class*="eyebrow"]{background:#FAFAF7 !important;color:#C8102E !important}
@@ -1909,7 +1909,7 @@ h1,h2,h3,h4{color:#16181D}
             <a href="qa/close-vs-sell/">売る・継がせる・畳む、どれが残る？</a>
           </div>
         </div>
-        <p class="qs-all"><a href="qa/">社長の疑問、全52問の一覧へ →</a></p>
+        <p class="qs-all"><a href="qa/">社長の疑問、全49問の一覧へ →</a></p>
       </div>
     </section>
 
@@ -2276,7 +2276,7 @@ h1,h2,h3,h4{color:#16181D}
         </div>
 
         <div class="helpful-guide" style="background:#fff;border:1px solid #d8d2c4;padding:14px 18px;margin:0 0 18px;">
-          <p style="margin:0;font-size:14.5px;line-height:1.7;">診断はここまでで1区切りです。この結果が判断の役に立ったかどうかを、ページ下部の「この診断は、判断の役に立ちましたか」で教えてください。 <a href="#helpful-panel" style="font-weight:700;">フィードバックへ進む</a></p>
+          <p style="margin:0;font-size:14.5px;line-height:1.7;">診断はここまでで1区切りです。この結果が判断の役に立ったかどうかを、レポート館の最後にある「この診断は、判断の役に立ちましたか」で教えてください。 <a href="#helpful-panel" id="helpful-guide-link" style="font-weight:700;">フィードバックへ進む</a></p>
         </div>
 
         <!-- ===== パークマップ（ハブ） ===== -->
@@ -5174,5 +5174,6 @@ Array.prototype.forEach.call(document.querySelectorAll("#lens-switch button"), f
 })();
 </script>
 <script>(function(){var f=document.querySelector('.float-cta');if(!f)return;function u(){f.classList.toggle('is-on',window.scrollY>window.innerHeight*0.9)}window.addEventListener('scroll',u,{passive:true});u()})();</script>
+<script>(function(){var a=document.getElementById("helpful-guide-link");if(!a)return;a.addEventListener("click",function(e){e.preventDefault();try{if(typeof showView==="function")showView("detail");}catch(err){}setTimeout(function(){var p=document.getElementById("helpful-panel");if(p){p.scrollIntoView({behavior:"smooth",block:"start"});}},80);});})();</script>
 </body>
 </html>
