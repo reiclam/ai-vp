@@ -5180,6 +5180,6 @@ Array.prototype.forEach.call(document.querySelectorAll("#lens-switch button"), f
 })();
 </script>
 <script>(function(){var f=document.querySelector('.float-cta');if(!f)return;function u(){f.classList.toggle('is-on',window.scrollY>window.innerHeight*0.9)}window.addEventListener('scroll',u,{passive:true});u()})();</script>
-<script>(function(){var a=document.getElementById("helpful-guide-link");if(!a)return;a.addEventListener("click",function(e){e.preventDefault();try{if(typeof showView==="function")showView("detail");}catch(err){}setTimeout(function(){var p=document.getElementById("helpful-panel");if(p){p.scrollIntoView({behavior:"smooth",block:"start"});}},80);});})();</script>
+<script>(function(){var a=document.getElementById("helpful-guide-link");if(!a)return;a.addEventListener("click",function(e){e.preventDefault();try{if(typeof showView==="function")showView("detail");}catch(err){}var go=function(last){var p=document.getElementById("helpful-panel");if(p){p.scrollIntoView({behavior:last?"auto":"smooth",block:"start"});}};setTimeout(function(){go(false);},80);setTimeout(function(){go(false);},450);setTimeout(function(){go(true);},1000);});})();</script>
 </body>
 </html>
