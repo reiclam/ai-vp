@@ -4711,10 +4711,13 @@ function trackAttraction(key) {
   trackEvent("attraction_completed", { attraction_id: key });
   trackEvent("helped_action", { site: "ai-fukushacho-park", action_type: "attraction_completed" });
 }
-var trackedReports = {};
+var reportTracked = false;
 function trackReport(key) {
-  if (trackedReports[key]) return;
-  trackedReports[key] = true;
+  if (reportTracked) return;
+  /* 命令28: 診断結果（state）が無い表示は完了に数えない。詳細結果と制覇レポートは
+     別キーで二重に数えず、1回の表示につき1回だけ数える（開始≧完了の整合のため）。 */
+  if (!state) return;
+  reportTracked = true;
   trackEvent("report_completed");
   trackEvent("helped_action", { site: "ai-fukushacho-park", action_type: "report_completed" });
 }
